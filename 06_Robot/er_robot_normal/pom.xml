@@ -5,7 +5,7 @@
 
     <parent>
         <groupId>com.bizzan.er.robot</groupId>
-        <artifactId>exchange_robot</artifactId>
+        <artifactId>BIZZAN_Exchange_Robot</artifactId>
         <version>1.0</version>
     </parent>
 

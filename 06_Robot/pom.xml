@@ -5,12 +5,12 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.bizzan.er.robot</groupId>
-  <artifactId>exchange_robot</artifactId>
+  <artifactId>BIZZAN_Exchange_Robot</artifactId>
   <version>1.0</version>
   <packaging>pom</packaging>
 
-  <name>exchange_robot</name>
-  <url>https://www.bizzan.pro</url>
+  <name>BIZZAN_Exchange_Robot</name>
+  <url>https://www.bizzan.biz</url>
   <description>数字货币交易系统机器人交易程序</description>
   
   <parent>
