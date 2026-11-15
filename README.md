@@ -19,10 +19,9 @@ BIZZAN 开源数字货币交易系统
 
 # 捐赠：
 #### 您的捐赠是我们开源最大的动力
-- BTC/USDT(比特币/USDT)：bc1qz2upj7qnw6wftpqsc5t53uexeczzdsfcxml49d
-- ETH/USDT(以太坊/USDT)：0x07f8dea7297651f3c9720f06d856fa99ed9aa320
-- TRX/USDT(波场/USDT)：TWbZvpU6GAPsZq227hjycuXMGzkfHWq8Sd
-- BNB/USDT（币安币/USDT）：0x07f8dea7297651f3c9720f06d856fa99ed9aa320
+- BTC：bc1qz2upj7qnw6wftpqsc5t53uexeczzdsfcxml49d
+- ETH/BNB：0x07f8dea7297651f3c9720f06d856fa99ed9aa320
+- TRX：TWbZvpU6GAPsZq227hjycuXMGzkfHWq8Sd
 
 #### BIZZAN是一个免费的、开源的数字货币交易系统，她使用目前最流行的Java框架和相关技术开发而成。
 
