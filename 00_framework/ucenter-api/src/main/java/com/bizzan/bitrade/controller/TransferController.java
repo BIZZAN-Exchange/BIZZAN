@@ -6,7 +6,6 @@ import com.bizzan.bitrade.constant.CommonStatus;
 import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.BigDecimalUtils;
@@ -55,8 +54,6 @@ public class TransferController {
     private TransferRecordService transferRecordService;
     @Autowired
     private RestTemplate restTemplate;
-    @Autowired
-    private ESUtils esUtils;
     @Value("${transfer.url:}")
     private String url;
     @Value("${transfer.key:}")

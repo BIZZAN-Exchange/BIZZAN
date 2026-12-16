@@ -8,7 +8,6 @@ import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Component;
 
 import com.bizzan.er.market.engine.MarketEngineFactory;
-import com.bizzan.er.market.engine.MarketEngineOkex;
 
 @Component
 public class ApplicationEvent implements ApplicationListener<ContextRefreshedEvent> {
@@ -24,7 +23,7 @@ public class ApplicationEvent implements ApplicationListener<ContextRefreshedEve
 		logger.info("===============================================");
 		logger.info("===============行情同步启动成功===============");
 		logger.info("===============================================");
-		logger.info("=========Okex===Huobi===Zb===Binance=========");
+		logger.info("=========Okex===Huobi===Fxh===Binance=========");
 		logger.info("===============================================");
 		logger.info("============https://www.bizzan.biz=============");
 		logger.info("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");

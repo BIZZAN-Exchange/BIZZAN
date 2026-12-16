@@ -31,7 +31,7 @@ public enum ServerStatus {
 	DEAD(3),
 	CLOSE(4);
 	public final int value;
-	private ServerStatus(int value){
+	ServerStatus(int value){
 		this.value = value;
 	}
 	/**

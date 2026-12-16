@@ -14,7 +14,7 @@ import java.util.List;
  * @param <T>
  */
 public class Criteria<T> implements Specification<T> {
-    private List<Criterion> criteria = new ArrayList<Criterion>();
+    private final List<Criterion> criteria = new ArrayList<Criterion>();
 
     @Override
     public Predicate toPredicate(Root<T> root, CriteriaQuery<?> query, CriteriaBuilder builder) {

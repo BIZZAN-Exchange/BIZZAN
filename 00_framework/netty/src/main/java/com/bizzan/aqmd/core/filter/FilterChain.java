@@ -24,5 +24,5 @@ import io.netty.channel.ChannelHandlerContext;
  */
 public interface FilterChain {
 	
-	public void doFilter(RequestPacket request, ResponsePacket response, ChannelHandlerContext ctx);
+	void doFilter(RequestPacket request, ResponsePacket response, ChannelHandlerContext ctx);
 }

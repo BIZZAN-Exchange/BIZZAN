@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 	private final int millis = 150;
 	public  Logger logger  =  LoggerFactory.getLogger(ExchangeRobotNormal.class);
-	private AtomicBoolean running = new AtomicBoolean(true);
+	private final AtomicBoolean running = new AtomicBoolean(true);
 	private RestTemplate restTemplate;
 
 	private RobotParamService robotParamService;
@@ -230,8 +230,8 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 	 * @param lastestPrice
 	 */
 	protected void buildInitPlateOrder(int count, BigDecimal lastestPrice) {
-		BigDecimal priceBuy = lastestPrice.setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
-		BigDecimal priceSell = lastestPrice.setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+		BigDecimal priceBuy = lastestPrice.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
+		BigDecimal priceSell = lastestPrice.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 		List<ExchangeOrderBean> buyList = new ArrayList<ExchangeOrderBean>();
 		List<ExchangeOrderBean> sellList = new ArrayList<ExchangeOrderBean>();
 		// 以最新价为基准构建卖盘
@@ -263,13 +263,13 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 
 			// 价格递增、递减速度变化
 			// 以priceStepRate为起始递增的增幅设置卖出价格，此举的目的是让距离最新价格越远的订单价格差越大
-			BigDecimal temStep = BigDecimal.valueOf(i+1).divide(BigDecimal.valueOf(this.robotParams.getInitOrderCount()), 10, BigDecimal.ROUND_HALF_DOWN).multiply(this.robotParams.getPriceStepRate());
+			BigDecimal temStep = BigDecimal.valueOf(i+1).divide(BigDecimal.valueOf(this.robotParams.getInitOrderCount()), 10, RoundingMode.HALF_DOWN).multiply(this.robotParams.getPriceStepRate());
 			if(i%2 == 0) {
 				// 以priceStepRate为起始递增的增幅设置卖出价格
-				priceSell = priceSell.add(priceSell.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				priceSell = priceSell.add(priceSell.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}else {
 				// 以priceStepRate为起始递增的增幅设置卖出价格
-				priceBuy = priceBuy.subtract(priceBuy.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				priceBuy = priceBuy.subtract(priceBuy.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}
 			// 处理小数位数（随机小数位数，让盘面乱一些）
 
@@ -294,7 +294,8 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 					try {
 						Thread.sleep(200);
 					} catch (InterruptedException e) {
-						e.printStackTrace();
+						logger.error("机器人异常：buildInitPlateOrder: {}", e.getMessage(), e);
+						Thread.currentThread().interrupt(); // 恢复中断状态
 					}
 				}
 			}else {
@@ -330,7 +331,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 	 */
 	protected void buildOrder(String direction, int count, BigDecimal lastestPrice, boolean initFlag) {
 
-		BigDecimal price = lastestPrice.setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+		BigDecimal price = lastestPrice.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 		// 以最新价为基准构建卖盘
 		List<Double> temRands = getTemRand(count);
 		for(int i = 0; i < count; i++) {
@@ -352,13 +353,13 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 
 			// 价格递增、递减速度变化
 			// 以priceStepRate为起始递增的增幅设置卖出价格，此举的目的是让距离最新价格越远的订单价格差越大
-			BigDecimal temStep = BigDecimal.valueOf(i+1).divide(BigDecimal.valueOf(this.robotParams.getInitOrderCount()), 10, BigDecimal.ROUND_HALF_DOWN).multiply(this.robotParams.getPriceStepRate());
+			BigDecimal temStep = BigDecimal.valueOf(i+1).divide(BigDecimal.valueOf(this.robotParams.getInitOrderCount()), 10, RoundingMode.HALF_DOWN).multiply(this.robotParams.getPriceStepRate());
 			if(direction.equals(this.directionSELL)) {
 				// 以priceStepRate为起始递增的增幅设置卖出价格
-				price = price.add(price.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				price = price.add(price.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}else {
 				// 以priceStepRate为起始递增的增幅设置卖出价格
-				price = price.subtract(price.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				price = price.subtract(price.multiply(this.robotParams.getPriceStepRate().add(temStep))).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}
 			// 处理小数位数（随机小数位数，让盘面乱一些）
 
@@ -391,7 +392,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 		if(startPrice.compareTo(endPrice) > 0) {
 			return;
 		}
-		BigDecimal price = startPrice.setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+		BigDecimal price = startPrice.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 		// 在两个价格中间追加3个订单
 		List<Double> temRands = getTemRand(3);
 		for(int i = 0; i < 3; i++) {
@@ -448,7 +449,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 
 	protected void buildMiddleOrder(String direction, int count, BigDecimal lastestPrice) {
 
-		BigDecimal price = lastestPrice.setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+		BigDecimal price = lastestPrice.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 		// 以最新价为基准构建卖盘
 		List<Double> temRands = getTemRand(count);
 		for(int i = 0; i < count; i++) {
@@ -458,10 +459,10 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 			// 价格递增、递减速度变化
 			if(direction.equals(this.directionSELL)) {
 				// 以0.1%增幅设置卖出价格
-				price = price.subtract(price.multiply(this.robotParams.getPriceStepRate())).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				price = price.subtract(price.multiply(this.robotParams.getPriceStepRate())).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}else {
 				// 以0.1%降幅设置卖出价格
-				price = price.add(price.multiply(this.robotParams.getPriceStepRate())).setScale(this.robotParams.getScale(),BigDecimal.ROUND_HALF_DOWN);
+				price = price.add(price.multiply(this.robotParams.getPriceStepRate())).setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 			}
 			price = this.scalePrice(price);
 			if(price.compareTo(BigDecimal.ZERO) == 0 || price.compareTo(BigDecimal.ZERO) < 0) {
@@ -518,7 +519,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 	protected BigDecimal scaleAmount(double temRand) {
 		BigDecimal randAmount = BigDecimal.valueOf(0);
 		while(randAmount.compareTo(BigDecimal.ZERO) == 0) {
-			randAmount = BigDecimal.valueOf(this.rand.nextDouble()*temRand + this.robotParams.getStartAmount()).setScale(this.rand.nextInt(this.robotParams.getAmountScale())+1, BigDecimal.ROUND_HALF_DOWN);
+			randAmount = BigDecimal.valueOf(this.rand.nextDouble()*temRand + this.robotParams.getStartAmount()).setScale(this.rand.nextInt(this.robotParams.getAmountScale())+1, RoundingMode.HALF_DOWN);
 		}
 		return randAmount;
 	}
@@ -527,54 +528,54 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 		int temRand = this.rand.nextInt(100);
 		if(price.compareTo(BigDecimal.valueOf(1000)) >= 0) {
 			if(temRand < 50) { //50%概率出现整数
-				return price.setScale(0, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(0, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（0~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()), BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()), RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(100)) >= 0) {
 			if(temRand < 50) { //50%概率出现1位小数
-				return price.setScale(1, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(1, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（1~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()) + 1, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()) + 1, RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(10)) >= 0) {
 			if(temRand < 50) { //50%概率出现2位小数
-				return price.setScale(2, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(2, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（2~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-1) + 2, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-1) + 2, RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(1)) >= 0) {
 			if(temRand < 50) { //50%概率出现3位小数
-				return price.setScale(3, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(3, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（3~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-2) + 3, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-2) + 3, RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(0.1)) >= 0) {
 			if(temRand < 50) { //50%概率出现4位小数
-				return price.setScale(4, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(4, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（4~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-3) + 4, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-3) + 4, RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(0.01)) >= 0) {
 			if(temRand < 50) { //50%概率出现5位小数
-				return price.setScale(5, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(5, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（5~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-4) + 5, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-4) + 5, RoundingMode.HALF_DOWN);
 		}
 		if(price.compareTo(BigDecimal.valueOf(0.001)) >= 0) {
 			if(temRand < 50) { //50%概率出现6位小数
-				return price.setScale(6, BigDecimal.ROUND_HALF_DOWN);
+				return price.setScale(6, RoundingMode.HALF_DOWN);
 			}
 			// 60%概率随机位数（6~scale）
-			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-5) + 6, BigDecimal.ROUND_HALF_DOWN);
+			return price.setScale(this.rand.nextInt(this.robotParams.getScale()-5) + 6, RoundingMode.HALF_DOWN);
 		}
-		return price.setScale(this.robotParams.getScale(), BigDecimal.ROUND_HALF_DOWN);
+		return price.setScale(this.robotParams.getScale(), RoundingMode.HALF_DOWN);
 	}
 
 
@@ -697,22 +698,15 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 						// 卖盘不足
 						if(askList.size() < 24) {
 							//logger.info("[" + this.plateSymbol + "]Sell order size("+ askList.size() +") is blow than 24, it will auto commit " + this.robotParams.getInitOrderCount() +" sell orders.");
-							if(askList.size() == 0) { //初始化
-								this.buildOrder("SELL", this.robotParams.getInitOrderCount() - askList.size(), lastestPrice, true);
-							}else {
-								this.buildOrder("SELL", this.robotParams.getInitOrderCount() - askList.size(), lastestPrice, false);
-							}
+                            //初始化
+                            this.buildOrder("SELL", this.robotParams.getInitOrderCount() - askList.size(), lastestPrice, askList.size() == 0);
 
 							sendOrderFlag = true;
 						}
 						// 买盘不足
 						if(bidList.size() < 24) {
 							//logger.info("[" + this.plateSymbol + "]Buy order size("+ bidList.size() +") is blow than 24, it will auto commit " + this.robotParams.getInitOrderCount() +" buy orders.");
-							if(bidList.size() == 0) {
-								this.buildOrder("BUY", this.robotParams.getInitOrderCount() - bidList.size(), lastestPrice, true);
-							}else {
-								this.buildOrder("BUY", this.robotParams.getInitOrderCount() - bidList.size(), lastestPrice, false);
-							}
+                            this.buildOrder("BUY", this.robotParams.getInitOrderCount() - bidList.size(), lastestPrice, bidList.size() == 0);
 							sendOrderFlag = true;
 						}
 
@@ -789,7 +783,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 								totalAmount = BigDecimal.valueOf(this.robotParams.getStartAmount()).multiply(BigDecimal.valueOf(this.rand.nextInt(100) + 1).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_DOWN).add(BigDecimal.ONE));
 							}
 
-							this.buildSingleOrder("BUY", lastestPrice, totalAmount.setScale(this.robotParams.getAmountScale(),BigDecimal.ROUND_HALF_DOWN));
+							this.buildSingleOrder("BUY", lastestPrice, totalAmount.setScale(this.robotParams.getAmountScale(), RoundingMode.HALF_DOWN));
 							if(lastestPrice.subtract(bidHighestPrice).compareTo(this.robotParams.getMaxSubPrice()) > 0) {
 								this.buildSpecOrder("BUY", bidHighestPrice, lastestPrice);
 							}
@@ -811,7 +805,7 @@ public class ExchangeRobotNormal implements Runnable, ExchangeRobot{
 							if(totalAmount.compareTo(BigDecimal.ZERO)<=0){
 								totalAmount = BigDecimal.valueOf(this.robotParams.getStartAmount()).multiply(BigDecimal.valueOf(this.rand.nextInt(100) + 1).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_DOWN).add(BigDecimal.ONE));
 							}
-							this.buildSingleOrder("SELL", lastestPrice, totalAmount.setScale(this.robotParams.getAmountScale(),BigDecimal.ROUND_HALF_DOWN));
+							this.buildSingleOrder("SELL", lastestPrice, totalAmount.setScale(this.robotParams.getAmountScale(), RoundingMode.HALF_DOWN));
 							if(askLowestPrice.subtract(lastestPrice).compareTo(this.robotParams.getMaxSubPrice()) > 0) {
 								this.buildSpecOrder("SELL", lastestPrice, askLowestPrice);
 							}

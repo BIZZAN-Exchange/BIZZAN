@@ -43,7 +43,7 @@ public class HawkPushServiceImpl implements HawkPushServiceApi {
 	protected final Logger logger = LoggerFactory.getLogger(getClass());
 	// 服务端最小序列号
 	private final static int MIN_SEQ_ID = 0x1fffffff;
-	private static AtomicInteger idWoker = new AtomicInteger(MIN_SEQ_ID);
+	private static final AtomicInteger idWoker = new AtomicInteger(MIN_SEQ_ID);
 
 	@Override
 	public void pushMsg(Set<Channel> channels, short cmd, String msg) {
@@ -65,8 +65,8 @@ public class HawkPushServiceImpl implements HawkPushServiceApi {
 				logger.error(e.getMessage(),e);
 			}
 
-		};
-	}
+		}
+    }
 
 	@Override
 	public void pushMsg(Set<Channel> channels, short cmd, byte[] msg) {

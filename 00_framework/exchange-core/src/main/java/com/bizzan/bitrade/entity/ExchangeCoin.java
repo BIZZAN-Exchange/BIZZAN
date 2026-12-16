@@ -1,13 +1,11 @@
 package com.bizzan.bitrade.entity;
 
 
+import com.bizzan.bitrade.constant.BooleanEnum;
 import lombok.Data;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
-
-import com.bizzan.bitrade.constant.BooleanEnum;
-
 import java.math.BigDecimal;
 
 @Entity

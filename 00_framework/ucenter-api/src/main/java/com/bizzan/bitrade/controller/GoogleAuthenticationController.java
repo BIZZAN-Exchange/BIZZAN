@@ -1,27 +1,24 @@
 package com.bizzan.bitrade.controller;
 
 import com.alibaba.fastjson.JSONObject;
-import com.bizzan.bitrade.controller.BaseController;
 import com.bizzan.bitrade.entity.Member;
 import com.bizzan.bitrade.entity.transform.AuthMember;
 import com.bizzan.bitrade.service.MemberService;
 import com.bizzan.bitrade.util.GoogleAuthenticatorUtil;
 import com.bizzan.bitrade.util.Md5;
 import com.bizzan.bitrade.util.MessageResult;
-
 import lombok.extern.slf4j.Slf4j;
-import org.apache.catalina.manager.util.SessionUtils;
-import org.apache.shiro.crypto.hash.SimpleHash;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.*;
-
-import javax.servlet.http.HttpServletRequest;
-
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttribute;
 
 import java.util.Date;
+
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
@@ -88,7 +85,7 @@ public class GoogleAuthenticationController extends BaseController{
         String secret = GoogleAuthenticatorUtil.generateSecretKey();
         log.info("secret完毕 耗时={}",System.currentTimeMillis()-current);
         String qrBarcodeURL = GoogleAuthenticatorUtil.getQRBarcodeURL(member.getId().toString(),
-                "www.bizzan.pro", secret);
+                "www.bizzan.biz", secret);
         log.info("qrBarcodeURL完毕 耗时={}",System.currentTimeMillis()-current);
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("link",qrBarcodeURL);
@@ -123,7 +120,7 @@ public class GoogleAuthenticationController extends BaseController{
             return MessageResult.error("Password cannot be empty");
         }
         try {
-            if(!(Md5.md5Digest(password + member.getSalt()).toLowerCase().equals(member.getPassword().toLowerCase()))){
+            if(!(Md5.md5Digest(password + member.getSalt()).equalsIgnoreCase(member.getPassword()))){
                 return MessageResult.error("密码错误");
             }
         } catch (Exception e) {

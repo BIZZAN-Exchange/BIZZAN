@@ -1,8 +1,10 @@
 package com.bizzan.bitrade.config;
 
 import com.bizzan.bitrade.vendor.provider.EmailProvider;
-import com.bizzan.bitrade.vendor.provider.SMSProvider;
-import com.bizzan.bitrade.vendor.provider.support.*;
+import com.bizzan.bitrade.vendor.provider.support.AliyunEmailProvider;
+import com.bizzan.bitrade.vendor.provider.support.JaveEmailProvider;
+import com.bizzan.bitrade.vendor.provider.support.JetEmailProvider;
+import com.bizzan.bitrade.vendor.provider.support.TestEmailProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

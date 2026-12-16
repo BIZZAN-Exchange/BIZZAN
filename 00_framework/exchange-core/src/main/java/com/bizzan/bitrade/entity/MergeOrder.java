@@ -1,14 +1,12 @@
 package com.bizzan.bitrade.entity;
 
-import com.alibaba.fastjson.JSON;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 public class MergeOrder {
-    private List<ExchangeOrder> orders = new ArrayList<>();
+    private final List<ExchangeOrder> orders = new ArrayList<>();
 
     //最后位置添加一个
     public void add(ExchangeOrder order){

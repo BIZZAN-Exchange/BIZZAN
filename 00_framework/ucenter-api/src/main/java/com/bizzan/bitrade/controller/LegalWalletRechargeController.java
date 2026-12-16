@@ -2,7 +2,6 @@ package com.bizzan.bitrade.controller;
 
 import com.bizzan.bitrade.constant.LegalWalletState;
 import com.bizzan.bitrade.constant.PageModel;
-import com.bizzan.bitrade.controller.BaseController;
 import com.bizzan.bitrade.controller.screen.LegalWalletScreen;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
@@ -12,15 +11,14 @@ import com.bizzan.bitrade.service.MemberService;
 import com.bizzan.bitrade.util.BindingResultUtil;
 import com.bizzan.bitrade.util.MessageResult;
 import com.querydsl.core.types.dsl.BooleanExpression;
-
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.util.Assert;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 
 /**
  * 会员充值

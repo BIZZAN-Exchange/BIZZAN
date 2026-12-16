@@ -70,8 +70,9 @@
 </template>
 
 <script>
-import { getCoinName, withdrawManage  } from '@/service/getData';
-  export default{
+import {getCoinName, withdrawManage} from '@/service/getData';
+
+export default{
     data () {
       return {
 				coinSearchArr: [],

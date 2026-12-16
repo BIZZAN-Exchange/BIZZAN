@@ -26,11 +26,7 @@ public class CheckTraderOrderUtil {
             log.info("查找交易撮合器结果result={}",result);
             if (result.getStatusCode().value() == 200) {
                 ExchangeOrder remoteOrder = result.getBody();
-                if (remoteOrder == null) {
-                    return false;
-                }else {
-                    return true;
-                }
+                return remoteOrder != null;
             }else {
                 return false;
             }
@@ -49,11 +45,7 @@ public class CheckTraderOrderUtil {
             log.info("查找止盈止损撮合器结果result={}",result);
             if (result.getStatusCode().value() == 200) {
                 ExchangeOrder remoteOrder = result.getBody();
-                if (remoteOrder == null) {
-                    return false;
-                }else {
-                    return true;
-                }
+                return remoteOrder != null;
             }else {
                 return false;
             }

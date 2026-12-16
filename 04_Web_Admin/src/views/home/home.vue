@@ -227,17 +227,16 @@
 
 <script>
 import {
+  allBaseCoin,
+  allOtcCoin,
+  coinBoard,
+  coinChart,
   memberBoard,
   memberChart,
-  otcChart,
-  coinChart,
   otcBoard,
-  coinBoard,
-  allOtcCoin,
-  allBaseCoin,
-  allExchangeUnits
+  otcChart
 } from "@/service/getData";
-import { DataSet } from "@antv/data-set";
+import {DataSet} from "@antv/data-set";
 import G2 from "@antv/g2";
 import dtime from "time-formater";
 

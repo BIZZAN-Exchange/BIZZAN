@@ -7,18 +7,34 @@ import lombok.ToString;
 import java.math.BigDecimal;
 import java.util.Date;
 
+/**
+ * 币币成交统计VO
+ * 用于exchange_turnover_statistics集合的聚合查询结果映射
+ */
 @Data
 @ToString
 public class ExchangeTurnoverStatisticsVO {
 
-    @JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date date ;
+    @JsonFormat(timezone = "GMT+8", pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date date;
 
-    private String baseSymbol ;
+    /**
+     * 交易区币种（基准币）
+     */
+    private String baseSymbol;
 
-    private String coinSymbol ;
+    /**
+     * 平台币种（交易币）
+     */
+    private String coinSymbol;
 
-    private BigDecimal amount ;
+    /**
+     * 成交量
+     */
+    private BigDecimal amount = BigDecimal.ZERO;
 
-    private BigDecimal money ;
+    /**
+     * 成交额
+     */
+    private BigDecimal money = BigDecimal.ZERO;
 }

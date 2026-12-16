@@ -8,9 +8,9 @@ import javax.persistence.criteria.*;
  */
 public class SimpleExpression implements Criterion {
 
-    private String fieldName;       //属性名
-    private Object value;           //对应值
-    private Operator operator;      //计算符
+    private final String fieldName;       //属性名
+    private final Object value;           //对应值
+    private final Operator operator;      //计算符
 
     protected SimpleExpression(String fieldName, Object value, Operator operator) {
         this.fieldName = fieldName;

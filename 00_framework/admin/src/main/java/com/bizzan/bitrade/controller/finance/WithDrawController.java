@@ -174,7 +174,7 @@ public class WithDrawController extends BaseAdminController {
             Iterable<Withdraw> allOut = withdrawService.findAllOut(predicate);
             Set<Long> memberSet = new HashSet<>();
             allOut.forEach(v -> {
-                memberSet.add(Long.valueOf(v.getMemberid()));
+                memberSet.add(v.getMemberid());
             });
             Map<Long, Member> memberMap = memberService.mapByMemberIds(new ArrayList<>(memberSet));
 
@@ -185,7 +185,7 @@ public class WithDrawController extends BaseAdminController {
                 WithdrawExcelVO vo = new WithdrawExcelVO();
                 BeanUtils.copyProperties(v, vo);
 
-                vo.setMemberId(Long.valueOf(v.getMemberid()));
+                vo.setMemberId(v.getMemberid());
 
                 vo.setMoney(String.valueOf(v.getMoney()));
 

@@ -152,7 +152,7 @@
 </template>
 
 <script>
-import {coinextCoinList, coinextProtocolList, coinextList, coinextSave} from '../../service/getData';
+import {coinextCoinList, coinextList, coinextProtocolList, coinextSave} from '../../service/getData';
 
 const formJson = {
   id: "",

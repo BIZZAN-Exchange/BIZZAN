@@ -23,7 +23,7 @@ public class OrdinalToEnumConverterFactory implements ConverterFactory<String, E
 
         private final Class<T> enumType;
 
-        private Map<String, T> enumMap = new HashMap<>();
+        private final Map<String, T> enumMap = new HashMap<>();
 
         public OrdinalToEnum(Class<T> enumType) {
             this.enumType = enumType;

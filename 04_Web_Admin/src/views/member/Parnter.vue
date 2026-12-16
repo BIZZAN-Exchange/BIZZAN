@@ -21,8 +21,9 @@
     </Form>
 </template>
 <script>
-import {parnter } from '@/service/getData'
-    export default {
+import {parnter} from '@/service/getData'
+
+export default {
         data () {
             return {
                 formInline: {

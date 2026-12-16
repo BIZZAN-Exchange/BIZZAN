@@ -6,8 +6,6 @@ import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.chat.ChatMessageRecord;
 import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.es.ESUtils;
-import com.bizzan.bitrade.event.OrderEvent;
 import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.pagination.PageResult;
 import com.bizzan.bitrade.service.*;
@@ -18,7 +16,6 @@ import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
 import com.bizzan.bitrade.vo.PaymentTypeConfig;
 import com.querydsl.core.types.dsl.BooleanExpression;
-
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +35,6 @@ import java.util.stream.Collectors;
 
 import static com.bizzan.bitrade.constant.BooleanEnum.IS_FALSE;
 import static com.bizzan.bitrade.constant.BooleanEnum.IS_TRUE;
-import static com.bizzan.bitrade.constant.PayMode.*;
 import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 import static com.bizzan.bitrade.util.BigDecimalUtils.*;
 import static org.springframework.util.Assert.isTrue;
@@ -99,10 +95,8 @@ public class OrderController {
 
     @Autowired
     private MongoTemplate mongoTemplate ;
-    @Autowired
-    private ESUtils esUtils;
 
-    private String[] colors = {"#f0a70a","#e5dc2a","#4fbe51","#d07e3b","#0a4bf0","#810af0","#2b9f76"};
+    private final String[] colors = {"#f0a70a","#e5dc2a","#4fbe51","#d07e3b","#0a4bf0","#810af0","#2b9f76"};
     /**
      * 买入，卖出详细信息
      *
@@ -268,7 +262,7 @@ public class OrderController {
                 mongoTemplate.insert(chatMessageRecord,"chat_message");
             }
             MessageResult result = MessageResult.success(msService.getMessage("CREATE_ORDER_SUCCESS"));
-            result.setData(order1.getOrderSn().toString());
+            result.setData(order1.getOrderSn());
             return result;
         } else {
             throw new InformationExpiredException("Information Expired");
@@ -387,7 +381,7 @@ public class OrderController {
                     e.printStackTrace();
                 }
             }
-            result.setData(order1.getOrderSn().toString());
+            result.setData(order1.getOrderSn());
             return result;
         } else {
             throw new InformationExpiredException("Information Expired");

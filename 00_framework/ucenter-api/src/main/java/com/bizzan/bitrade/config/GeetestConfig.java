@@ -20,6 +20,6 @@ public class GeetestConfig {
 
     @Bean
     public GeetestLib geetestLib() {
-        return new GeetestLib(captchaId, privateKey, newFailback == 0 ? false : true);
+        return new GeetestLib(captchaId, privateKey, newFailback != 0);
     }
 }

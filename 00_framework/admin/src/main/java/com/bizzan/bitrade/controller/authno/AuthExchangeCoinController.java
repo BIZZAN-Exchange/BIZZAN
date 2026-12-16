@@ -19,7 +19,7 @@ import static org.springframework.util.Assert.notNull;
 @RestController
 @RequestMapping("noauth/exchange-coin")
 public class AuthExchangeCoinController extends BaseAdminController {
-	private Logger logger = LoggerFactory.getLogger(AuthExchangeCoinController.class);
+	private final Logger logger = LoggerFactory.getLogger(AuthExchangeCoinController.class);
 	
 	@Autowired
     private ExchangeCoinService exchangeCoinService;

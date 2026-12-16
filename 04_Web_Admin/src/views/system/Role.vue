@@ -80,8 +80,8 @@
 
 <script>
 
-import { roleManage, queryRolePermission, addAuditRole, getAllPermission, deleteRole } from '@/service/getData'
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {addAuditRole, deleteRole, getAllPermission, queryRolePermission, roleManage} from '@/service/getData'
+import {getStore, removeStore, setStore} from '@/config/storage';
 
 export default {
   data() {

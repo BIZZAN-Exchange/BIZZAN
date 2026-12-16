@@ -296,14 +296,14 @@
       queryOrder() {
         if (this.rangeDate.length == 0) {
           this.$Message.error("请选择搜索日期范围");
-          return;
+
         } else {
           try {
             this.page = 1;
             this.getList(this.page);
           } catch (ex) {
             this.$Message.error("请选择搜索日期范围");
-            return;
+
           }
         }
       },

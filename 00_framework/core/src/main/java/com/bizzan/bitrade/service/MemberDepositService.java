@@ -37,7 +37,7 @@ public class MemberDepositService extends BaseService<MemberDeposit> {
         List<OrderSpecifier> orderSpecifiers = pageModel.getOrderSpecifiers();
         query.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()])) ;
         long total = query.fetchCount() ;
-        query.offset(pageModel.getPageSize()*(pageModel.getPageNo()-1)).limit(pageModel.getPageSize());
+        query.offset((long) pageModel.getPageSize() *(pageModel.getPageNo()-1)).limit(pageModel.getPageSize());
         List<MemberDepositVO> list = query.fetch() ;
         return new PageImpl<MemberDepositVO>(list,pageModel.getPageable(),total);
     }

@@ -169,10 +169,7 @@ public class CheckMemberApplicationJob {
 		Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());
         int hour = calendar.get(Calendar.HOUR_OF_DAY); // 每日不同时间段需要不同成交量体现
-        
-        if(hour >= 0 && hour <= 6) {
-        	return true;
-        }
-        return false;
-	}
+
+        return hour >= 0 && hour <= 6;
+    }
 }

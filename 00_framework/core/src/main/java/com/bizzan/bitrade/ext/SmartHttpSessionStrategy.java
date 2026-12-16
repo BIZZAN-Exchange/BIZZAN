@@ -11,9 +11,9 @@ import javax.servlet.http.HttpServletResponse;
 
 
 public class SmartHttpSessionStrategy implements HttpSessionStrategy {
-    private CookieHttpSessionStrategy browser;
-    private HeaderHttpSessionStrategy api;
-    private String tokenName = "x-auth-token";
+    private final CookieHttpSessionStrategy browser;
+    private final HeaderHttpSessionStrategy api;
+    private final String tokenName = "x-auth-token";
 
     public SmartHttpSessionStrategy(CookieHttpSessionStrategy browser, HeaderHttpSessionStrategy api) {
         this.browser = browser;

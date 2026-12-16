@@ -36,7 +36,8 @@
 <script>
 import Vue from 'vue';
 import VueI18n from 'vue-i18n';
-import { setTimeout } from 'timers';
+import {setTimeout} from 'timers';
+
 Vue.use(VueI18n);
 export default {
     name: 'tagsPageOpened',

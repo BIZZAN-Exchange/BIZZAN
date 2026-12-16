@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @Slf4j
 public class ExchangeTradeConsumer {
-	private Logger logger = LoggerFactory.getLogger(ExchangeTradeConsumer.class);
+	private final Logger logger = LoggerFactory.getLogger(ExchangeTradeConsumer.class);
 	@Autowired
 	private CoinProcessorFactory coinProcessorFactory;
 	@Autowired
@@ -40,7 +40,7 @@ public class ExchangeTradeConsumer {
 	private NettyHandler nettyHandler;
 	@Value("${second.referrer.award}")
 	private boolean secondReferrerAward;
-	private ExecutorService executor = new ThreadPoolExecutor(30, 100, 0L, TimeUnit.MILLISECONDS,
+	private final ExecutorService executor = new ThreadPoolExecutor(30, 100, 0L, TimeUnit.MILLISECONDS,
 			new LinkedBlockingQueue<Runnable>(1024), new ThreadPoolExecutor.AbortPolicy());
 	@Autowired
 	private ExchangePushJob pushJob;
@@ -153,7 +153,7 @@ public class ExchangeTradeConsumer {
 	}
 
 	public class HandleTradeThread implements Runnable {
-		private ConsumerRecord<String, String> record;
+		private final ConsumerRecord<String, String> record;
 
 		private HandleTradeThread(ConsumerRecord<String, String> record) {
 			this.record = record;

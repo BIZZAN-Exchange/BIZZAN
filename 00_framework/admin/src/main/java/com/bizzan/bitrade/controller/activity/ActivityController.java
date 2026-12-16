@@ -3,12 +3,12 @@ package com.bizzan.bitrade.controller.activity;
 import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
+import com.bizzan.bitrade.core.Encrypt;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.DateUtil;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
-import com.bizzan.bitrade.core.Encrypt;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.util.Assert;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -348,7 +349,7 @@ public class ActivityController extends BaseAdminController {
 				return error("活动币钱包不存在");
 			}
 			// 分发数量 = 持仓 / 总持仓 * 活动供应量
-			BigDecimal disAmount = order.getFreezeAmount().divide(activity.getFreezeAmount()).multiply(activity.getTotalSupply()).setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+			BigDecimal disAmount = order.getFreezeAmount().divide(activity.getFreezeAmount()).multiply(activity.getTotalSupply()).setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
 			// 用户钱包增加资产
 			memberWalletService.increaseBalance(distributeWallet.getId(), disAmount);
 
@@ -561,8 +562,8 @@ public class ActivityController extends BaseAdminController {
 			lo.setTitle(activity.getTitle());
 			lo.setTotalLocked(order.getAmount().multiply(activity.getReleaseTimes()));
 			lo.setReleaseTimes(activity.getReleaseTimes());
-			lo.setOriginReleaseamount(order.getAmount().multiply(activity.getReleaseTimes()).divide(BigDecimal.valueOf(activity.getLockedDays()), 8, BigDecimal.ROUND_HALF_DOWN));
-			lo.setCurrentReleaseamount(order.getAmount().multiply(activity.getReleaseTimes()).divide(BigDecimal.valueOf(activity.getLockedDays()), 8, BigDecimal.ROUND_HALF_DOWN));
+			lo.setOriginReleaseamount(order.getAmount().multiply(activity.getReleaseTimes()).divide(BigDecimal.valueOf(activity.getLockedDays()), 8, RoundingMode.HALF_DOWN));
+			lo.setCurrentReleaseamount(order.getAmount().multiply(activity.getReleaseTimes()).divide(BigDecimal.valueOf(activity.getLockedDays()), 8, RoundingMode.HALF_DOWN));
 			lo.setTotalRelease(BigDecimal.ZERO);
 			lo.setLockedInvite(activity.getMiningInvite());
 			lo.setLockedInvitelimit(activity.getMiningInvitelimit());
@@ -714,7 +715,7 @@ public class ActivityController extends BaseAdminController {
 
 		// 检查余额是否充足
 		BigDecimal totalAcceptCoinAmount = BigDecimal.ZERO;
-		totalAcceptCoinAmount = amount.add(activity.getLockedFee()).setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+		totalAcceptCoinAmount = amount.add(activity.getLockedFee()).setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
 
 		if(acceptCoinWallet.getBalance().compareTo(totalAcceptCoinAmount) < 0){
 			return MessageResult.error("用户余额不足");

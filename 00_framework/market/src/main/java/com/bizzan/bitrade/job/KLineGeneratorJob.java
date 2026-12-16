@@ -11,10 +11,7 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.logging.SimpleFormatter;
 
 /**
  * 生成各时间段的K线信息
@@ -34,7 +31,7 @@ public class KLineGeneratorJob {
 	@Autowired
 	private KlineRobotMarketService klineRobotMarketService;
 
-	public static String PERIOD[] ={ "1min", "5min", "15min", "30min", "60min","4hour", "1day", "1mon", "1week" };
+	public static String[] PERIOD ={ "1min", "5min", "15min", "30min", "60min","4hour", "1day", "1mon", "1week" };
 
     /**
      * 每分钟定时器，处理分钟K线

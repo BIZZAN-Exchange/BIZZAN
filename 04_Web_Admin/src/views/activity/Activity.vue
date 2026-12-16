@@ -73,10 +73,10 @@
 
 <script>
 
-  import { activityList, addActivity, modifyActivity, modifyActivityProgress,activityOrderList, distributeOrder, BASICURL } from '@/service/getData';
-  import { getStore, removeStore, setStore } from '@/config/storage';
+import {activityList, activityOrderList, BASICURL, distributeOrder, modifyActivityProgress} from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
 
-  export default{
+export default{
     data () {
       return {
         loginPassModal: false,

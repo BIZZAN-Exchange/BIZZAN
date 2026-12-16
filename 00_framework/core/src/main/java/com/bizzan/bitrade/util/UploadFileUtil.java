@@ -1,57 +1,21 @@
 package com.bizzan.bitrade.util;
 
-import org.apache.commons.io.IOUtils;
-import org.springframework.web.multipart.MultipartFile;
-
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
  * @date 2019/4/10
+ * 说明：此类仅用于图片压缩和文件头检测，不再用于文件上传存储
+ *       所有文件上传已统一使用 OSS/S3 云存储
  */
 public class UploadFileUtil {
-    public static String uploadFile(MultipartFile file, String fileName) throws IOException {
-        String directory = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        FileOutputStream fop = null;
-        try {
-            InputStream inputStream = file.getInputStream();
-            byte[] bytes = IOUtils.toByteArray(inputStream);
-            String uploadPath = "";
-            //constructs upload file path
-            if (System.getProperty("os.name").toLowerCase().contains("windows")) {
-                uploadPath = System.getProperty("user.dir") + File.separator + "webapp"
-                        + File.separator + "common/upload" + File.separator + directory;
-            } else {
-                //linux服务器上传  //System.getProperty("user.dir")+ File.separator+
-                uploadPath = "/web/upload" + File.separator + directory;
-            }
-            File file2 = new File(uploadPath);
-            if (!file2.exists()) {
-                file2.mkdirs();
-            }
-            String fileTrueName = uploadPath + File.separator + fileName;
-            File file3 = new File(fileTrueName);
-            if (!file3.exists()) {
-                file3.createNewFile();
-            }
-            fop = new FileOutputStream(file3);
-            fop.write(bytes);
-            fop.flush();
-            fop.close();
-            return "upload" + File.separator + directory + File.separator + fileName;
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            fop.close();
-        }
-        return null;
-    }
 
     /**
      * 按设置的宽度高度压缩图片文件<br> 先保存原文件，再压缩、上传
@@ -74,7 +38,7 @@ public class UploadFileUtil {
             String srcImgPath = newFile.getAbsoluteFile().toString();
             System.out.println(srcImgPath);
             String subfix = "jpg";
-            subfix = srcImgPath.substring(srcImgPath.lastIndexOf(".")+1,srcImgPath.length());
+            subfix = srcImgPath.substring(srcImgPath.lastIndexOf(".")+1);
 
             BufferedImage buffImg = null;
             if("png".equals(subfix)){

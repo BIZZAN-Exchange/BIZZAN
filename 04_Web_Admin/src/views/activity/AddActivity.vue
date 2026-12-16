@@ -240,11 +240,11 @@
 import dtime from 'time-formater'
 import smeditor from '@/SMEditor/SMEditor.vue'
 
-import { BASICURL,  addActivity, modifyActivity, activityDetail } from '@/service/getData';
-import { getStore, removeStore, setStore } from '@/config/storage';
+import {activityDetail, addActivity, BASICURL, modifyActivity} from '@/service/getData';
+import {getStore, removeStore, setStore} from '@/config/storage';
 
 
-  export default {
+export default {
 
     data () {
       return {

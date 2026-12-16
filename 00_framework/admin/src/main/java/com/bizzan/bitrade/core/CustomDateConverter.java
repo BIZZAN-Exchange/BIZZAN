@@ -36,7 +36,7 @@ public class CustomDateConverter implements Converter<String, Date> {
                 Date dtDate = formatter.parse(source);
                 return dtDate;
             } else if (source.matches("^\\d+$")) {
-                Long lDate = new Long(source);
+                Long lDate = Long.valueOf(source);
                 return new Date(lDate);
             }
         } catch (Exception e) {

@@ -73,8 +73,7 @@ public class JsonLoginHandler {
 		String channelId = ctx.channel().id().asLongText();
 		logger.info("[{}]用户登录成功，缓存Channel及Session信息，id分别为：[{}]，[{}]"
 				,userName,channelId,session.getId());
-		;
-		return "{'responseCode':'200','responseMessage':'操作成功'}";
+        return "{'responseCode':'200','responseMessage':'操作成功'}";
 	}
 
 }

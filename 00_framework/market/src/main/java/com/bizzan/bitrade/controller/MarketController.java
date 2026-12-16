@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 @Slf4j
@@ -83,7 +84,7 @@ public class MarketController {
             }
         }
         result.put("changeRank", rankThumbs); // 涨幅榜
-        Collections.sort(allThumbs, (o1, o2) -> 0 - o2.getChg().compareTo(o1.getChg()));
+        Collections.sort(allThumbs, (o1, o2) -> -o2.getChg().compareTo(o1.getChg()));
         int downLimit = allThumbs.size() > 10 ? 10 : allThumbs.size();
         List<CoinThumb> rankDownThumbs = new ArrayList<>();
         for(int i = 0; i < downLimit; i++) {
@@ -133,7 +134,7 @@ public class MarketController {
         JSONObject obj = new JSONObject();
         obj.put("buy", latestPrice);
         // 0.015为1.5%的买卖差价
-        obj.put("sell", latestPrice.subtract(latestPrice.multiply(new BigDecimal(0.011)).setScale(2, BigDecimal.ROUND_DOWN)));
+        obj.put("sell", latestPrice.subtract(latestPrice.multiply(new BigDecimal("0.011")).setScale(2, RoundingMode.DOWN)));
         mr.setData(obj);
         return mr;
     }

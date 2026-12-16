@@ -33,7 +33,7 @@ import org.apache.shiro.subject.SubjectContext;
 public interface HawkSubject extends Subject {
 	RequestPacket getHawkRequest();
 	ResponsePacket getHawkResponse();
-	public static class Builder extends Subject.Builder {
+	class Builder extends Subject.Builder {
 		public Builder(RequestPacket request, ResponsePacket response) {
 			this(SecurityUtils.getSecurityManager(), request, response);
 		}

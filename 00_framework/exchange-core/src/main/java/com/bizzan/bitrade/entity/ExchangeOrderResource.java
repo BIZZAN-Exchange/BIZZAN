@@ -18,5 +18,5 @@ public enum ExchangeOrderResource {
     /**
      * API
      */
-    API;
+    API
 }

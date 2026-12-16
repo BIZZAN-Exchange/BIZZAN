@@ -70,9 +70,8 @@
 
 <script>
 
-import { MemberRealNameList, MemberRealNameDetail, memberCheckPass, memberCheckNotPass } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
-import loginVue from '../login.vue';
+import {MemberRealNameDetail, MemberRealNameList} from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
 
 export default {
   data() {

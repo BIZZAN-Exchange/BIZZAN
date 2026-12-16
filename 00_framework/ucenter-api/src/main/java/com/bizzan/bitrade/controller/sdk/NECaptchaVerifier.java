@@ -6,7 +6,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 
-import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -78,12 +78,7 @@ public class NECaptchaVerifier {
             sb.append(key).append(params.get(key));
         }
         sb.append(secretKey);
-        try {
-            return DigestUtils.md5Hex(sb.toString().getBytes("UTF-8"));
-        } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();// 一般编码都支持的。。
-        }
-        return null;
+        return DigestUtils.md5Hex(sb.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     /**

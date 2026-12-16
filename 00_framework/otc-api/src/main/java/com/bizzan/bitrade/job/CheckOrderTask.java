@@ -1,13 +1,9 @@
 package com.bizzan.bitrade.job;
 
-import com.bizzan.bitrade.entity.Order;
 import com.bizzan.bitrade.service.OrderService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com

@@ -48,7 +48,7 @@ public class RewardRecordService extends BaseService {
         ArrayList<BooleanExpression> booleanExpressions = new ArrayList<>();
 
         Specification specification = new Specification<RewardRecord>() {
-            List<Predicate> predicates = new ArrayList<>();
+            final List<Predicate> predicates = new ArrayList<>();
 
             @Override
             public Predicate toPredicate(Root<RewardRecord> root, CriteriaQuery<?> criteriaQuery, CriteriaBuilder criteriaBuilder) {

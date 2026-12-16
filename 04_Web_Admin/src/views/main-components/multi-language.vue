@@ -9,6 +9,7 @@
 
 <script>
 import I18nConfig from "@/config/lang/config.js";
+
 export default {
     name: 'multiLanguage',
     data() {

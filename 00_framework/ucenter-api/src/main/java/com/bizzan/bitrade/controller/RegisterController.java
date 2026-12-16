@@ -1,47 +1,38 @@
 package com.bizzan.bitrade.controller;
 
-import com.aliyuncs.DefaultAcsClient;
-import com.aliyuncs.IAcsClient;
-import com.aliyuncs.dm.model.v20151123.*;
-import com.aliyuncs.exceptions.ClientException;
-import com.aliyuncs.http.MethodType;
-import com.aliyuncs.profile.*;
-import com.aliyuncs.regions.ProductDomain;
-import com.bizzan.bitrade.vendor.provider.EmailProvider;
-import freemarker.template.*;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.shiro.util.ByteSource;
-import org.springframework.beans.factory.annotation.*;
-import org.springframework.data.redis.core.*;
-import org.springframework.mail.javamail.*;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.stereotype.Controller;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.ui.freemarker.FreeMarkerTemplateUtils;
-import org.springframework.util.*;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
-import com.bizzan.bitrade.constant.*;
-import com.bizzan.bitrade.controller.sdk.*;
+import com.bizzan.bitrade.constant.CommonStatus;
+import com.bizzan.bitrade.constant.MemberLevelEnum;
+import com.bizzan.bitrade.constant.SysConstant;
+import com.bizzan.bitrade.controller.sdk.NECaptchaVerifier;
+import com.bizzan.bitrade.controller.sdk.NESecretPair;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
 import com.bizzan.bitrade.event.MemberEvent;
-import com.bizzan.bitrade.service.*;
+import com.bizzan.bitrade.service.CountryService;
+import com.bizzan.bitrade.service.LocaleMessageSourceService;
+import com.bizzan.bitrade.service.MemberService;
 import com.bizzan.bitrade.util.*;
+import com.bizzan.bitrade.vendor.provider.EmailProvider;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.util.ByteSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.Assert;
+import org.springframework.util.StringUtils;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
-import javax.mail.MessagingException;
-import javax.mail.internet.MimeMessage;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
-import java.io.IOException;
-import java.util.*;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.bizzan.bitrade.constant.SysConstant.*;
-import static com.bizzan.bitrade.constant.SysConstant.EMAIL_REG_CODE_PREFIX;
 import static com.bizzan.bitrade.util.MessageResult.error;
 import static com.bizzan.bitrade.util.MessageResult.success;
 import static org.springframework.util.Assert.isTrue;
@@ -80,7 +71,7 @@ public class RegisterController {
     @Resource
     private LocaleMessageSourceService localeMessageSourceService;
 
-    private String userNameFormat = "U%06d";
+    private final String userNameFormat = "U%06d";
     //短信上行验证
     private static final String captchaId = "b7df23a75b054789b77c9d2cc7804fe9"; // 验证码id
     private static final String secretId = "8835fbc77225f5cf8dbc58613d78d2c4"; // 密钥对id

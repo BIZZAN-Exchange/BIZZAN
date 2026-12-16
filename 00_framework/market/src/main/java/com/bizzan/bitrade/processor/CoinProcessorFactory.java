@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 public class CoinProcessorFactory {
-    private ConcurrentHashMap<String, CoinProcessor> processorMap;
+    private final ConcurrentHashMap<String, CoinProcessor> processorMap;
 
     public CoinProcessorFactory() {
         processorMap = new ConcurrentHashMap<>();

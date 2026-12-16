@@ -22,7 +22,7 @@ function getShortName(){
   let index = list.map(item=>item.key).indexOf(getLanguage())
   return {
     default: index!=-1?list[index].shortName:"",
-    list
+    list: list.slice() // 返回数组副本,避免引用问题
   }
 }
 //设置语言

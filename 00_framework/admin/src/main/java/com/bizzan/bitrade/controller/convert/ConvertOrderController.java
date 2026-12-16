@@ -1,14 +1,13 @@
 package com.bizzan.bitrade.controller.convert;
 
 import com.bizzan.bitrade.annotation.AccessLog;
-import com.bizzan.bitrade.constant.*;
+import com.bizzan.bitrade.constant.AdminModule;
+import com.bizzan.bitrade.constant.PageModel;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
-import com.bizzan.bitrade.entity.*;
+import com.bizzan.bitrade.entity.ConvertOrder;
+import com.bizzan.bitrade.entity.QConvertOrder;
 import com.bizzan.bitrade.model.screen.ConvertOrderScreen;
-import com.bizzan.bitrade.model.vo.WithdrawExcelVO;
-import com.bizzan.bitrade.model.vo.WithdrawVO;
-import com.bizzan.bitrade.service.*;
-import com.bizzan.bitrade.util.ExcelUtil;
+import com.bizzan.bitrade.service.ConvertOrderService;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.util.PredicateUtils;
 import com.querydsl.core.types.Predicate;
@@ -16,16 +15,14 @@ import com.querydsl.core.types.dsl.BooleanExpression;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**

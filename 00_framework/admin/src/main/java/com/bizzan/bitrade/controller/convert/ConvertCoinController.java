@@ -107,12 +107,4 @@ public class ConvertCoinController extends BaseAdminController {
         Page<ConvertCoin> pageResult = convertCoinService.findAll(null, pageModel.getPageable());
         return success(pageResult);
     }
-
-//    @PostMapping("all-coin-unit")
-//    @AccessLog(module = AdminModule.SYSTEM, operation = "查找convertcoin的unit")
-//    public MessageResult getAllCoinUnit() {
-//        List<String> list = convertCoinService.getAllCoinUnit();
-//        return MessageResult.getSuccessInstance(messageSource.getMessage("SUCCESS"), list);
-//    }
-
 }

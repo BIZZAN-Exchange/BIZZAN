@@ -1,5 +1,10 @@
 package com.bizzan.bitrade.controller;
 
+import com.bizzan.bitrade.entity.FavorSymbol;
+import com.bizzan.bitrade.entity.transform.AuthMember;
+import com.bizzan.bitrade.service.FavorSymbolService;
+import com.bizzan.bitrade.service.LocaleMessageSourceService;
+import com.bizzan.bitrade.util.MessageResult;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,15 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
-import com.bizzan.bitrade.entity.FavorSymbol;
-import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.service.FavorSymbolService;
-import com.bizzan.bitrade.service.LocaleMessageSourceService;
-import com.bizzan.bitrade.util.MessageResult;
+import java.util.List;
 
 import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-
-import java.util.List;
 
 
 @Slf4j

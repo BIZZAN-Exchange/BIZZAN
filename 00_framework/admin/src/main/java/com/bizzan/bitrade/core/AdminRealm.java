@@ -19,7 +19,7 @@ import org.apache.shiro.realm.AuthorizingRealm;
 import org.apache.shiro.session.Session;
 import org.apache.shiro.subject.PrincipalCollection;
 import org.apache.shiro.subject.Subject;
-import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Lazy;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -31,14 +31,19 @@ import java.util.List;
  * @date 2020年12月18日
  */
 @Slf4j
-@Component(value = "realm")
+// @Component(value = "realm")  // 注释掉，避免与ShiroConfig中的@Bean定义冲突导致循环依赖
 public class AdminRealm extends AuthorizingRealm {
 
     @Resource
+    @Lazy
     private SysRoleService sysRoleService;
+    
     @Resource
+    @Lazy
     private AdminService adminService;
+    
     @Resource
+    @Lazy
     private SysPermissionService sysPermissionService;
 
     /**

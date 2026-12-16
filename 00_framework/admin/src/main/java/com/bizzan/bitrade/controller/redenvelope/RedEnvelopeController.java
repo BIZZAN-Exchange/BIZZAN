@@ -175,8 +175,8 @@ public class RedEnvelopeController extends BaseController {
 			Coin coin = coinService.findByUnit(redEnvelope.getUnit());
 			Assert.notNull(coin, "无效的币种！");
 			redEnvelope.setUnit(unit);
-		};
-		if(maxRand != null) redEnvelope.setMaxRand(maxRand);
+		}
+        if(maxRand != null) redEnvelope.setMaxRand(maxRand);
 		if(totalAmount != null) redEnvelope.setTotalAmount(totalAmount);
 		if(count != null) redEnvelope.setCount(count);
 		if(logoImage != null) redEnvelope.setLogoImage(logoImage);

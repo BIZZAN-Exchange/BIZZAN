@@ -29,7 +29,7 @@ import org.slf4j.LoggerFactory;
  */
 public class HawkServerEncoder extends MessageToByteEncoder<ResponsePacket>{
 	private final static Logger LOGGER = LoggerFactory.getLogger(HawkServerEncoder.class);
-    private Codec codec;
+    private final Codec codec;
     public HawkServerEncoder() {
         this(new DefaultCodec());
     }

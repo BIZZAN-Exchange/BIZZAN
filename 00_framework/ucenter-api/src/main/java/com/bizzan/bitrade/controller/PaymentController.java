@@ -30,7 +30,7 @@ public class PaymentController extends BaseController {
     @Autowired
     private PaymentTypeRecordService paymentTypeRecordService;
 
-    private String[] colors = {"#f0a70a","#e5dc2a","#4fbe51","#d07e3b","#0a4bf0","#810af0","#2b9f76"};
+    private final String[] colors = {"#f0a70a","#e5dc2a","#4fbe51","#d07e3b","#0a4bf0","#810af0","#2b9f76"};
     // 查询所有支付方式
     @GetMapping("list")
     public MessageResult list() {

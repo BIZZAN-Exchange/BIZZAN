@@ -8,7 +8,8 @@ import com.amazonaws.auth.BasicAWSCredentials;
 import com.amazonaws.regions.Regions;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.AmazonS3ClientBuilder;
-import com.amazonaws.services.s3.model.*;
+import com.amazonaws.services.s3.model.ObjectMetadata;
+import com.amazonaws.services.s3.model.PutObjectRequest;
 import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.config.AliyunConfig;
 import com.bizzan.bitrade.config.S3Config;
@@ -18,7 +19,6 @@ import com.bizzan.bitrade.service.LocaleMessageSourceService;
 import com.bizzan.bitrade.util.FileUtil;
 import com.bizzan.bitrade.util.GeneratorUtil;
 import com.bizzan.bitrade.util.MessageResult;
-import com.bizzan.bitrade.util.UploadFileUtil;
 import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -28,7 +28,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
-import org.springframework.util.Assert;
 import org.springframework.util.Base64Utils;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -47,15 +46,14 @@ import java.util.Date;
 @Controller
 @RequestMapping("/common/upload")
 public class UploadController extends BaseController {
+    private static final Log log = LogFactory.getLog(UploadController.class);
+    // 防止路径遍历攻击
+    private static final String[] ALLOWED_EXTENSIONS = {"jpg", "jpeg", "gif", "png"};
+    private final Logger logger = LoggerFactory.getLogger(UploadController.class);
+    private final String allowedFormat = ".jpg,.gif,.png,.jpeg";
+    private final long maxAllowedSize = 1024 * 10000;
     @Autowired
     private LocaleMessageSourceService sourceService;
-
-    private static Log log = LogFactory.getLog(UploadController.class);
-    private Logger logger = LoggerFactory.getLogger(UploadController.class);
-    private String savePath = "data/upload/{:cate}/{yyyy}{mm}{dd}/{time}{rand:6}";
-    private String allowedFormat = ".jpg,.gif,.png";
-    private long maxAllowedSize = 1024 * 10000;
-
     @Autowired
     private AliyunConfig aliyunConfig;
 
@@ -68,10 +66,7 @@ public class UploadController extends BaseController {
     @RequestMapping(value = "/oss/image", method = RequestMethod.POST)
     @ResponseBody
     @AccessLog(module = AdminModule.COMMON, operation = "上传oss图片")
-    public String uploadOssImage(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            @RequestParam("file") MultipartFile file) throws IOException {
+    public String uploadOssImage(HttpServletRequest request, HttpServletResponse response, @RequestParam("file") MultipartFile file) throws IOException {
         log.info(request.getSession().getServletContext().getResource("/"));
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
@@ -82,50 +77,54 @@ public class UploadController extends BaseController {
             return MessageResult.error(500, sourceService.getMessage("FILE_NOT_FOUND")).toString();
         }
 
-        String directory = new SimpleDateFormat("yyyy/MM/dd/").format(new Date());
+        // 文件大小验证（10MB）
+        if (file.getSize() > maxAllowedSize) {
+            return MessageResult.error(500, sourceService.getMessage("FILE_SIZE_EXCEED")).toString();
+        }
+        
+        // 文件名验证
         String fileName = file.getOriginalFilename();
-        String suffix = fileName.substring(fileName.lastIndexOf("."), fileName.length());
+        if (fileName == null || fileName.isEmpty()) {
+            return MessageResult.error(500, "文件名无效").toString();
+        }
+        
+        // 防止路径遍历攻击
+        fileName = new java.io.File(fileName).getName();
+        
+        // 文件类型验证（扩展名白名单）
+        String suffix = fileName.substring(fileName.lastIndexOf(".")).toLowerCase();
+        boolean allowedType = false;
+        for (String ext : ALLOWED_EXTENSIONS) {
+            if (suffix.equals("." + ext)) {
+                allowedType = true;
+                break;
+            }
+        }
+        if (!allowedType) {
+            return MessageResult.error(500, "不支持的文件类型，仅支持: jpg, jpeg, gif, png").toString();
+        }
+        
+        // 文件内容验证（魔数检查）
+        try {
+            String fileType = FileUtil.getFileHeader(file.getInputStream());
+            if (fileType == null || !fileType.toLowerCase().contains("image")) {
+                return MessageResult.error(500, "文件内容不是有效的图片").toString();
+            }
+        } catch (Exception e) {
+            log.error("文件内容验证失败", e);
+            return MessageResult.error(500, "文件内容验证失败").toString();
+        }
+
+        String directory = new SimpleDateFormat("yyyy/MM/dd/").format(new Date());
         String key = directory + GeneratorUtil.getUUID() + suffix;
 
         return doUpload(file, key);
     }
 
-    @RequestMapping(value = "/local/image", method = RequestMethod.POST)
-    @ResponseBody
-    @AccessLog(module = AdminModule.COMMON, operation = "上传本地图片")
-    public String uploadLocalImage(HttpServletRequest request, HttpServletResponse response,
-                                   @RequestParam("file") MultipartFile file) throws IOException {
-        log.info(request.getSession().getServletContext().getResource("/").toString());
-        response.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html; charset=UTF-8");
-        Assert.isTrue(ServletFileUpload.isMultipartContent(request), sourceService.getMessage("FORM_FORMAT_ERROR"));
-        Assert.isTrue(file != null, sourceService.getMessage("NOT_FIND_FILE"));
-        //验证文件类型
-        String fileName = file.getOriginalFilename();
-        String suffix = fileName.substring(fileName.lastIndexOf("."), fileName.length());
-        if (!allowedFormat.contains(suffix.trim().toLowerCase())) {
-            return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT")).toString();
-        }
-        String result = UploadFileUtil.uploadFile(file, fileName);
-        if (result != null) {
-            MessageResult mr = new MessageResult(0, sourceService.getMessage("UPLOAD_SUCCESS"));
-            mr.setData(result);
-            return mr.toString();
-        } else {
-            MessageResult mr = new MessageResult(0, sourceService.getMessage("FAILED_TO_WRITE"));
-            mr.setData(result);
-            return mr.toString();
-        }
-    }
-
-
     @RequestMapping(value = "/oss/app", method = RequestMethod.POST)
     @ResponseBody
     @AccessLog(module = AdminModule.COMMON, operation = "上传oss包")
-    public String uploadOssApp(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            @RequestParam("file") MultipartFile file) throws IOException {
+    public String uploadOssApp(HttpServletRequest request, HttpServletResponse response, @RequestParam("file") MultipartFile file) throws IOException {
         log.info(request.getSession().getServletContext().getResource("/"));
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
@@ -135,11 +134,26 @@ public class UploadController extends BaseController {
         if (file == null) {
             return MessageResult.error(500, sourceService.getMessage("FILE_NOT_FOUND")).toString();
         }
-
-        String directory = "appdownload/";
+        
+        // 文件大小验证（50MB）
+        if (file.getSize() > 50 * 1024 * 1024) {
+            return MessageResult.error(500, "文件大小不能超过50MB").toString();
+        }
+        
+        // 文件名安全处理
         String fileName = file.getOriginalFilename();
-//        String suffix = fileName.substring(fileName.lastIndexOf("."), fileName.length());
-        String key = directory + fileName;
+        if (fileName == null || fileName.isEmpty()) {
+            return MessageResult.error(500, "文件名无效").toString();
+        }
+        
+        // 防止路径遍历攻击
+        fileName = new java.io.File(fileName).getName();
+        
+        // 使用UUID重命名文件，避免文件名冲突和路径遍历
+        String suffix = fileName.substring(fileName.lastIndexOf("."));
+        String safeFileName = GeneratorUtil.getUUID() + suffix;
+        String directory = "appdownload/";
+        String key = directory + safeFileName;
 
         return doUpload(file, key);
     }
@@ -196,35 +210,39 @@ public class UploadController extends BaseController {
     }
 
     private String doUpload(MultipartFile file, String key) {
-        if("s3".equals(ossName)){
-            return s3Upload(file,key);
-        }else {
-            return ossUpload(file,key);
+        if ("s3".equals(ossName)) {
+            return s3Upload(file, key);
+        } else {
+            return ossUpload(file, key);
         }
     }
 
     private MessageResult doUpload(String key, byte[] bs) {
-        if("s3".equals(ossName)){
-            return s3Upload(key,bs);
-        }else {
-            return ossUpload(key,bs);
+        if ("s3".equals(ossName)) {
+            return s3Upload(key, bs);
+        } else {
+            return ossUpload(key, bs);
         }
     }
 
     private String s3Upload(MultipartFile file, String key) {
-        String[] split =s3Config.getRegionsName().split("-");
+        String[] split = s3Config.getRegionsName().split("-");
         String regionName = "";
         for (String s : split) {
-            regionName = regionName + s.toUpperCase()+"_";
+            regionName = regionName + s.toUpperCase() + "_";
         }
-        regionName = regionName.substring(0,regionName.length()-1);
-        BasicAWSCredentials awsCreds= new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
-        AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds))
-                .withRegion(Regions.valueOf(regionName)).build();
+        regionName = regionName.substring(0, regionName.length() - 1);
+        BasicAWSCredentials awsCreds = new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
+        AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds)).withRegion(Regions.valueOf(regionName)).build();
 
         PutObjectRequest putRequest = null;
         try {
-            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, FileUtil.multipartFileToFile(file));
+            // ✅ 直接使用InputStream上传，无需创建临时文件
+            ObjectMetadata metadata = new ObjectMetadata();
+            metadata.setContentLength(file.getSize());
+            metadata.setContentType(file.getContentType());
+            
+            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, file.getInputStream(), metadata);
 //            AccessControlList acl = new AccessControlList();
 //            acl.grantPermission(GroupGrantee.AllUsers, Permission.Read);
 //            putRequest.setAccessControlList(acl);
@@ -242,20 +260,19 @@ public class UploadController extends BaseController {
     }
 
     private MessageResult s3Upload(String key, byte[] bs) {
-        String[] split =s3Config.getRegionsName().split("-");
+        String[] split = s3Config.getRegionsName().split("-");
         String regionName = "";
         for (String s : split) {
-            regionName = regionName + s.toUpperCase()+"_";
+            regionName = regionName + s.toUpperCase() + "_";
         }
-        regionName = regionName.substring(0,regionName.length()-1);
-        BasicAWSCredentials awsCreds= new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
-        AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds))
-                .withRegion(Regions.valueOf(regionName)).build();
+        regionName = regionName.substring(0, regionName.length() - 1);
+        BasicAWSCredentials awsCreds = new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
+        AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds)).withRegion(Regions.valueOf(regionName)).build();
 
         PutObjectRequest putRequest = null;
         try {
             InputStream is = new ByteArrayInputStream(bs);
-            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, is,new ObjectMetadata());
+            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, is, new ObjectMetadata());
 //            AccessControlList acl = new AccessControlList();
 //            acl.grantPermission(GroupGrantee.AllUsers, Permission.Read);
 //            putRequest.setAccessControlList(acl);
@@ -294,7 +311,7 @@ public class UploadController extends BaseController {
         }
     }
 
-    private MessageResult ossUpload(String key, byte[] bs)  {
+    private MessageResult ossUpload(String key, byte[] bs) {
         OSSClient ossClient = new OSSClient(aliyunConfig.getOssEndpoint(), aliyunConfig.getAccessKeyId(), aliyunConfig.getAccessKeySecret());
         try {
             //使用apache提供的工具类操作流
@@ -308,7 +325,7 @@ public class UploadController extends BaseController {
             return mr;
         } catch (Exception ee) {
             return MessageResult.error(500, sourceService.getMessage("REQUEST_FAILED"));
-        }finally {
+        } finally {
             ossClient.shutdown();
         }
     }

@@ -1,8 +1,8 @@
 package com.bizzan.bitrade.util;
 
 
+import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.json.JSONObject;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
@@ -13,7 +13,7 @@ import org.apache.http.impl.client.DefaultHttpClient;
 import org.apache.http.util.EntityUtils;
 
 import java.io.IOException;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
@@ -25,7 +25,7 @@ public class HttpClientUtil {
         HttpPost httpPost=new HttpPost(url);
         httpPost.setHeader("Content-Type", "application/json;charset=UTF-8");
         httpPost.setHeader(tokenKey,tokenValue);
-        StringEntity entity = new StringEntity(jsonObject.toString(), Charset.forName("UTF-8"));
+        StringEntity entity = new StringEntity(jsonObject.toString(), StandardCharsets.UTF_8);
         entity.setContentEncoding("UTF-8");
         // 发送Json格式的数据请求
         entity.setContentType("application/json");

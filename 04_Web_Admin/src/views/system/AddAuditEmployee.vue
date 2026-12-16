@@ -87,9 +87,8 @@
 
 <script>
 
-import { setStore, getStore, removeStore } from '@/config/storage';
-import { roleManage, departmentManage, addAuditEmployee, employeeDetail } from '@/service/getData'
-
+import {getStore} from '@/config/storage';
+import {addAuditEmployee, departmentManage, employeeDetail, roleManage} from '@/service/getData'
 
 
 export default {

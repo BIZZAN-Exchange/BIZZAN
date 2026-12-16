@@ -37,25 +37,6 @@ public class MessageResult {
 	private int code;
 	private String message;
 	private Object Data;
-	
-	private String totalPage;
-	private String totalElement;
-
-    public String getTotalPage() {
-        return totalPage;
-    }
-
-    public void setTotalPage(String totalPage) {
-        this.totalPage = totalPage;
-    }
-
-    public String getTotalElement() {
-        return totalElement;
-    }
-
-    public void setTotalElement(String totalElement) {
-        this.totalElement = totalElement;
-    }
 
     public int getCode() {
 		return code;
@@ -80,11 +61,5 @@ public class MessageResult {
 	}
 	public void setData(Object data) {
 		Data = data;
-	}
-
-	public static MessageResult getSuccessInstance(String message ,Object data){
-		MessageResult result = success(message);
-		result.setData(data);
-		return result ;
 	}
 }

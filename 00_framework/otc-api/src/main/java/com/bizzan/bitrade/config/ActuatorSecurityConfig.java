@@ -12,17 +12,18 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 @EnableWebSecurity
 public class ActuatorSecurityConfig extends WebSecurityConfigurerAdapter {
 
-	@Autowired
-	Environment env;
+    @Autowired
+    Environment env;
 
-	@Override
-	protected void configure(HttpSecurity http) throws Exception {
-		String contextPath = env.getProperty("management.context-path");
-		if (StringUtils.isEmpty(contextPath)) {
-			contextPath = "";
-		}
-		http.csrf().disable();
-		http.authorizeRequests().antMatchers("/**" + contextPath + "/**").authenticated().anyRequest().permitAll().and()
-				.httpBasic();
-	}
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        String contextPath = env.getProperty("management.context-path");
+        if (StringUtils.isEmpty(contextPath)) {
+            contextPath = "";
+        }
+
+
+        // 限制访问权限：仅允许管理员访问actuator端点
+        http.authorizeRequests().antMatchers("/**" + contextPath + "/**").hasRole("ADMIN").anyRequest().permitAll().and().httpBasic();
+    }
 }

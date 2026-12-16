@@ -56,8 +56,9 @@
 
 <script>
 import dtime from "time-formater";
-import { exgOrderDetail, queryBBOrder } from "@/service/getData";
-import { setStore, getStore, removeStore } from "@/config/storage";
+import {exgOrderDetail, queryBBOrder} from "@/service/getData";
+import {getStore} from "@/config/storage";
+
 export default {
   data() {
     return {

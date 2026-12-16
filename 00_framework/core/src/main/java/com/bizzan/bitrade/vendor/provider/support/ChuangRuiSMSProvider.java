@@ -26,12 +26,12 @@ import java.util.List;
 @Slf4j
 public class ChuangRuiSMSProvider implements SMSProvider {
 
-    private String gateway;
-    private String username;
-    private String password;
-    private String sign;
-    private String accesskey;
-    private String accessSecret;
+    private final String gateway;
+    private final String username;
+    private final String password;
+    private final String sign;
+    private final String accesskey;
+    private final String accessSecret;
     
     @Autowired
     private SmsService smsService;

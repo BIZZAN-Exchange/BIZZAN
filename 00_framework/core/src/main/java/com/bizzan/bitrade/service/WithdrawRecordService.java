@@ -6,7 +6,6 @@ import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.constant.WithdrawStatus;
 import com.bizzan.bitrade.dao.WithdrawRecordDao;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.pagination.Criteria;
 import com.bizzan.bitrade.pagination.PageListMapResult;
 import com.bizzan.bitrade.pagination.PageResult;
@@ -35,6 +34,7 @@ import static com.bizzan.bitrade.constant.BooleanEnum.IS_FALSE;
 import static com.bizzan.bitrade.constant.WithdrawStatus.FAIL;
 import static com.bizzan.bitrade.constant.WithdrawStatus.PROCESSING;
 import static com.bizzan.bitrade.entity.QWithdrawRecord.withdrawRecord;
+import static com.bizzan.bitrade.entity.QMember.member;
 import static org.springframework.util.Assert.isTrue;
 import static org.springframework.util.Assert.notNull;
 
@@ -45,15 +45,13 @@ import static org.springframework.util.Assert.notNull;
 @Service
 @Slf4j
 public class WithdrawRecordService extends BaseService {
-    private Logger logger = LoggerFactory.getLogger(WithdrawRecordService.class);
+    private final Logger logger = LoggerFactory.getLogger(WithdrawRecordService.class);
     @Autowired
     private WithdrawRecordDao withdrawApplyDao;
     @Autowired
     private MemberWalletService walletService;
     @Autowired
     private MemberTransactionService transactionService;
-    @Autowired
-    ESUtils esUtils;
 
     public WithdrawRecord save(WithdrawRecord withdrawApply) {
         return withdrawApplyDao.save(withdrawApply);
@@ -84,7 +82,7 @@ public class WithdrawRecordService extends BaseService {
             jpaQuery.where(predicateList.toArray(new Predicate[predicateList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -245,7 +243,7 @@ public class WithdrawRecordService extends BaseService {
                         QWithdrawRecord.withdrawRecord.remark)
         ).from(QWithdrawRecord.withdrawRecord, QMember.member).where(predicates.toArray(new BooleanExpression[predicates.size()]));
         query.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
-        List<WithdrawRecordVO> list = query.offset((pageModel.getPageNo() - 1) * pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
+        List<WithdrawRecordVO> list = query.offset((long) (pageModel.getPageNo() - 1) * pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
         long total = query.fetchCount();
         return new PageImpl<>(list, pageModel.getPageable(), total);
 

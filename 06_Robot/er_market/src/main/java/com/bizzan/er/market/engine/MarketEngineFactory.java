@@ -2,25 +2,22 @@ package com.bizzan.er.market.engine;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import com.alibaba.fastjson.JSONObject;
 
 import com.bizzan.er.market.entity.CoinThumb;
-import com.bizzan.er.market.utils.MessageResult;
 
 public class MarketEngineFactory {
 	
-	private ConcurrentHashMap<String, MarketEngine> engineMap;
+	private final ConcurrentHashMap<String, MarketEngine> engineMap;
 
-	private List<String> engineOrders = new ArrayList<String>(){
+	private final List<String> engineOrders = new ArrayList<String>(){
 		{
 			add("Huobi");
 			add("Binance");
 			add("Okex");
-			add("Zb");
+			//add("Fxh");
 		}
 	};
 

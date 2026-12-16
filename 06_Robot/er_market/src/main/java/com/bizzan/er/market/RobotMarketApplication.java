@@ -7,7 +7,7 @@ import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
-  * 获取主流交易所币种行情
+ * 获取主流交易所币种行情
  *
  */
 @EnableScheduling
@@ -15,7 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableDiscoveryClient
 @EnableEurekaClient
 public class RobotMarketApplication {
-    public static void main( String[] args ){
-    	SpringApplication.run(RobotMarketApplication.class,args);
+    public static void main(String[] args) {
+        SpringApplication.run(RobotMarketApplication.class, args);
     }
 }

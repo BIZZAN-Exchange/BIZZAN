@@ -88,15 +88,8 @@
 </template>
 
 <script>
-import Cookies from "js-cookie";
-import { setStore, getStore, removeStore } from "@/config/storage";
-import {
-  auditPass,
-  auditNoPass,
-  withdrawManage,
-  perTradeAll,
-  passCoinByOne
-} from "@/service/getData";
+import {getStore} from "@/config/storage";
+import {auditNoPass, auditPass, passCoinByOne, perTradeAll} from "@/service/getData";
 
 export default {
   data() {

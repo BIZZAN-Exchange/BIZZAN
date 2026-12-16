@@ -24,11 +24,7 @@ public class ValidateUtil {
 		if (StringUtils.isBlank(phone)) {
 			return false;
 		}
-		if (isChinaPhoneLegal(phone)){
-			return true;
-		}else {
-			return false;
-		}
+        return isChinaPhoneLegal(phone);
 	}
 	/**
 	 * 验证身份证号码格式
@@ -44,11 +40,8 @@ public class ValidateUtil {
 		if(str==null){
 			return true;
 		}
-		if(str=="" || str.length()==0){
-			return true;
-		}
-		return false;
-	}
+        return str == "" || str.length() == 0;
+    }
 	/**
 	 * 大陆手机号码11位数，匹配格式：前三位固定格式+后8位任意数
 	 * 此方法中前三位格式有：

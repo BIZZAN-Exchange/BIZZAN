@@ -56,7 +56,7 @@ public final class QuoteMessage {
 		}
 
 		@Override
-		public final com.google.protobuf.UnknownFieldSet getUnknownFields() {
+		public com.google.protobuf.UnknownFieldSet getUnknownFields() {
 			return com.google.protobuf.UnknownFieldSet.getDefaultInstance();
 		}
 
@@ -101,7 +101,7 @@ public final class QuoteMessage {
 			}
 		}
 
-		public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+		public static com.google.protobuf.Descriptors.Descriptor getDescriptor() {
 			return QuoteMessage.INTERNAL_STATIC_TUTORIAL_SIMPLERESPONSE_DESCRIPTOR;
 		}
 
@@ -159,7 +159,7 @@ public final class QuoteMessage {
 		private byte memoizedIsInitialized = -1;
 
 		@Override
-		public final boolean isInitialized() {
+		public boolean isInitialized() {
 			byte isInitialized = memoizedIsInitialized;
 			if (isInitialized == 1) {
 				return true;
@@ -327,7 +327,7 @@ public final class QuoteMessage {
 		public static final class Builder extends com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
 				// @@protoc_insertion_point(builder_implements:tutorial.SimpleResponse)
 				SimpleResponseOrBuilder {
-			public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+			public static com.google.protobuf.Descriptors.Descriptor getDescriptor() {
 				return QuoteMessage.INTERNAL_STATIC_TUTORIAL_SIMPLERESPONSE_DESCRIPTOR;
 			}
 
@@ -393,33 +393,33 @@ public final class QuoteMessage {
 
 			@Override
 			public Builder clone() {
-				return (Builder) super.clone();
+				return super.clone();
 			}
 
 			@Override
 			public Builder setField(com.google.protobuf.Descriptors.FieldDescriptor field, Object value) {
-				return (Builder) super.setField(field, value);
+				return super.setField(field, value);
 			}
 
 			@Override
 			public Builder clearField(com.google.protobuf.Descriptors.FieldDescriptor field) {
-				return (Builder) super.clearField(field);
+				return super.clearField(field);
 			}
 
 			@Override
 			public Builder clearOneof(com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-				return (Builder) super.clearOneof(oneof);
+				return super.clearOneof(oneof);
 			}
 
 			@Override
 			public Builder setRepeatedField(com.google.protobuf.Descriptors.FieldDescriptor field, int index,
 					Object value) {
-				return (Builder) super.setRepeatedField(field, index, value);
+				return super.setRepeatedField(field, index, value);
 			}
 
 			@Override
 			public Builder addRepeatedField(com.google.protobuf.Descriptors.FieldDescriptor field, Object value) {
-				return (Builder) super.addRepeatedField(field, value);
+				return super.addRepeatedField(field, value);
 			}
 
 			@Override
@@ -448,7 +448,7 @@ public final class QuoteMessage {
 			}
 
 			@Override
-			public final boolean isInitialized() {
+			public boolean isInitialized() {
 				return true;
 			}
 
@@ -570,12 +570,12 @@ public final class QuoteMessage {
 			}
 
 			@Override
-			public final Builder setUnknownFields(final com.google.protobuf.UnknownFieldSet unknownFields) {
+			public Builder setUnknownFields(final com.google.protobuf.UnknownFieldSet unknownFields) {
 				return this;
 			}
 
 			@Override
-			public final Builder mergeUnknownFields(final com.google.protobuf.UnknownFieldSet unknownFields) {
+			public Builder mergeUnknownFields(final com.google.protobuf.UnknownFieldSet unknownFields) {
 				return this;
 			}
 

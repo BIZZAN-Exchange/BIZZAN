@@ -6,7 +6,6 @@ import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
 import com.bizzan.bitrade.dto.CoinDTO;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.*;
 import com.querydsl.core.types.dsl.BooleanExpression;
@@ -52,7 +51,7 @@ import static org.springframework.util.Assert.notNull;
 @Slf4j
 public class CoinController extends BaseAdminController {
 
-    private Logger logger = LoggerFactory.getLogger(BaseAdminController.class);
+    private final Logger logger = LoggerFactory.getLogger(BaseAdminController.class);
 
     @Autowired
     private HotTransferRecordService hotTransferRecordService;
@@ -81,9 +80,6 @@ public class CoinController extends BaseAdminController {
 
     @Autowired
     private MemberTransactionService memberTransactionService;
-
-    @Autowired
-    private ESUtils esUtils;
 
     @Autowired
     JDBCUtils jdbcUtils;
@@ -229,6 +225,12 @@ public class CoinController extends BaseAdminController {
     }
 
     public static String getSend(String url, Map<String, String> paramsMap) {
+        // SSRF防护: 验证URL合法性
+        if (!isSafeUrl(url)) {
+            log.error("getSend: Invalid URL - {}", url);
+            return "";
+        }
+        
         HttpClient client = new HttpClient();
         client.setConnectionTimeout(10000);
         client.setTimeout(50000);
@@ -251,6 +253,45 @@ public class CoinController extends BaseAdminController {
             log.error("getSend error!", e);
         }
         return "";
+    }
+    
+    /**
+     * 验证URL是否安全，防止SSRF攻击
+     * @param url 待验证的URL
+     * @return true表示URL安全
+     */
+    private static boolean isSafeUrl(String url) {
+        if (url == null || url.trim().isEmpty()) {
+            return false;
+        }
+        
+        // 只允许 http/https 协议
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            return false;
+        }
+        
+        // 禁止内网地址和特殊地址
+        try {
+            java.net.URI uri = new java.net.URI(url);
+            String host = uri.getHost();
+            if (host == null) {
+                return false;
+            }
+            
+            // 检查是否为内网IP或危险地址
+            if (host.contains("localhost") || 
+                host.contains("127.0.0.1") ||
+                host.matches("10\\.\\d+\\.\\d+\\.\\d+") ||
+                host.matches("192\\.168\\.\\d+\\.\\d+") ||
+                host.matches("172\\.(1[6-9]|2\\d|3[01])\\.\\d+\\.\\d+") ||
+                host.contains("169.254.169.254")) { // AWS元数据地址
+                return false;
+            }
+        } catch (java.net.URISyntaxException e) {
+            return false;
+        }
+        
+        return true;
     }
 
     private BigDecimal getRPCWalletBalance(String url, String unit) {
@@ -366,7 +407,7 @@ public class CoinController extends BaseAdminController {
         }
         String url = "http://SERVICE-RPC-" + coin.getUnit() + "/rpc/transfer?address={1}&amount={2}&fee={3}";
         MessageResult result = restTemplate.getForObject(url,
-                MessageResult.class, coin.getColdWalletAddress().toString(), amount, coin.getMinerFee());
+                MessageResult.class, coin.getColdWalletAddress(), amount, coin.getMinerFee());
         logger.info("result = {}", result);
         if (result.getCode() == 0 && result.getData() != null) {
             HotTransferRecord hotTransferRecord = new HotTransferRecord();

@@ -71,8 +71,7 @@
 
 <script>
 
-import { MemberRealNameList, accessLog, queryBusinessAuth, createBusinessAuth, updateBusinessAuth, getCoinName } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {createBusinessAuth, getCoinName, queryBusinessAuth, updateBusinessAuth} from '@/service/getData';
 
 export default {
 	name: 'BondManage',

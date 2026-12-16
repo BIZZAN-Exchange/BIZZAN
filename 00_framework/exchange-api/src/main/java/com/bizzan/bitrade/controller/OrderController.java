@@ -2,32 +2,29 @@ package com.bizzan.bitrade.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.bizzan.bitrade.constant.BooleanEnum;
-import com.bizzan.bitrade.constant.MemberLevelEnum;
 import com.bizzan.bitrade.constant.SysConstant;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.MessageResult;
-
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.http.ResponseEntity;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
+
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 
 /**
  * 委托订单处理类
@@ -58,7 +55,7 @@ public class OrderController {
     private RestTemplate restTemplate;
     @Autowired
     private RedisTemplate redisTemplate;
-    private SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private final SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     /**
      * 添加委托订单
@@ -132,16 +129,16 @@ public class OrderController {
             return MessageResult.error(500, msService.getMessage("NONSUPPORT_COIN"));
         }
         //设置价格精度
-        price = price.setScale(exchangeCoin.getBaseCoinScale(), BigDecimal.ROUND_DOWN);
+        price = price.setScale(exchangeCoin.getBaseCoinScale(), RoundingMode.DOWN);
         //委托数量和精度控制
         if (direction == ExchangeOrderDirection.BUY && type == ExchangeOrderType.MARKET_PRICE) {
-            amount = amount.setScale(exchangeCoin.getBaseCoinScale(), BigDecimal.ROUND_DOWN);
+            amount = amount.setScale(exchangeCoin.getBaseCoinScale(), RoundingMode.DOWN);
             //最小成交额控制
             if (amount.compareTo(exchangeCoin.getMinTurnover()) < 0) {
                 return MessageResult.error(500, msService.getMessage("LOWEST_TURNOVER") + exchangeCoin.getMinTurnover());
             }
         } else {
-            amount = amount.setScale(exchangeCoin.getCoinScale(), BigDecimal.ROUND_DOWN);
+            amount = amount.setScale(exchangeCoin.getCoinScale(), RoundingMode.DOWN);
             //成交量范围控制
             if(exchangeCoin.getMaxVolume()!=null&&exchangeCoin.getMaxVolume().compareTo(BigDecimal.ZERO)!=0
                     &&exchangeCoin.getMaxVolume().compareTo(amount)<0){
@@ -371,16 +368,16 @@ public class OrderController {
             return MessageResult.error(500, msService.getMessage("NONSUPPORT_COIN"));
         }
         //设置价格精度
-        price = price.setScale(exchangeCoin.getBaseCoinScale(), BigDecimal.ROUND_DOWN);
+        price = price.setScale(exchangeCoin.getBaseCoinScale(), RoundingMode.DOWN);
         //委托数量和精度控制
         if (direction == ExchangeOrderDirection.BUY && type == ExchangeOrderType.MARKET_PRICE) {
-            amount = amount.setScale(exchangeCoin.getBaseCoinScale(), BigDecimal.ROUND_DOWN);
+            amount = amount.setScale(exchangeCoin.getBaseCoinScale(), RoundingMode.DOWN);
             //最小成交额控制
             if (amount.compareTo(exchangeCoin.getMinTurnover()) < 0) {
                 return MessageResult.error(500, msService.getMessage("MINIMUM_TURNOVER") + exchangeCoin.getMinTurnover());
             }
         } else {
-            amount = amount.setScale(exchangeCoin.getCoinScale(), BigDecimal.ROUND_DOWN);
+            amount = amount.setScale(exchangeCoin.getCoinScale(), RoundingMode.DOWN);
             //成交量范围控制
             if(exchangeCoin.getMaxVolume()!=null&&exchangeCoin.getMaxVolume().compareTo(BigDecimal.ZERO)!=0
                     &&exchangeCoin.getMaxVolume().compareTo(amount)<0){

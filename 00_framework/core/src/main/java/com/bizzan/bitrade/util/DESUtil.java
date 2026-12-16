@@ -7,7 +7,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.DESKeySpec;
 import javax.crypto.spec.IvParameterSpec;
-import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -65,7 +65,7 @@ public class DESUtil {
 		try {
 			byte[] theKey = null;
 			String jqstr = getstrByte(keyStr).substring(0,8).toUpperCase();
-			theKey = jqstr.getBytes(ENCODED_ASCII);
+			theKey = jqstr.getBytes(StandardCharsets.US_ASCII);
 			Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_CBC);
 			DESKeySpec desKeySpec = new DESKeySpec(theKey);
 			SecretKeyFactory keyFactory = SecretKeyFactory.getInstance("DES");
@@ -89,12 +89,8 @@ public class DESUtil {
 		}
 		MessageDigest messageDigest = getMessageDigest();
 		byte[] digest;
-		try {
-			digest = messageDigest.digest(str.getBytes("ASCII"));
-		} catch (UnsupportedEncodingException e) {
-			throw new IllegalStateException("ASCII not supported!");
-		}
-		return new String(Hex.encodeHex(digest));
+        digest = messageDigest.digest(str.getBytes(StandardCharsets.US_ASCII));
+        return new String(Hex.encodeHex(digest));
 	}
 	
 	protected static final MessageDigest getMessageDigest() {
@@ -140,7 +136,7 @@ public class DESUtil {
 		return jmstr;
 	}
 	
-	public static String toHexString(byte b[]) {
+	public static String toHexString(byte[] b) {
 		StringBuffer hexString = new StringBuffer();
 		for (int i = 0; i < b.length; i++) {
 			String plainText = Integer.toHexString(0xff & b[i]);
@@ -195,7 +191,7 @@ public class DESUtil {
 		byte[] theKey = null;
 		String jqstr = getstrByte(key).substring(0,
 				8).toUpperCase();
-		theKey = jqstr.getBytes(ENCODED_ASCII);
+		theKey = jqstr.getBytes(StandardCharsets.US_ASCII);
 		Cipher cipher = Cipher.getInstance(CIPHER_INSTANCE_CBC);
 		DESKeySpec desKeySpec = new DESKeySpec(theKey);
 		SecretKeyFactory keyFactory = SecretKeyFactory.getInstance("DES");
@@ -209,7 +205,7 @@ public class DESUtil {
 	}
 
 	public static byte[] convertHexString(String ss) {
-		byte digest[] = new byte[ss.length() / 2];
+		byte[] digest = new byte[ss.length() / 2];
 		for (int i = 0; i < digest.length; i++) {
 			String byteString = ss.substring(2 * i, 2 * i + 2);
 			int byteValue = Integer.parseInt(byteString, 16);

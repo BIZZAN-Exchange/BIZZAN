@@ -42,7 +42,7 @@ import java.util.Map;
  */
 @SuppressWarnings("rawtypes")
 public class HawkShiroFilterFactoryBean implements FactoryBean , BeanPostProcessor{
-	private static transient final Logger log = LoggerFactory.getLogger(HawkShiroFilterFactoryBean.class);
+	private static final Logger log = LoggerFactory.getLogger(HawkShiroFilterFactoryBean.class);
 
 	private SecurityManager securityManager;
 	private Map<String, HFilter> filters;
@@ -134,7 +134,7 @@ public class HawkShiroFilterFactoryBean implements FactoryBean , BeanPostProcess
 
 	private static final class SpringShiroFilter extends AbstractShiroFilter {
 
-		protected SpringShiroFilter(SecurityManager webSecurityManager) {
+		private SpringShiroFilter(SecurityManager webSecurityManager) {
 			super();
 			if (webSecurityManager == null) {
 				throw new IllegalArgumentException("WebSecurityManager property cannot be null.");

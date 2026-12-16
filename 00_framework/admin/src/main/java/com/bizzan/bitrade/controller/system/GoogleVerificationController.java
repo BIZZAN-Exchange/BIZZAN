@@ -117,7 +117,7 @@ public class GoogleVerificationController {
             return MessageResult.error("Password cannot be empty");
         }
         try {
-            if(!(Md5.md5Digest(password + member.getSalt()).toLowerCase().equals(member.getPassword().toLowerCase()))){
+            if(!(Md5.md5Digest(password + member.getSalt()).equalsIgnoreCase(member.getPassword()))){
                 return MessageResult.error("密码错误");
             }
         } catch (Exception e) {

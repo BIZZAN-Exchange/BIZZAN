@@ -3,7 +3,6 @@ package com.bizzan.bitrade.controller;
 
 import com.bizzan.bitrade.coin.CoinExchangeFactory;
 import com.bizzan.bitrade.constant.*;
-import com.bizzan.bitrade.controller.BaseController;
 import com.bizzan.bitrade.core.DataException;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.*;
@@ -16,7 +15,6 @@ import com.bizzan.bitrade.util.Md5;
 import com.bizzan.bitrade.util.MessageResult;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.BooleanExpression;
-
 import lombok.extern.slf4j.Slf4j;
 import org.apache.catalina.servlet4preview.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,14 +26,12 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-
-import static com.bizzan.bitrade.constant.PayMode.*;
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-import static com.bizzan.bitrade.util.BigDecimalUtils.compare;
-
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.*;
+
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
+import static com.bizzan.bitrade.util.BigDecimalUtils.compare;
 
 
 /**
@@ -124,7 +120,7 @@ public class AdvertiseController extends BaseController {
             PageModel pageModel,
             @SessionAttribute(SESSION_MEMBER) AuthMember shiroUser, HttpServletRequest request) {
         BooleanExpression eq = QAdvertise.advertise.member.id.eq(shiroUser.getId()).
-                and(QAdvertise.advertise.status.ne(AdvertiseControlStatus.TURNOFF));;
+                and(QAdvertise.advertise.status.ne(AdvertiseControlStatus.TURNOFF));
         if(request.getParameter("status") != null){
             eq.and(QAdvertise.advertise.status.eq(AdvertiseControlStatus.valueOf(request.getParameter("status"))));
         }

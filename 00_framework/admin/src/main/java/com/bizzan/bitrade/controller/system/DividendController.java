@@ -7,7 +7,6 @@ import com.bizzan.bitrade.constant.RewardRecordType;
 import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.BigDecimalUtils;
 import com.bizzan.bitrade.util.MessageResult;
@@ -54,8 +53,6 @@ public class DividendController extends BaseAdminController {
     private MemberService memberService;
     @Autowired
     private RewardRecordService rewardRecordService;
-    @Autowired
-    private ESUtils esUtils;
 
     /**
      * 查看手续费信息

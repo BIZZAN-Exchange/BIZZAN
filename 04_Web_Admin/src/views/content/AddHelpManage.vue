@@ -83,11 +83,11 @@
 import smeditor from '@/SMEditor/SMEditor.vue'
 
 
-import { BASICURL,  addHelpManage, helpManageDetail, updateHelpManage } from '@/service/getData';
-import { getStore, removeStore, setStore } from '@/config/storage';
+import {addHelpManage, BASICURL, helpManageDetail, updateHelpManage} from '@/service/getData';
+import {getStore, removeStore, setStore} from '@/config/storage';
 
 
-  export default {
+export default {
 
     data () {
       return {

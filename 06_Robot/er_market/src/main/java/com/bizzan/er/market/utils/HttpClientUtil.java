@@ -15,6 +15,7 @@ import org.apache.http.HttpStatus;
 import org.apache.http.NameValuePair;
 import org.apache.http.StatusLine;
 import org.apache.http.client.ClientProtocolException;
+import org.apache.http.client.config.CookieSpecs;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
@@ -47,7 +48,7 @@ import org.apache.http.util.EntityUtils;
 
 public class HttpClientUtil {
     
-    private static String charSet = "UTF-8";
+    private static final String charSet = "UTF-8";
     private static CloseableHttpClient httpClient = null;
     private static CloseableHttpResponse response = null;
     
@@ -90,6 +91,7 @@ public class HttpClientUtil {
                     .setConnectTimeout(2*1000) //设置连接超时时间，2s
                     .setSocketTimeout(5*1000) //设置等待数据超时时间，5s
                     .setConnectionRequestTimeout(2000) //设置从连接池获取连接的等待超时时间
+                    .setCookieSpec(CookieSpecs.IGNORE_COOKIES) //API调用不需要cookie，忽略所有cookie避免警告
                     .build();
 
             //创建HttpClient
@@ -123,8 +125,8 @@ public class HttpClientUtil {
     /**
      * https的post请求
      * @param url
-     * @param jsonstr
-     * @param charset
+     * @param jsonStr
+     * @param headerPram
      * @return
      * @throws IOException 
      * @throws ClientProtocolException 
@@ -265,7 +267,7 @@ public class HttpClientUtil {
      /** 
      * http的post请求（用于请求json格式的参数） 
      * @param url 
-     * @param params 
+     * @param headerPram
      * @return 
      * @throws IOException 
      * @throws ClientProtocolException 
@@ -331,6 +333,7 @@ public class HttpClientUtil {
         		.setConnectionRequestTimeout(5000)
         		.setSocketTimeout(10000)
         		.setConnectTimeout(5000)
+        		.setCookieSpec(CookieSpecs.IGNORE_COOKIES) // API调用不需要cookie，忽略所有cookie避免警告
         		.build();
         httpGet.setConfig(rconfig);
         if(headerPram != null && !headerPram.isEmpty()) {
@@ -370,6 +373,7 @@ public class HttpClientUtil {
         		.setConnectionRequestTimeout(2000)
         		.setSocketTimeout(4000)
         		.setConnectTimeout(3000)
+        		.setCookieSpec(CookieSpecs.IGNORE_COOKIES) // API调用不需要cookie，忽略所有cookie避免警告
         		.build();
         httpGet.setConfig(rconfig);
         if(headerPram != null && !headerPram.isEmpty()) {

@@ -489,7 +489,7 @@ export default {
         this.activename = index + '-1'
         this.link(this.activename)
       } else {
-        return
+
       }
     },
     link(code) {

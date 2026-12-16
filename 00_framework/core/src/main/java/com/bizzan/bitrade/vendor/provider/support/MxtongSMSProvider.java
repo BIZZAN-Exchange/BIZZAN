@@ -9,11 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 第一信息短信接口（http://www.1xinxi.cn）
@@ -22,10 +21,10 @@ import java.net.URLEncoder;
  */
 @Slf4j
 public class MxtongSMSProvider implements SMSProvider {
-    private String username;
-    private String password;
-    private String account;
-	private String sign;
+    private final String username;
+    private final String password;
+    private final String account;
+	private final String sign;
 
     @Autowired
     private SmsService smsService;
@@ -63,18 +62,17 @@ public class MxtongSMSProvider implements SMSProvider {
 
 	public MessageResult sendMessage(String mobile, String content,SmsDTO smsDTO) throws Exception{
         log.info("sms content={}", content);
-		StringBuffer sb = new StringBuffer("http://www.mxtong.cn:8080/GateWay/Services.asmx/DirectSend?");
-		sb.append("UserID="+username);
-		sb.append("&Account="+account);
-		sb.append("&Password="+password);
-		sb.append("&Phones="+mobile);
-		sb.append("&Content="+URLEncoder.encode("您的验证码为" + content + "，十分钟内有效，如非本人操作，请忽略。【"+this.sign+"】","UTF-8"));
-		sb.append("&SendType=1");
-		sb.append("&SendTime=");
-		sb.append("&PostFixNumber=");
+        String sb = "http://www.mxtong.cn:8080/GateWay/Services.asmx/DirectSend?" + "UserID=" + username +
+                "&Account=" + account +
+                "&Password=" + password +
+                "&Phones=" + mobile +
+                "&Content=" + URLEncoder.encode("您的验证码为" + content + "，十分钟内有效，如非本人操作，请忽略。【" + this.sign + "】", "UTF-8") +
+                "&SendType=1" +
+                "&SendTime=" +
+                "&PostFixNumber=";
 		// 创建url对象
 		//String temp = new String(sb.toString().getBytes("GBK"),"UTF-8");
-		URL url = new URL(sb.toString());
+		URL url = new URL(sb);
 
 		// 打开url连接
 		HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -123,7 +121,7 @@ public class MxtongSMSProvider implements SMSProvider {
         
         try {    
         	while ((size = is.read(bytes)) > 0) {  
-                String str = new String(bytes, 0, size, "UTF-8");  
+                String str = new String(bytes, 0, size, StandardCharsets.UTF_8);
                 sb1.append(str);  
             }  
         } catch (IOException e) {    

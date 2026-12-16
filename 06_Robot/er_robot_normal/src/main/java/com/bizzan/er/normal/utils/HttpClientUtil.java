@@ -50,9 +50,14 @@ import org.slf4j.LoggerFactory;
 
 public class HttpClientUtil {
     public  static Logger logger  =  LoggerFactory.getLogger(HttpClientUtil.class);
-    private static String charSet = "UTF-8";
+    private static final String charSet = "UTF-8";
     private static CloseableHttpClient httpClient = null;
     private static CloseableHttpResponse response = null;
+    
+    // HTTP超时配置(单位:毫秒)
+    private static final int CONNECT_TIMEOUT = 5000;           // 连接超时: 5秒
+    private static final int SOCKET_TIMEOUT = 30000;            // Socket超时: 30秒
+    private static final int CONNECTION_REQUEST_TIMEOUT = 3000; // 获取连接超时: 3秒
     
     static PoolingHttpClientConnectionManager manager = null;
     
@@ -90,9 +95,9 @@ public class HttpClientUtil {
 
             //默认请求配置
             RequestConfig defaultRequestConfig = RequestConfig.custom()
-                    .setConnectTimeout(2*1000) //设置连接超时时间，2s
-                    .setSocketTimeout(7200) //设置等待数据超时时间，7.2s
-                    .setConnectionRequestTimeout(2000) //设置从连接池获取连接的等待超时时间
+                    .setConnectTimeout(CONNECT_TIMEOUT) //设置连接超时时间，5秒
+                    .setSocketTimeout(SOCKET_TIMEOUT) //设置等待数据超时时间，30秒
+                    .setConnectionRequestTimeout(CONNECTION_REQUEST_TIMEOUT) //设置从连接池获取连接的等待超时时间
                     .build();
 
             //创建HttpClient
@@ -109,14 +114,18 @@ public class HttpClientUtil {
                     .build();
 
             // 停止或重启时，关闭连接池释放掉连接(跟数据库连接池类似)
+            // 注意: 这个ShutdownHook会在Spring容器销毁Bean之后执行
             Runtime.getRuntime().addShutdownHook(new Thread(){
                 @Override
                 public void run() {
                     try{
                         if(httpClient !=null){
+                            logger.info("正在关闭HttpClient连接池...");
                             httpClient.close();
+                            logger.info("HttpClient连接池已关闭");
                         }
                     }catch(IOException e){
+                        logger.error("关闭HttpClient连接池失败: {}", e.getMessage(), e);
                     }
                 }
             });
@@ -136,6 +145,11 @@ public class HttpClientUtil {
      * @throws KeyManagementException 
      */
     public static String doHttpsPost(String url, String jsonStr, Map<String,String> headerPram) throws ClientProtocolException, IOException, KeyManagementException, NoSuchAlgorithmException, KeyStoreException {
+            // 验证URL安全性(防止SSRF攻击)
+            if (!SecurityUtils.isSafeUrl(url)) {
+                logger.error("Blocked unsafe URL: {}", url);
+                throw new SecurityException("不允许访问该地址");
+            }
 
             httpClient = getHttpClient();//SSLClient.createSSLClientDefault();
             HttpPost httpPost = new HttpPost(url);
@@ -172,6 +186,11 @@ public class HttpClientUtil {
      * @throws KeyManagementException 
      */
     public static String doHttpsPost(String url,Map<String,String> param, Map<String,String> headerPram) throws ClientProtocolException, IOException, KeyManagementException, NoSuchAlgorithmException, KeyStoreException{
+            // 验证URL安全性(防止SSRF攻击)
+            if (!SecurityUtils.isSafeUrl(url)) {
+                logger.error("Blocked unsafe URL: {}", url);
+                throw new SecurityException("不允许访问该地址");
+            }
 
             //请求发起客户端
             httpClient = getHttpClient();//SSLClient.createSSLClientDefault();
@@ -243,7 +262,7 @@ public class HttpClientUtil {
                     return null;
                 }
             }catch (Exception e) {
-                e.printStackTrace();
+                logger.error("HTTP POST请求失败 - URL: {}, 错误: {}", url, e.getMessage(), e);
             }finally {
                 if(post != null) {
                     post.abort();
@@ -261,6 +280,11 @@ public class HttpClientUtil {
      * @throws ClientProtocolException 
      */  
     public static String doHttpPost(String url, String jsonStr, Map<String,String> headerPram) throws ClientProtocolException, IOException {  
+            // 验证URL安全性(防止SSRF攻击)
+            if (!SecurityUtils.isSafeUrl(url)) {
+                logger.error("Blocked unsafe URL: {}", url);
+                throw new SecurityException("不允许访问该地址");
+            }
         
             httpClient = getHttpClient();//HttpClients.createDefault();
           
@@ -296,6 +320,12 @@ public class HttpClientUtil {
      * @throws ClientProtocolException 
      */
     public static String doHttpGet(String url, Map<String,String> param, Map<String,String> headerPram) throws ClientProtocolException, IOException {
+        // 验证URL安全性(防止SSRF攻击)
+        if (!SecurityUtils.isSafeUrl(url)) {
+            logger.error("Blocked unsafe URL: {}", url);
+            throw new SecurityException("不允许访问该地址");
+        }
+        
         CloseableHttpClient httpclient = null;
         CloseableHttpResponse response = null;
         
@@ -311,9 +341,9 @@ public class HttpClientUtil {
         //发送gey请求
         HttpGet httpGet = new HttpGet(url);
         RequestConfig rconfig = RequestConfig.custom()
-        		.setConnectionRequestTimeout(5000)
-        		.setSocketTimeout(10000)
-        		.setConnectTimeout(5000)
+        		.setConnectionRequestTimeout(CONNECTION_REQUEST_TIMEOUT)
+        		.setSocketTimeout(SOCKET_TIMEOUT)
+        		.setConnectTimeout(CONNECT_TIMEOUT)
         		.build();
         httpGet.setConfig(rconfig);
         if(headerPram != null && !headerPram.isEmpty()) {
@@ -339,6 +369,12 @@ public class HttpClientUtil {
      * @throws KeyManagementException 
      */
     public static String doHttpsGet(String url, Map<String,String> param, Map<String,String> headerPram) throws ClientProtocolException, IOException, KeyManagementException, NoSuchAlgorithmException, KeyStoreException {
+        // 验证URL安全性(防止SSRF攻击)
+        if (!SecurityUtils.isSafeUrl(url)) {
+            logger.error("Blocked unsafe URL: {}", url);
+            throw new SecurityException("不允许访问该地址");
+        }
+        
         httpClient = getHttpClient();//SSLClient.createSSLClientDefault();
         if(param != null && !param.isEmpty()) {
             //参数集合
@@ -350,9 +386,9 @@ public class HttpClientUtil {
         }
         HttpGet httpGet = new HttpGet(url);
         RequestConfig rconfig = RequestConfig.custom()
-        		.setConnectionRequestTimeout(2000)
-        		.setSocketTimeout(4000)
-        		.setConnectTimeout(3000)
+        		.setConnectionRequestTimeout(CONNECTION_REQUEST_TIMEOUT)
+        		.setSocketTimeout(SOCKET_TIMEOUT)
+        		.setConnectTimeout(CONNECT_TIMEOUT)
         		.build();
         httpGet.setConfig(rconfig);
         if(headerPram != null && !headerPram.isEmpty()) {

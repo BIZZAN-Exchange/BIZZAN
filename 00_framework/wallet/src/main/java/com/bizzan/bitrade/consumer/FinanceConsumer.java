@@ -3,12 +3,11 @@ package com.bizzan.bitrade.consumer;
 import com.alibaba.druid.util.StringUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.bizzan.bitrade.constant.BooleanEnum;
-import com.bizzan.bitrade.constant.WithdrawStatus;
-import com.bizzan.bitrade.entity.*;
+import com.bizzan.bitrade.entity.Addressext;
+import com.bizzan.bitrade.entity.Coin;
+import com.bizzan.bitrade.entity.Coinext;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.MessageResult;
-
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,7 +20,7 @@ import java.math.BigDecimal;
 
 @Component
 public class FinanceConsumer {
-    private Logger logger = LoggerFactory.getLogger(FinanceConsumer.class);
+    private final Logger logger = LoggerFactory.getLogger(FinanceConsumer.class);
     @Autowired
     private CoinService coinService;
     @Autowired

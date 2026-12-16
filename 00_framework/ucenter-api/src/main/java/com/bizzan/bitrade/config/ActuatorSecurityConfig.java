@@ -21,8 +21,14 @@ public class ActuatorSecurityConfig extends WebSecurityConfigurerAdapter {
 		if (StringUtils.isEmpty(contextPath)) {
 			contextPath = "";
 		}
-		http.csrf().disable();
-		http.authorizeRequests().antMatchers("/**" + contextPath + "/**").authenticated().anyRequest().permitAll().and()
-				.httpBasic();
+
+		// ⚠️ 禁用 CSRF 和 CORS,允许跨域访问(开发环境)
+		http.csrf().disable()
+			.cors().disable()
+			.authorizeRequests()
+			.antMatchers("/**" + contextPath + "/**").hasRole("ADMIN")
+			.anyRequest().permitAll()
+			.and()
+			.httpBasic();
 	}
 }

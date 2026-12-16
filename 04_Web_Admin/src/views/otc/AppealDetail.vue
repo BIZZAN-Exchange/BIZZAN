@@ -48,7 +48,7 @@
 
 <script>
 
-import { appealManageDetail } from '@/service/getData';
+import {appealManageDetail} from '@/service/getData';
 
 export default {
 	name: 'AppealDetail',

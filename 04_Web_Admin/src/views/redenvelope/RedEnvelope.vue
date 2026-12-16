@@ -64,10 +64,10 @@
 </template>
 
 <script>
-  import { envelopeList, envelopeDetail, envelopeReceiveDetail, envelopeAdd, envelopeModify, BASICURL } from '@/service/getData';
-  import { getStore, removeStore, setStore } from '@/config/storage';
+import {BASICURL, envelopeList, envelopeReceiveDetail} from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
 
-  export default {
+export default {
     data () {
       return {
         uploading: false,

@@ -4,37 +4,19 @@ import com.alibaba.fastjson.JSONObject;
 import com.bizzan.bitrade.constant.MemberLevelEnum;
 import com.bizzan.bitrade.constant.PromotionLevel;
 import com.bizzan.bitrade.constant.SysConstant;
-import com.bizzan.bitrade.controller.BaseController;
-import com.bizzan.bitrade.entity.Member;
-import com.bizzan.bitrade.entity.MemberInviteStastic;
-import com.bizzan.bitrade.entity.MemberInviteStasticRank;
-import com.bizzan.bitrade.entity.MemberPromotion;
-import com.bizzan.bitrade.entity.MemberWallet;
-import com.bizzan.bitrade.entity.PromotionCard;
-import com.bizzan.bitrade.entity.PromotionCardOrder;
-import com.bizzan.bitrade.entity.PromotionMember;
-import com.bizzan.bitrade.entity.PromotionRewardRecord;
-import com.bizzan.bitrade.entity.RewardRecord;
+import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.service.CoinService;
-import com.bizzan.bitrade.service.MemberInviteStasticService;
-import com.bizzan.bitrade.service.MemberPromotionService;
-import com.bizzan.bitrade.service.MemberService;
-import com.bizzan.bitrade.service.MemberWalletService;
-import com.bizzan.bitrade.service.PromotionCardOrderService;
-import com.bizzan.bitrade.service.PromotionCardService;
-import com.bizzan.bitrade.service.RewardRecordService;
+import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.DateUtil;
 import com.bizzan.bitrade.util.GeneratorUtil;
 import com.bizzan.bitrade.util.MessageResult;
-import org.springframework.util.StringUtils;
-
 import org.apache.shiro.util.Assert;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -47,8 +29,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-import static com.bizzan.bitrade.util.MessageResult.error;
-import static com.bizzan.bitrade.util.MessageResult.success;
+
 /**
  * 推广
  *
@@ -86,7 +67,7 @@ public class PromotionController extends BaseController{
     @Autowired
     private MemberPromotionService memberPromotionService;
 
-    private Random rand = new Random();
+    private final Random rand = new Random();
     /**
      * 获取推广合伙人信息
      * @param member
@@ -118,7 +99,7 @@ public class PromotionController extends BaseController{
             // 周榜
             List<MemberInviteStasticRank> topInviteWeek = memberInviteStasticService.topInviteCountByType(1, 20);
             for(MemberInviteStasticRank item3: topInviteWeek) {
-                item3.setUserIdentify(item3.getUserIdentify().substring(0, 3) + "****" + item3.getUserIdentify().substring(item3.getUserIdentify().length() - 4, item3.getUserIdentify().length()));
+                item3.setUserIdentify(item3.getUserIdentify().substring(0, 3) + "****" + item3.getUserIdentify().substring(item3.getUserIdentify().length() - 4));
             }
 
             resultObj.put("topinviteweek", topInviteWeek);
@@ -144,7 +125,7 @@ public class PromotionController extends BaseController{
             // 月榜
             List<MemberInviteStasticRank> topInviteMonth = memberInviteStasticService.topInviteCountByType(2, 20);
             for(MemberInviteStasticRank item4: topInviteMonth) {
-                item4.setUserIdentify(item4.getUserIdentify().substring(0, 3) + "****" + item4.getUserIdentify().substring(item4.getUserIdentify().length() - 4, item4.getUserIdentify().length()));
+                item4.setUserIdentify(item4.getUserIdentify().substring(0, 3) + "****" + item4.getUserIdentify().substring(item4.getUserIdentify().length() - 4));
             }
             resultObj.put("topinvitemonth", topInviteMonth);
 
@@ -170,7 +151,7 @@ public class PromotionController extends BaseController{
 
             for(MemberInviteStastic item1 : topReward) {
                 if(!StringUtils.isEmpty(item1.getUserIdentify())) {
-                    item1.setUserIdentify(item1.getUserIdentify().substring(0, 3) + "****" + item1.getUserIdentify().substring(item1.getUserIdentify().length() - 4, item1.getUserIdentify().length()));
+                    item1.setUserIdentify(item1.getUserIdentify().substring(0, 3) + "****" + item1.getUserIdentify().substring(item1.getUserIdentify().length() - 4));
                 }
                 item1.setMemberId(item1.getMemberId() * (item1.getMemberId() % 100)); // 仅仅为了隐藏真实ID
             }
@@ -178,7 +159,7 @@ public class PromotionController extends BaseController{
             List<MemberInviteStastic> topInvite = memberInviteStasticService.topInviteCount(top);
             for(MemberInviteStastic item2 : topInvite) {
                 if(!StringUtils.isEmpty(item2.getUserIdentify())) {
-                    item2.setUserIdentify(item2.getUserIdentify().substring(0, 3) + "****" + item2.getUserIdentify().substring(item2.getUserIdentify().length() - 4, item2.getUserIdentify().length()));
+                    item2.setUserIdentify(item2.getUserIdentify().substring(0, 3) + "****" + item2.getUserIdentify().substring(item2.getUserIdentify().length() - 4));
                 }
                 item2.setMemberId(item2.getMemberId() * (item2.getMemberId() % 100));
             }
@@ -189,7 +170,7 @@ public class PromotionController extends BaseController{
             List<MemberInviteStasticRank> topInviteWeek = memberInviteStasticService.topInviteCountByType(1, 20);
             for(MemberInviteStasticRank item3: topInviteWeek) {
                 if(!StringUtils.isEmpty(item3.getUserIdentify())) {
-                    item3.setUserIdentify(item3.getUserIdentify().substring(0, 3) + "****" + item3.getUserIdentify().substring(item3.getUserIdentify().length() - 4, item3.getUserIdentify().length()));
+                    item3.setUserIdentify(item3.getUserIdentify().substring(0, 3) + "****" + item3.getUserIdentify().substring(item3.getUserIdentify().length() - 4));
                 }
                 item3.setMemberId(item3.getMemberId() * (item3.getMemberId() % 100));
             }
@@ -198,7 +179,7 @@ public class PromotionController extends BaseController{
             List<MemberInviteStasticRank> topInviteMonth = memberInviteStasticService.topInviteCountByType(2, 20);
             for(MemberInviteStasticRank item4: topInviteMonth) {
                 if(!StringUtils.isEmpty(item4.getUserIdentify())) {
-                    item4.setUserIdentify(item4.getUserIdentify().substring(0, 3) + "****" + item4.getUserIdentify().substring(item4.getUserIdentify().length() - 4, item4.getUserIdentify().length()));
+                    item4.setUserIdentify(item4.getUserIdentify().substring(0, 3) + "****" + item4.getUserIdentify().substring(item4.getUserIdentify().length() - 4));
                 }
                 item4.setMemberId(item4.getMemberId() * (item4.getMemberId() % 100));
             }
@@ -258,7 +239,7 @@ public class PromotionController extends BaseController{
         List<PromotionMember> list1 = list.stream().map(x ->
                 PromotionMember.builder().createTime(x.getRegistrationTime())
                         .level(PromotionLevel.ONE)
-                        .username(x.getUsername().substring(0, 3) + "****" + x.getUsername().substring(x.getUsername().length() - 4, x.getUsername().length()))
+                        .username(x.getUsername().substring(0, 3) + "****" + x.getUsername().substring(x.getUsername().length() - 4))
                         .realNameStatus(x.getRealNameStatus())
                         .build()
         ).collect(Collectors.toList());
@@ -343,7 +324,7 @@ public class PromotionController extends BaseController{
         PromotionCard card = new PromotionCard();
         card.setCardName("合伙人推广卡");
         card.setCardNo(authMember.getPromotionCode() + GeneratorUtil.getNonceString(5).toUpperCase());
-        card.setAmount(new BigDecimal(0.001));
+        card.setAmount(new BigDecimal("0.001"));
         card.setCardDesc("");
         card.setCoin(coinService.findByUnit("BTC"));
         card.setCount(30);
@@ -351,7 +332,7 @@ public class PromotionController extends BaseController{
         card.setIsFree(1);
         card.setIsEnabled(1);
         card.setExchangeCount(0);
-        card.setTotalAmount(new BigDecimal(0.03));
+        card.setTotalAmount(new BigDecimal("0.03"));
         card.setIsLock(0);
         card.setLockDays(0);
         card.setIsEnabled(1);

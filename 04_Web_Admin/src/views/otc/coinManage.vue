@@ -75,7 +75,7 @@
 </template>
 <script>
 
-import { queryOtcCoin, addOtcCoin, updateOtcCoin, delOtcCoin } from "@/service/getData";
+import {addOtcCoin, delOtcCoin, queryOtcCoin, updateOtcCoin} from "@/service/getData";
 
 export default {
   name: "CoinManage",

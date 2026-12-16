@@ -1,7 +1,7 @@
 import Vue from 'vue';
 import iView from 'iview';
-import { router, initRouter } from './router/index';
-import { appRouter } from './router/router';
+import {router} from './router/index';
+import {appRouter} from './router/router';
 import store from './store';
 import App from './app.vue';
 import '@/locale';
@@ -9,16 +9,31 @@ import 'iview/dist/styles/iview.css';
 import VueI18n from 'vue-i18n';
 import util from '@/libs/util';
 import axios from 'axios';
-import qs from 'qs';
 import Api from '@/config/api';
 import Cookies from 'js-cookie';
 import Viser from 'viser-vue';
-import { setStore, getStore, removeStore } from "@/config/storage.js";
 import fullscreen from 'vue-fullscreen'
 import I18nConfig from "@/config/lang/config.js";
 
 Vue.prototype.$ajax = axios;
 axios.defaults.withCredentials = true;
+
+// CSRF防护：从Cookie读取token并设置到请求头
+const getCsrfToken = () => {
+    const name = 'XSRF-TOKEN';
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+};
 
 function toFloor(number, scale = 8) {
     if (new Number(number) == 0) { //如果是"0.0000000000000000"
@@ -47,29 +62,53 @@ axios.interceptors.response.use((response) => {
     let baseURL = response.config.baseURL;
     let url = response.config.url;
 
+    // 安全检查：验证响应来源
+    if (response.config.baseURL && !response.config.baseURL.startsWith('http://127.0.0.1') && 
+        !response.config.baseURL.startsWith('https://api.bizzan.one')) {
+        console.warn('Suspicious request to:', response.config.baseURL);
+    }
+
     if (data.code === 4000) {
         Cookies.remove('user');
         Cookies.remove('userPhone');
         Cookies.remove('userInfo');
+        localStorage.removeItem('admin-auth-token');
         router.push({ name: 'login' });
     }
     if (data.code === 5000) {
         router.push({ name: 'error-403' });
     }
     return response;
+}, (error) => {
+    // 处理HTTP错误状态码
+    if (error.response && error.response.status === 401) {
+        Cookies.remove('user');
+        Cookies.remove('userPhone');
+        Cookies.remove('userInfo');
+        localStorage.removeItem('admin-auth-token');
+        router.push({ name: 'login' });
+    }
+    // 不暴露详细错误信息给前端
+    return Promise.reject(error);
 });
 
 axios.interceptors.request.use(function(config) {
-    // 请求成功后返回的内容
-    let token = localStorage.getItem('admin-auth-token'); //拦截器获取到token 存储到变量token中
+    // 从localStorage获取token
+    let token = localStorage.getItem('admin-auth-token');
     if (token) {
-        //config是一个请求参数,他是一个对象,Authorization 是前后台约定好的那key,把获取到的token赋值给他
+        // 只在token存在时设置请求头
         config.headers['admin-auth-token'] = token;
-    }else{
-        config.headers['admin-auth-token'] = "000000000000000000000000000000000000";
     }
+    
+    // CSRF防护：添加CSRF token
+    const csrfToken = getCsrfToken();
+    if (csrfToken) {
+        config.headers['X-XSRF-TOKEN'] = csrfToken;
+    }
+    
     return config;
-}, function(error) { //请求失败后返回的内容
+}, function(error) {
+    // 请求失败处理
     return Promise.reject(error);
 });
 

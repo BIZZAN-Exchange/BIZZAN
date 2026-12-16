@@ -87,8 +87,8 @@ public class MemberController extends BaseController {
 
     @PostMapping("promotion-rank")
     public MessageResult getPromotionRank() {
-    	
-    	return null;
+        // TODO: 实现推广等级查询功能
+        return error("功能开发中");
     }
 
 }

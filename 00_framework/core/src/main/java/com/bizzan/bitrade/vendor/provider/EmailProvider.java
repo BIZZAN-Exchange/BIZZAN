@@ -4,8 +4,6 @@ package com.bizzan.bitrade.vendor.provider;
 import com.bizzan.bitrade.util.MessageResult;
 import org.springframework.scheduling.annotation.Async;
 
-import java.util.Map;
-
 public interface EmailProvider {
     /**
      * 发送邮件

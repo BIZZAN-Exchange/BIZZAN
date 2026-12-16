@@ -17,11 +17,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 @Slf4j
 public class AliyunSMSGlobeProvider implements SMSProvider {
-    private String ali_accessKeyId; // accessKeyId
-    private String ali_accessSecret; // accessSecret
+    private final String ali_accessKeyId; // accessKeyId
+    private final String ali_accessSecret; // accessSecret
 
     @Autowired
     private SmsService smsService;
@@ -106,7 +107,7 @@ public class AliyunSMSGlobeProvider implements SMSProvider {
 
         try {
             while ((size = is.read(bytes)) > 0) {
-                String str = new String(bytes, 0, size, "UTF-8");
+                String str = new String(bytes, 0, size, StandardCharsets.UTF_8);
                 sb1.append(str);
             }
         } catch (IOException e) {

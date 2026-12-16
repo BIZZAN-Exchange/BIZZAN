@@ -9,14 +9,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.context.ApplicationListener;
-import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ContractCoinMatchStarter implements ApplicationRunner {
 
-    private Logger log = LoggerFactory.getLogger(ContractCoinMatchStarter.class);
+    private final Logger log = LoggerFactory.getLogger(ContractCoinMatchStarter.class);
 
     @Autowired
     private Client client;

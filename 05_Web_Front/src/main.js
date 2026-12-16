@@ -72,8 +72,8 @@ const i18n = new VueI18n({
 
 Vue.use(ViewUI, { i18n: (key, value) => i18n.t(key, value) });
 
-Vue.prototype.rootHost = "https://www.bizzan.pro"; //BIZZAN
-Vue.prototype.host = "https://api.bizzan.pro"; //BIZZAN
+Vue.prototype.rootHost = "https://www.bizzan.biz"; //BIZZAN
+Vue.prototype.host = "https://api.bizzan.one"; //BIZZAN
 
 Vue.prototype.api = Api;
 Vue.http.options.credentials = true;

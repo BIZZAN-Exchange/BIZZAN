@@ -47,8 +47,9 @@
 </template>
 
 <script>
-import { withdrawFeeDetail  } from '@/service/getData';
-  export default{
+import {withdrawFeeDetail} from '@/service/getData';
+
+export default{
     data () {
       return {
       	tradeType: -1,

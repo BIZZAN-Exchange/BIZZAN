@@ -1,4 +1,4 @@
-import { BASEURL, fetch, post, postOut, patch, put, postConfig } from './http.js'
+import {BASEURL, fetch, patch, post, postConfig, postOut, put} from './http.js'
 
 export const BASICURL = BASEURL;
 

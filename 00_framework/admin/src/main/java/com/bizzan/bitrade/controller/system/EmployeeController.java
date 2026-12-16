@@ -4,8 +4,8 @@ package com.bizzan.bitrade.controller.system;
 import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.constant.AdminModule;
 import com.bizzan.bitrade.constant.PageModel;
-import com.bizzan.bitrade.constant.SysConstant;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
+import com.bizzan.bitrade.core.Encrypt;
 import com.bizzan.bitrade.core.Menu;
 import com.bizzan.bitrade.entity.Admin;
 import com.bizzan.bitrade.entity.Department;
@@ -16,26 +16,20 @@ import com.bizzan.bitrade.service.DepartmentService;
 import com.bizzan.bitrade.service.SysPermissionService;
 import com.bizzan.bitrade.service.SysRoleService;
 import com.bizzan.bitrade.util.BindingResultUtil;
-import com.bizzan.bitrade.util.CaptchaUtil;
 import com.bizzan.bitrade.util.MessageResult;
-import com.bizzan.bitrade.vendor.provider.SMSProvider;
 import com.querydsl.core.types.dsl.BooleanExpression;
-import com.bizzan.bitrade.core.Convert;
-import com.bizzan.bitrade.core.Encrypt;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
@@ -44,20 +38,19 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.freemarker.FreeMarkerTemplateUtils;
 import org.springframework.util.Assert;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-
 
 
 /**
@@ -84,12 +77,6 @@ public class EmployeeController extends BaseAdminController {
     private DepartmentService departmentService;
     @Resource
     private SysPermissionService sysPermissionService;
-
-    @Autowired
-    private RedisTemplate redisTemplate ;
-
-    @Autowired
-    private SMSProvider smsProvider ;
     @Autowired
     private JavaMailSender javaMailSender;
 
@@ -105,7 +92,7 @@ public class EmployeeController extends BaseAdminController {
 
     @RequestMapping(value = "/login")
     @ResponseBody
-    @AccessLog(module = AdminModule.SYSTEM, operation = "判断后台登录输入手机验证码")
+    @AccessLog(module = AdminModule.SYSTEM, operation = "后台管理员登录")
     public MessageResult adminLogin(@RequestParam(value = "username",required = true)String username,
                                     @RequestParam(value = "password",required = true)String password,
                                     @RequestParam(value = "captcha",required = false)String captcha){
@@ -115,7 +102,6 @@ public class EmployeeController extends BaseAdminController {
         String ADMIN_LOGIN = "ADMIN_LOGIN";
         log.info("验证码Client：" + captcha);
         password = Encrypt.MD5(password + md5Key);
-        log.info("==================>"+password);
         Admin admin = adminService.login(username,password);
         if(admin==null){
             return error("用户名或密码不存在");
@@ -142,68 +128,12 @@ public class EmployeeController extends BaseAdminController {
                 return success("登录成功", map);
             } catch (Exception e) {
                 e.printStackTrace();
+                return error("登录失败: " + e.getMessage());
             }
-            return error("手机验证码发送或保存失败");
         }
     }
 
-    /**
-     * 提交登录信息
-     *
-     * @param request
-     * @return
-     */
-    @RequestMapping(value = "sign/in")
-    @ResponseBody
-    @AccessLog(module = AdminModule.SYSTEM, operation = "提交登录信息Admin")
-    public MessageResult doLogin(@SessionAttribute("username")String username,
-                                 @SessionAttribute("password")String password,
-                                 @SessionAttribute("phone")String phone,String code,
-                                 @RequestParam(value="rememberMe",defaultValue = "true")boolean rememberMe,
-                                 HttpServletRequest request) {
-    	/*
-        Assert.notNull(code,"请输入验证码");
-        Assert.isTrue(StringUtils.isNotEmpty(username)&&StringUtils.isNotEmpty(password)&&StringUtils.isNotEmpty(phone),"会话已过期");
-        ValueOperations valueOperations = redisTemplate.opsForValue() ;
-        Object cacheCode = valueOperations.get(SysConstant.ADMIN_LOGIN_PHONE_PREFIX+phone);
-        Assert.notNull(cacheCode,"验证码已经被清除，请重新发送");
-        if (!code.equals(cacheCode.toString())) {
-            return error("手机验证码错误，请重新输入");
-        }
-        */
-        try {
-            log.info("md5Key {}", md5Key);
 
-            UsernamePasswordToken token = new UsernamePasswordToken(username, password,true);
-            token.setHost(getRemoteIp(request));
-            SecurityUtils.getSubject().login(token);
-            token.setRememberMe(true);
-            //valueOperations.getOperations().delete(SysConstant.ADMIN_LOGIN_PHONE_PREFIX+phone);
-            Admin admin = (Admin) request.getSession().getAttribute(SysConstant.SESSION_ADMIN);
-            //token.setRememberMe(true);
-
-            //获取当前用户的菜单权限
-            List<Menu> list;
-            if ("root".equalsIgnoreCase(admin.getUsername())) {
-                list = sysRoleService.toMenus(sysPermissionService.findAll(), 0L);
-            } else {
-                list = sysRoleService.toMenus(sysRoleService.getPermissions(admin.getRoleId()), 0L);
-            }
-            Map<String, Object> map = new HashMap<>();
-            map.put("permissions", list);
-            map.put("admin", admin);
-            
-//            String[] adminList = admins.split(",");
-//			for(int i = 0; i < adminList.length; i++) {
-//				sendEmailMsg(adminList[i], "管理员(UserName: " + username + ", Phone: " + phone+ ") 登录后台", "管理员登录通知");
-//			}
-			
-            return success("登录成功", map);
-        } catch (AuthenticationException e) {
-            e.printStackTrace();
-            return error(e.getMessage());
-        }
-    }
 
 
 
@@ -241,49 +171,7 @@ public class EmployeeController extends BaseAdminController {
     	}
     }
     
-    @RequestMapping(value = "/check")
-    @ResponseBody
-    @AccessLog(module = AdminModule.SYSTEM, operation = "判断后台登录输入手机验证码")
-    public MessageResult valiatePhoneCode(HttpServletRequest request){
-        String username = Convert.strToStr(request(request, "username"), "");
-        String password = Convert.strToStr(request(request, "password"), "");
-        String captcha = Convert.strToStr(request(request, "captcha"), "");
-        if (StringUtils.isBlank(username) || StringUtils.isBlank(password)) {
-            return error("User name or Password cannot be empty");
-        }
-        HttpSession session = request.getSession();
-        request.getSession().setAttribute("test", "123456789");
-        log.info("嘎嘎嘎：" + request.getSession().getAttribute("test"));
-        if (StringUtils.isBlank(captcha)) {
-            return error("验证码不能为空");
-        }
-        String ADMIN_LOGIN = "ADMIN_LOGIN";
-        log.info("验证码Client：" + captcha);
 
-        String sss = (String) session.getAttribute("CAPTCHA_" + ADMIN_LOGIN);
-        log.info("验证码Session：" + sss);
-
-//        if (!CaptchaUtil.validate(session, ADMIN_LOGIN, captcha)) {
-//            return error("验证码不正确");
-//        }
-        password = Encrypt.MD5(password + md5Key);
-        log.info("==================>"+password);
-        Admin admin = adminService.login(username,password);
-        if(admin==null){
-            return error("用户名或密码不存在");
-        }else{
-            try {
-                request.getSession().setAttribute("username",username);
-                request.getSession().setAttribute("password",password);
-                request.getSession().setAttribute("phone",admin.getMobilePhone());
-
-               return success("",admin.getMobilePhone());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            return error("手机验证码发送或保存失败");
-        }
-    }
 
 
 /**

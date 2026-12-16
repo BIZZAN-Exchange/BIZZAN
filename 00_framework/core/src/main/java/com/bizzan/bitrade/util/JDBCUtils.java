@@ -4,12 +4,12 @@ import com.bizzan.bitrade.config.JDBCConfig;
 import com.bizzan.bitrade.dto.MemberBonusDTO;
 import com.bizzan.bitrade.entity.Member;
 import com.bizzan.bitrade.entity.MemberWallet;
-import com.bizzan.bitrade.es.ESUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.*;
 import java.util.List;
 
@@ -26,9 +26,6 @@ public class JDBCUtils {
     @Autowired
     private JDBCConfig jdbcConfig;
     static final String JDBC_DRIVER = "com.mysql.jdbc.Driver";
-
-    @Autowired
-    private ESUtils esUtils;
 
 
     public void batchJDBC(List<MemberBonusDTO> paramList) {
@@ -122,7 +119,7 @@ public class JDBCUtils {
             conn.setAutoCommit(false);
             for (int i = 0; i < paramList.size(); i++) {
                 BigDecimal balance = paramList.get(i).getBalance();
-                BigDecimal balanceAdd = balance.divide(BHBAmount, 8, BigDecimal.ROUND_DOWN).multiply(bounsAmount);
+                BigDecimal balanceAdd = balance.divide(BHBAmount, 8, RoundingMode.DOWN).multiply(bounsAmount);
                 stmt.setBigDecimal(1, balanceAdd);
 //                stmt.setBigDecimal(2, balanceAdd);
                 stmt.setLong(2, paramList.get(i).getMemberId());

@@ -343,7 +343,7 @@ export default {
       if (parseInt((nowTime - payTime) / 1000) < 1800) {
         //付款时间小于30分钟不允许申诉
         this.$Message.info("付款完成30分钟后才允许申诉!");
-        return;
+
       } else {
         this.modal4 = true;
       }

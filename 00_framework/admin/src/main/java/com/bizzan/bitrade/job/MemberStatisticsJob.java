@@ -25,7 +25,7 @@ import java.util.*;
 @Slf4j
 public class MemberStatisticsJob {
 
-    private static Logger logger = LoggerFactory.getLogger(MemberStatisticsJob.class);
+    private static final Logger logger = LoggerFactory.getLogger(MemberStatisticsJob.class);
 
     @Autowired
     private MemberDao memberDao ;

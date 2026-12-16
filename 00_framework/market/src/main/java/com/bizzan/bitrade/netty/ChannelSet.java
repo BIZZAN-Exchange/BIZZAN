@@ -9,7 +9,7 @@ import java.util.Set;
 
 @Component
 public class ChannelSet {
-    private Set<Channel> channelSet = new LinkedHashSet<>();
+    private final Set<Channel> channelSet = new LinkedHashSet<>();
 
     public boolean addChannel(Channel channel){
         System.out.println("new channel,id="+channel.id());

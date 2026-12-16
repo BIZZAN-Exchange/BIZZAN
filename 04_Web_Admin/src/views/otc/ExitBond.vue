@@ -104,8 +104,7 @@
 
 <script>
 
-import { cancelBusinessStatus, MemberRealNameList, accessLog, queryCancelApply, cancelApplyDetail, checkApply } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {cancelApplyDetail, cancelBusinessStatus, checkApply, queryCancelApply} from '@/service/getData';
 
 export default {
 	name: 'ExitBond',

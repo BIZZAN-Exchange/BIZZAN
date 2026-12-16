@@ -24,7 +24,7 @@ import java.util.Map;
  * @create: 2021/07/04 14:39
  */
 public class DB {
-    private static Log log = LogFactory.getLog(DB.class);
+    private static final Log log = LogFactory.getLog(DB.class);
     public boolean debugMode = true;
     public boolean safeMode = false;
     private DataSource dataSource;
@@ -147,7 +147,7 @@ public class DB {
             }
 
             prepare(preparedStatement, params);
-            ret = (long)preparedStatement.executeUpdate();
+            ret = preparedStatement.executeUpdate();
             ResultSet rs;
             if ((rs = preparedStatement.getGeneratedKeys()) != null && rs.next()) {
                 ret = rs.getLong(1);
@@ -177,7 +177,7 @@ public class DB {
                 preparedStatement = conn.prepareStatement(command);
             }
 
-            ret = (long)preparedStatement.executeUpdate();
+            ret = preparedStatement.executeUpdate();
             ResultSet rs;
             if ((rs = preparedStatement.getGeneratedKeys()) != null && rs.next()) {
                 ret = rs.getLong(1);

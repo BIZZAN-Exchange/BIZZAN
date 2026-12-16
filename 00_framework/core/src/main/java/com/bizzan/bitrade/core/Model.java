@@ -13,16 +13,16 @@ import java.util.*;
  * @create: 2021/07/04 14:32
  */
 public class Model {
-    private String tableName;
+    private final String tableName;
     private String conditionClause;
     private Object[] params;
-    private String primaryKey = "id";
+    private final String primaryKey = "id";
     private String action = "";
     private String fields = "*";
     private String orderClause = "";
     private String limitClause = "";
     private String groupByClause = "";
-    private Map<String, Object> row = new HashMap();
+    private final Map<String, Object> row = new HashMap();
     private Map<String, Object> dirtyData = new HashMap();
 
     public Model(String tableName) {
@@ -193,7 +193,8 @@ public class Model {
 
         while(var5.hasNext()) {
             Map<String, String> map = (Map)var5.next();
-            T bean = beanClass.newInstance();
+            // 使用安全的实例化方式
+            T bean = beanClass.getDeclaredConstructor().newInstance();
             BeanMapUtils.map2Bean(map, bean);
             listBean.add(bean);
         }
@@ -215,7 +216,7 @@ public class Model {
             }
 
             if (list.size() > 0) {
-                map = (Map)list.get(0);
+                map = list.get(0);
             }
 
             return map;
@@ -233,7 +234,8 @@ public class Model {
     public <T> T find(Class<T> beanClass) throws Exception {
         Map<String, String> map = this.find();
         if (map != null) {
-            T bean = beanClass.newInstance();
+            // 使用安全的实例化方式
+            T bean = beanClass.getDeclaredConstructor().newInstance();
             BeanMapUtils.map2Bean(map, bean);
             return bean;
         } else {
@@ -327,7 +329,7 @@ public class Model {
 
                     while(var7.hasNext()) {
                         entry = (Map.Entry)var7.next();
-                        columnList.add("`" + (String)entry.getKey() + "`");
+                        columnList.add("`" + entry.getKey() + "`");
                         valueList.add("?");
                         valueList.add(entry.getValue());
                     }
@@ -347,7 +349,7 @@ public class Model {
 
                     while(var10.hasNext()) {
                         entry = (Map.Entry)var10.next();
-                        columnList.add("`" + (String)entry.getKey() + "` = ?");
+                        columnList.add("`" + entry.getKey() + "` = ?");
                         valueList.add(entry.getValue());
                     }
 
@@ -386,7 +388,7 @@ public class Model {
 
                     while(var7.hasNext()) {
                         entry = (Map.Entry)var7.next();
-                        valueList.add("`" + (String)entry.getKey() + "` = `" + (String)entry.getKey() + "` " + op + " ?");
+                        valueList.add("`" + entry.getKey() + "` = `" + entry.getKey() + "` " + op + " ?");
                         valueList.add(entry.getValue());
                     }
 

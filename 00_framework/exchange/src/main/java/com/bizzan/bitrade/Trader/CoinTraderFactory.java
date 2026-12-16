@@ -4,7 +4,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class CoinTraderFactory {
 
-	private ConcurrentHashMap<String, CoinTrader> traderMap;
+	private final ConcurrentHashMap<String, CoinTrader> traderMap;
 
 	public CoinTraderFactory() {
 		traderMap = new ConcurrentHashMap<>();

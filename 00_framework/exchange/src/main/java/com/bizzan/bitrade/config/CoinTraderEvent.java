@@ -23,7 +23,7 @@ import java.util.Map;
 
 @Component
 public class CoinTraderEvent implements ApplicationListener<ContextRefreshedEvent> {
-    private Logger log = LoggerFactory.getLogger(CoinTraderEvent.class);
+    private final Logger log = LoggerFactory.getLogger(CoinTraderEvent.class);
     @Autowired
     CoinTraderFactory coinTraderFactory;
     @Autowired

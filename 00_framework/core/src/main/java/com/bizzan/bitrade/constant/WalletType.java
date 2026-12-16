@@ -10,8 +10,8 @@ public enum WalletType {
         this.code = number;
         this.description = description;
     }
-    private int code;
-    private String description;
+    private final int code;
+    private final String description;
     public int getCode() {
         return code;
     }

@@ -1,5 +1,6 @@
 package com.bizzan.bitrade.util;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
 public class Md5 {
@@ -7,14 +8,14 @@ public class Md5 {
 			"E", "F" };
 
 	public static String MD5(String s) {
-		char hexDigits[] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+		char[] hexDigits = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
 		try {
 			byte[] strTemp = s.getBytes();
 			MessageDigest mdTemp = MessageDigest.getInstance("MD5");
 			mdTemp.update(strTemp);
-			byte[] md = mdTemp.digest(s.getBytes("UTF-8"));
+			byte[] md = mdTemp.digest(s.getBytes(StandardCharsets.UTF_8));
 			int j = md.length;
-			char str[] = new char[j * 2];
+			char[] str = new char[j * 2];
 			int k = 0;
 			for (int i = 0; i < j; i++) {
 				byte byte0 = md[i];
@@ -76,7 +77,7 @@ public class Md5 {
 	 * @return String
 	 */
 	public static String md5Digest(String src) throws Exception {
-		return byteArrayToHexString(md5Digest(src.getBytes("UTF-8")));
+		return byteArrayToHexString(md5Digest(src.getBytes(StandardCharsets.UTF_8)));
 	}
 
 	/** Test crypt */

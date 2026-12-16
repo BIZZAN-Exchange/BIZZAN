@@ -54,7 +54,7 @@ public class CheckCoinRPCJob {
 
 	private List<Coin> lastCoinList = null;
 
-	private boolean sendFlag = false; // 是否发送报告
+	private final boolean sendFlag = false; // 是否发送报告
 
 	List<Coin> changeCoinList = new ArrayList<Coin>(); // 区块高度变化币种
 	List<Coin> noChangeCoinList = new ArrayList<Coin>(); // 区块高度未变化币种

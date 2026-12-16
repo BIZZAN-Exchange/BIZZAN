@@ -84,6 +84,7 @@
 import Error404 from './404.vue';
 import Error500 from './500.vue';
 import Error403 from './403.vue';
+
 export default {
     components: {
         Error404,

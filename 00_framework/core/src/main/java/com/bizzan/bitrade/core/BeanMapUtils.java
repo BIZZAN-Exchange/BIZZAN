@@ -19,7 +19,7 @@ public class BeanMapUtils {
     public BeanMapUtils() {
     }
 
-    public static void map2Bean(Map<String, ?> map, Object bean) throws NumberFormatException, IllegalArgumentException, IllegalAccessException {
+    public static void map2Bean(Map<String, ?> map, Object bean) throws IllegalArgumentException, IllegalAccessException {
         Class<?> rtClass = bean.getClass();
         Field[] fields = rtClass.getDeclaredFields();
         Field[] var7 = fields;
@@ -30,7 +30,7 @@ public class BeanMapUtils {
             field.setAccessible(true);
             String key = field.getName();
             if (field.isAnnotationPresent(com.bizzan.bitrade.core.Field.class)) {
-                com.bizzan.bitrade.core.Field alias = (com.bizzan.bitrade.core.Field)field.getAnnotation(com.bizzan.bitrade.core.Field.class);
+                com.bizzan.bitrade.core.Field alias = field.getAnnotation(com.bizzan.bitrade.core.Field.class);
                 key = alias.value();
             }
 
@@ -64,7 +64,7 @@ public class BeanMapUtils {
             field.setAccessible(true);
             String key = field.getName();
             if (field.isAnnotationPresent(com.bizzan.bitrade.core.Field.class)) {
-                com.bizzan.bitrade.core.Field alias = (com.bizzan.bitrade.core.Field)field.getAnnotation(com.bizzan.bitrade.core.Field.class);
+                com.bizzan.bitrade.core.Field alias = field.getAnnotation(com.bizzan.bitrade.core.Field.class);
                 key = alias.value();
             }
 

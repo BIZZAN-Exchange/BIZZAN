@@ -1,17 +1,15 @@
 package com.bizzan.bitrade.config;
 
+import com.bizzan.bitrade.coin.CoinExchangeFactory;
+import com.bizzan.bitrade.entity.OtcCoin;
+import com.bizzan.bitrade.service.OtcCoinService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.bizzan.bitrade.coin.CoinExchangeFactory;
-import com.bizzan.bitrade.entity.OtcCoin;
-import com.bizzan.bitrade.service.OtcCoinService;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Configuration
 @Slf4j

@@ -37,6 +37,7 @@ import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
@@ -90,7 +91,7 @@ public class CtcController  extends BaseController{
 	
 	/**
 	 * 查询用户的订单
-	 * @param user
+	 * @param pageNo
 	 * @return
 	 */
 	@RequestMapping("page-query")
@@ -254,7 +255,7 @@ public class CtcController  extends BaseController{
         ResponseEntity<MessageResult> result = restTemplate.getForEntity(url, MessageResult.class);
         if (result.getStatusCode().value() == 200 && result.getBody().getCode() == 0) {
         	BigDecimal buyPrice = new BigDecimal((String) result.getBody().getData());
-        	BigDecimal sellPrice = buyPrice.subtract(buyPrice.multiply(new BigDecimal(0.011)).setScale(2, BigDecimal.ROUND_DOWN));
+        	BigDecimal sellPrice = buyPrice.subtract(buyPrice.multiply(new BigDecimal("0.011")).setScale(2, RoundingMode.DOWN));
         	if(direction.intValue() == 0) {
         		// 买入
         		order.setPrice(buyPrice);
@@ -269,7 +270,7 @@ public class CtcController  extends BaseController{
 		order.setAcceptor(acceptors.get(0).getMember());
 		order.setMember(member);
 		order.setAmount(amount);
-		order.setMoney(amount.multiply(order.getPrice()).setScale(2, BigDecimal.ROUND_DOWN));
+		order.setMoney(amount.multiply(order.getPrice()).setScale(2, RoundingMode.DOWN));
 		order.setDirection(direction);
 		order.setOrderSn(GeneratorUtil.getOrderId("C2C"));
 		order.setPayMode(payType);
@@ -433,7 +434,7 @@ public class CtcController  extends BaseController{
 	 * 发送用户付款通知
 	 */
 	@Async
-	private void sendNotification() {
+    protected void sendNotification() {
 		try {
 			String[] adminList = admins.split(",");
 			for(int i = 0; i < adminList.length; i++) {
@@ -458,7 +459,7 @@ public class CtcController  extends BaseController{
 		}
 	}
 	@Async
-    private void sendEmailMsg(String email, String msg, String subject) throws MessagingException, IOException, TemplateException {
+    protected void sendEmailMsg(String email, String msg, String subject) throws MessagingException, IOException, TemplateException {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
         MimeMessageHelper helper = null;
         helper = new MimeMessageHelper(mimeMessage, true);

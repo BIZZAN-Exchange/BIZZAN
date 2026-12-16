@@ -5,6 +5,7 @@
 <script>
 import echarts from 'echarts';
 import geoData from '../map-data/get-geography-value.js';
+
 export default {
     name: 'homeMap',
     props: {

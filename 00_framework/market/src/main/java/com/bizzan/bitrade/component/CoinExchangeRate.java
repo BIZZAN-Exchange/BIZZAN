@@ -9,13 +9,10 @@ import com.bizzan.bitrade.processor.CoinProcessor;
 import com.bizzan.bitrade.processor.CoinProcessorFactory;
 import com.bizzan.bitrade.service.CoinService;
 import com.bizzan.bitrade.service.ExchangeCoinService;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.JsonNode;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
-
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -27,8 +24,6 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.net.InetSocketAddress;
-import java.net.Proxy;
 import java.util.*;
 
 /**
@@ -59,7 +54,7 @@ public class CoinExchangeRate {
     private CoinProcessorFactory coinProcessorFactory;
 
 
-    private Map<String,BigDecimal> ratesMap = new HashMap<String,BigDecimal>(){{
+    private final Map<String,BigDecimal> ratesMap = new HashMap<String,BigDecimal>(){{
         put("CNY",new BigDecimal("6.36"));
         put("JPY",new BigDecimal("6.36"));
         put("TWD",new BigDecimal("6.40"));
@@ -83,19 +78,19 @@ public class CoinExchangeRate {
             return BigDecimal.ONE;
         } else if ("CNY".equalsIgnoreCase(symbol)) {
             log.info("CoinExchangeRate getUsdRate unit = CNY  ,result : 1 divide {}", this.usdtCnyRate);
-            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdtCnyRate, 4,BigDecimal.ROUND_DOWN).setScale(4, BigDecimal.ROUND_DOWN);
+            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdtCnyRate, 4, RoundingMode.DOWN).setScale(4, RoundingMode.DOWN);
             return bigDecimal;
         }else if ("BITCNY".equalsIgnoreCase(symbol)) {
-            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdCnyRate, 4,BigDecimal.ROUND_DOWN).setScale(4, BigDecimal.ROUND_DOWN);
+            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdCnyRate, 4, RoundingMode.DOWN).setScale(4, RoundingMode.DOWN);
             return bigDecimal;
         } else if ("ET".equalsIgnoreCase(symbol)) {
-            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdCnyRate, 4,BigDecimal.ROUND_DOWN).setScale(4, BigDecimal.ROUND_DOWN);
+            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdCnyRate, 4, RoundingMode.DOWN).setScale(4, RoundingMode.DOWN);
             return bigDecimal;
         } else if ("JPY".equalsIgnoreCase(symbol)) {
-            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdJpyRate, 4,BigDecimal.ROUND_DOWN).setScale(4, BigDecimal.ROUND_DOWN);
+            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdJpyRate, 4, RoundingMode.DOWN).setScale(4, RoundingMode.DOWN);
             return bigDecimal;
         }else if ("HKD".equalsIgnoreCase(symbol)) {
-            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdHkdRate, 4,BigDecimal.ROUND_DOWN).setScale(4, BigDecimal.ROUND_DOWN);
+            BigDecimal bigDecimal = BigDecimal.ONE.divide(usdHkdRate, 4, RoundingMode.DOWN).setScale(4, RoundingMode.DOWN);
             return bigDecimal;
         }
         String usdtSymbol = symbol.toUpperCase() + "/USDT";
@@ -262,7 +257,7 @@ public class CoinExchangeRate {
             jsonObject.put("fiatCurrency", "CNY");
             // okex接口
             String urlOk="https://p2p.binance.com/bapi/c2c/v2/public/c2c/adv/quoted-price";
-            Unirest.setProxy(new HttpHost("172.21.112.246", 7890));
+            Unirest.setProxy(new HttpHost("172.18.228.1", 7890));
             try {
                 HttpResponse<JsonNode> resp = Unirest.post(urlOk).header("accept", "application/json").header("content-type", "application/json").body(jsonObject.toJSONString()).asJson();
                 if(resp.getStatus() == 200) { //正确返回

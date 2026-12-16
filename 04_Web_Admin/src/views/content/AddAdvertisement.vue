@@ -180,8 +180,7 @@
 <script>
 
 import dtime from 'time-formater';
-import { stickTopAdv, manageAd, createAd, deleteAd, adDetail, updateAd, uploadPic, BASICURL } from '@/service/getData';
-import { getStore } from '@/config/storage';
+import {adDetail, BASICURL, createAd, deleteAd, manageAd, updateAd} from '@/service/getData';
 
 export default {
 	data () {

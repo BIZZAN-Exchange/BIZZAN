@@ -22,6 +22,7 @@ import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -169,11 +170,11 @@ public class HuaXinSMSProvider implements SMSProvider {
             if (dataCoding == 15) {
                 bytSource = realStr.getBytes("GBK");
             } else if (dataCoding == 3) {
-                bytSource = realStr.getBytes("ISO-8859-1");
+                bytSource = realStr.getBytes(StandardCharsets.ISO_8859_1);
             } else if (dataCoding == 8) {
-                bytSource = realStr.getBytes("UTF-16BE");
+                bytSource = realStr.getBytes(StandardCharsets.UTF_16BE);
             } else {
-                bytSource = realStr.getBytes("ASCII");
+                bytSource = realStr.getBytes(StandardCharsets.US_ASCII);
             }
             strhex = bytesToHexString(bytSource);
 

@@ -50,7 +50,7 @@ public class AdminAccessLogService extends BaseService {
             jpaQuery.where(predicateList.toArray(new Predicate[predicateList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -73,7 +73,7 @@ public class AdminAccessLogService extends BaseService {
         List<OrderSpecifier> orderSpecifiers = pageModel.getOrderSpecifiers() ;
         query.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
         long total = query.fetchCount() ;
-        query.offset(pageModel.getPageSize()*(pageModel.getPageNo()-1)).limit(pageModel.getPageSize());
+        query.offset((long) pageModel.getPageSize() *(pageModel.getPageNo()-1)).limit(pageModel.getPageSize());
         List<AdminAccessLog> list = query.fetch() ;
         return new PageImpl<AdminAccessLog>(list,pageModel.getPageable(),total);
     }

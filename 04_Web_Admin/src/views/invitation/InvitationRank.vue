@@ -67,8 +67,9 @@
 </template>
 
 <script>
-import { inviteRank, alterRank } from '@/service/getData';
+import {alterRank, inviteRank} from '@/service/getData';
 import expandRow from './SecondRecord';
+
 const getParamsFun = (pageSize) => (pageNo) => (rankType) => (mobilePhone) => ({
     pageNo, pageSize, rankType, mobilePhone
 });

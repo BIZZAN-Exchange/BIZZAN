@@ -10,6 +10,7 @@
 
 <script>
 import util from '@/libs/util.js';
+
 export default {
     name: 'messageTip',
     props: {

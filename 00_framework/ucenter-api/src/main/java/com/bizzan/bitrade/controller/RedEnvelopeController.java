@@ -1,20 +1,14 @@
 package com.bizzan.bitrade.controller;
 
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-import static com.bizzan.bitrade.util.MessageResult.error;
-import static com.bizzan.bitrade.util.MessageResult.success;
-import static org.springframework.util.Assert.isTrue;
-import static org.springframework.util.Assert.notNull;
-
-import java.math.BigDecimal;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Random;
-import java.util.concurrent.TimeUnit;
-
-import javax.annotation.Resource;
-
+import com.bizzan.bitrade.annotation.AccessLog;
+import com.bizzan.bitrade.constant.*;
+import com.bizzan.bitrade.entity.*;
+import com.bizzan.bitrade.entity.transform.AuthMember;
+import com.bizzan.bitrade.event.MemberEvent;
+import com.bizzan.bitrade.service.*;
+import com.bizzan.bitrade.util.*;
+import com.bizzan.bitrade.vendor.provider.SMSProvider;
+import com.bizzan.bitrade.vo.MemberPromotionStasticVO;
 import org.apache.shiro.util.Assert;
 import org.apache.shiro.util.ByteSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,46 +17,20 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.bind.annotation.*;
 
-import com.bizzan.bitrade.annotation.AccessLog;
-import com.bizzan.bitrade.constant.AdminModule;
-import com.bizzan.bitrade.constant.CommonStatus;
-import com.bizzan.bitrade.constant.MemberLevelEnum;
-import com.bizzan.bitrade.constant.SysConstant;
-import com.bizzan.bitrade.constant.TransactionType;
-import com.bizzan.bitrade.entity.Coin;
-import com.bizzan.bitrade.entity.Country;
-import com.bizzan.bitrade.entity.Location;
-import com.bizzan.bitrade.entity.Member;
-import com.bizzan.bitrade.entity.MemberTransaction;
-import com.bizzan.bitrade.entity.MemberWallet;
-import com.bizzan.bitrade.entity.RedEnvelope;
-import com.bizzan.bitrade.entity.RedEnvelopeDetail;
-import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.event.MemberEvent;
-import com.bizzan.bitrade.service.CoinService;
-import com.bizzan.bitrade.service.CountryService;
-import com.bizzan.bitrade.service.LocaleMessageSourceService;
-import com.bizzan.bitrade.service.MemberPromotionService;
-import com.bizzan.bitrade.service.MemberService;
-import com.bizzan.bitrade.service.MemberTransactionService;
-import com.bizzan.bitrade.service.MemberWalletService;
-import com.bizzan.bitrade.service.RedEnvelopeDetailService;
-import com.bizzan.bitrade.service.RedEnvelopeService;
-import com.bizzan.bitrade.util.BigDecimalUtils;
-import com.bizzan.bitrade.util.DateUtil;
-import com.bizzan.bitrade.util.GeneratorUtil;
-import com.bizzan.bitrade.util.IdWorkByTwitter;
-import com.bizzan.bitrade.util.Md5;
-import com.bizzan.bitrade.util.MessageResult;
-import com.bizzan.bitrade.util.ValidateUtil;
-import com.bizzan.bitrade.vendor.provider.SMSProvider;
-import com.bizzan.bitrade.vo.MemberPromotionStasticVO;
+import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Random;
+import java.util.concurrent.TimeUnit;
+
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
+import static org.springframework.util.Assert.isTrue;
+import static org.springframework.util.Assert.notNull;
 
 /**
  * 红包
@@ -113,7 +81,7 @@ public class RedEnvelopeController extends BaseController{
     @Autowired
     private CountryService countryService;
     
-    private Random rand = new Random();
+    private final Random rand = new Random();
     
 	/**
      * 查看红包详情（根据红包编号查询，注意，不是ID）
@@ -130,7 +98,7 @@ public class RedEnvelopeController extends BaseController{
     		Member member = memberService.findMemberByPromotionCode(code);
     		if(member != null) {
     			if(StringUtils.hasText(member.getMobilePhone())) {
-    				redEnvelope.setInviteUser(member.getMobilePhone().substring(0, 3) + "****" + member.getMobilePhone().substring(7, member.getMobilePhone().length()));
+    				redEnvelope.setInviteUser(member.getMobilePhone().substring(0, 3) + "****" + member.getMobilePhone().substring(7));
     			}
     			redEnvelope.setInviteUserAvatar(member.getAvatar());
     		}
@@ -230,7 +198,7 @@ public class RedEnvelopeController extends BaseController{
     	if(redEnvelope.getState() == 0) {
 	    	// 判断红包是否过期(过期有两种可能：1、过期了但是已经被领取完；2：过期了红包还有剩余没有被领取
 	    	long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			return error("该红包已过期");
 		    	}else {
@@ -310,7 +278,7 @@ public class RedEnvelopeController extends BaseController{
     	if(redEnvelope.getState() == 0) {
 	    	// 判断红包是否过期(过期有两种可能：1、过期了但是已经被领取完；2：过期了红包还有剩余没有被领取
 	    	long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			return error("该红包已过期");
 		    	}else {
@@ -355,11 +323,11 @@ public class RedEnvelopeController extends BaseController{
     		}else {
 	    		// 如果最大领取数量大于剩余数量，则以剩余数量作为随机数字
 	    		BigDecimal randSeed = redEnvelope.getMaxRand().compareTo(leftAmount) > 0 ? leftAmount : redEnvelope.getMaxRand();
-	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, BigDecimal.ROUND_HALF_DOWN); // 生成随机红包
+	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, RoundingMode.HALF_DOWN); // 生成随机红包
     		}
     	}else if(redEnvelope.getType() == 1){
     		// 定额红包
-    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, BigDecimal.ROUND_HALF_DOWN);
+    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, RoundingMode.HALF_DOWN);
     	}
     	
     	// 超出红包总额
@@ -499,7 +467,7 @@ public class RedEnvelopeController extends BaseController{
     	if(redEnvelope.getState() == 0) {
 	    	// 判断红包是否过期(过期有两种可能：1、过期了但是已经被领取完；2：过期了红包还有剩余没有被领取
 	    	long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			return error("该红包已过期");
 		    	}else {
@@ -544,11 +512,11 @@ public class RedEnvelopeController extends BaseController{
     		}else {
 	    		// 如果最大领取数量大于剩余数量，则以剩余数量作为随机数字
 	    		BigDecimal randSeed = redEnvelope.getMaxRand().compareTo(leftAmount) > 0 ? leftAmount : redEnvelope.getMaxRand();
-	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, BigDecimal.ROUND_HALF_DOWN); // 生成随机红包
+	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, RoundingMode.HALF_DOWN); // 生成随机红包
     		}
     	}else if(redEnvelope.getType() == 1){
     		// 定额红包
-    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, BigDecimal.ROUND_HALF_DOWN);
+    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, RoundingMode.HALF_DOWN);
     	}
     	
     	// 超出红包总额
@@ -631,7 +599,7 @@ public class RedEnvelopeController extends BaseController{
     	if(redEnvelope.getState() == 0) {
 	    	// 判断红包是否过期(过期有两种可能：1、过期了但是已经被领取完；2：过期了红包还有剩余没有被领取
 	    	long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			return error("该红包已过期");
 		    	}else {
@@ -676,11 +644,11 @@ public class RedEnvelopeController extends BaseController{
     		}else {
 	    		// 如果最大领取数量大于剩余数量，则以剩余数量作为随机数字
 	    		BigDecimal randSeed = redEnvelope.getMaxRand().compareTo(leftAmount) > 0 ? leftAmount : redEnvelope.getMaxRand();
-	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, BigDecimal.ROUND_HALF_DOWN); // 生成随机红包
+	    		redAmount = randSeed.divide( new BigDecimal(rand.nextInt(1000) + 2), 6, RoundingMode.HALF_DOWN); // 生成随机红包
     		}
     	}else if(redEnvelope.getType() == 1){
     		// 定额红包
-    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, BigDecimal.ROUND_HALF_DOWN);
+    		redAmount = redEnvelope.getTotalAmount().divide(new BigDecimal(redEnvelope.getCount()), 6, RoundingMode.HALF_DOWN);
     	}
     	
     	// 超出红包总额
@@ -733,7 +701,7 @@ public class RedEnvelopeController extends BaseController{
     	if(redEnvelope.getState() == 0) {
 	    	// 判断红包是否过期(过期有两种可能：1、过期了但是已经被领取完；2：过期了红包还有剩余没有被领取
 	    	long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			return error("该红包已过期!");
 		    	}else {

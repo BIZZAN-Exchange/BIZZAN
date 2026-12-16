@@ -102,11 +102,9 @@
     </div>
 </template>
 <script>
-import { queryAppeal, releaseAppealCoin, cancelAppealOrder } from "@/service/getData";
-
-import util from "@/libs/util";
+import {cancelAppealOrder, queryAppeal, releaseAppealCoin} from "@/service/getData";
 import axios from "axios";
-import qs from "qs";
+
 axios.defaults.withCredentials = true;
 
 export default {

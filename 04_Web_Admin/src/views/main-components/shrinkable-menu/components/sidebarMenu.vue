@@ -28,7 +28,6 @@
 </template>
 
 <script>
-import util from "@/libs/util.js";
 export default {
   name: "sidebarMenu",
   props: {

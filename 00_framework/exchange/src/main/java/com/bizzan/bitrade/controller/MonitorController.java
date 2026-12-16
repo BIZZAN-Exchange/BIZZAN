@@ -27,7 +27,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/monitor")
 public class MonitorController {
-	private Logger log = LoggerFactory.getLogger(MonitorController.class);
+	private final Logger log = LoggerFactory.getLogger(MonitorController.class);
 	@Autowired
 	private CoinTraderFactory factory;
 	@Autowired

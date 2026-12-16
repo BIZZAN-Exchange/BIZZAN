@@ -47,7 +47,7 @@
           </router-link>
         </p>
         <FormItem style="margin-bottom:15px;">
-          <Button class="login_btn">{{ $t('uc.login.login') }}</Button>
+          <Button class="login_btn" @click="handleSubmit('formInline')">{{ $t('uc.login.login') }}</Button>
         </FormItem>
         <div class='to_register'>
           <span>{{ $t('uc.login.noaccount') }}</span>
@@ -269,8 +269,6 @@ export default {
       this.getAreas();
       if (this.isLogin) {
         this.$router.push("/uc/safe");
-      } else {
-        this.initGtCaptcha();
       }
     },
     onKeyup(ev) {
@@ -278,48 +276,9 @@ export default {
         $(".login_btn").click();
       }
     },
-    initGtCaptcha() {
-      var that = this;
-      this.$http.get(this.host + this.api.uc.captcha).then(function (res) {
-        window.initGeetest(
-            {
-              // 以下配置参数来自服务端 SDK
-              gt: res.body.gt,
-              challenge: res.body.challenge,
-              offline: !res.body.success, //表示用户后台检测极验服务器是否宕机
-              new_captcha: res.body.new_captcha, //用于宕机时表示是新验证码的宕机
-              product: "bind",
-              width: "100%"
-            },
-            this.handler
-        );
-      });
-    },
     loginWithCode() {
       this.modal = false;
       this.handleSubmit("formInline");
-
-    },
-    handler(captchaObj) {
-      captchaObj.onReady(() => {
-        $("#wait").hide();
-      }).onSuccess(() => {
-        let result = (this._captchaResult = captchaObj.getValidate());
-        if (!result) {
-          this.$Message.error("请完成验证");
-        } else {
-          this.handleSubmit("formInline");
-        }
-      });
-      $(".login_btn").click(() => {
-        let reg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/,
-            tel = this.formInline.user,
-            flagtel = reg.test(tel),
-            flagpass = this.formInline.password.length >= 6 ? true : false;
-        flagtel && flagpass; // && captchaObj.verify();
-        // (!flagtel || !flagpass) && this.$Message.error("请填写完整的信息");
-        this.handleSubmit("formInline"); // 屏蔽了验证
-      });
     },
     logout() {
       this.$http.post(this.host + "/uc/logout", {}).then(response => {

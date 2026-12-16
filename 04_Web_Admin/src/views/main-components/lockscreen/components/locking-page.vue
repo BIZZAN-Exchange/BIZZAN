@@ -9,6 +9,7 @@
 <script>
 import unlock from './unlock.vue';
 import Cookies from 'js-cookie';
+
 export default {
     components: {
         unlock

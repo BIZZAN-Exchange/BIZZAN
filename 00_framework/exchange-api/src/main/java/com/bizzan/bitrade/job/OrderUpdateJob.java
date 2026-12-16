@@ -24,7 +24,7 @@ public class OrderUpdateJob {
     private ExchangeCoinService coinService;
     @Autowired
     private KafkaTemplate<String, String> kafkaTemplate;
-    private Logger logger = LoggerFactory.getLogger(OrderUpdateJob.class);
+    private final Logger logger = LoggerFactory.getLogger(OrderUpdateJob.class);
 
     // 5分钟检查一次超时订单
     @Scheduled(fixedRate = 300*1000)

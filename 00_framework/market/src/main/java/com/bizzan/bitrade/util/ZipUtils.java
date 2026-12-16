@@ -21,7 +21,7 @@ public class ZipUtils {
         GZIPInputStream gis = new GZIPInputStream(is);
 
         int count;
-        byte data[] = new byte[1024];
+        byte[] data = new byte[1024];
         while ((count = gis.read(data, 0, 1024)) != -1) {
             os.write(data, 0, count);
         }

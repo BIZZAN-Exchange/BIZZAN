@@ -11,5 +11,5 @@ import java.util.List;
  * @date 2019/5/5
  */
 public interface BusinessAuthDepositDao extends BaseDao<BusinessAuthDeposit> {
-    public List<BusinessAuthDeposit> findAllByStatus(CommonStatus status);
+    List<BusinessAuthDeposit> findAllByStatus(CommonStatus status);
 }

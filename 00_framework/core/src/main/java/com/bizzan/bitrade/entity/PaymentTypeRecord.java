@@ -1,10 +1,8 @@
 package com.bizzan.bitrade.entity;
 
-import com.bizzan.bitrade.vo.PaymentTypeConfig;
 import lombok.Data;
 
 import javax.persistence.*;
-import java.util.List;
 import java.util.Map;
 
 /**

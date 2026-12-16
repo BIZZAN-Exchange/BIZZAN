@@ -1,8 +1,7 @@
 package com.bizzan.bitrade.util;
 
-import org.springframework.data.domain.Page;
-
 import com.bizzan.bitrade.pagenation.EntityPage;
+import org.springframework.data.domain.Page;
 
 public class PageUtil {
 

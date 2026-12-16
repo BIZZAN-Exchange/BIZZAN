@@ -35,7 +35,7 @@ import java.util.List;
 @RequestMapping("finance/member-deposit")
 @Slf4j
 public class MemberDepositRecordController extends BaseAdminController {
-	private Logger logger = LoggerFactory.getLogger(BaseAdminController.class);
+	private final Logger logger = LoggerFactory.getLogger(BaseAdminController.class);
     @Autowired
     private MemberDepositService memberDepositService;
     @Autowired

@@ -20,7 +20,7 @@ public class BZKlineRobotMarketService implements KlineRobotMarketService {
     @Autowired
     private MongoTemplate mongoTemplate;
 
-    private Logger logger = LoggerFactory.getLogger(BZKlineRobotMarketService.class);
+    private final Logger logger = LoggerFactory.getLogger(BZKlineRobotMarketService.class);
     @Autowired
     private NettyHandler nettyHandler;
     @Autowired

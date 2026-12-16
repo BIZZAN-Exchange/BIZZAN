@@ -10,9 +10,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,16 +23,16 @@ import java.util.concurrent.ConcurrentHashMap;
 public class MarketEngineOkex implements MarketEngine{
 	private final static  Logger logger  =  LoggerFactory.getLogger(MarketEngineOkex.class);
 
-	private String engineName = "Okex";
+	private final String engineName = "Okex";
 
 	private String allTickerUrl = "https://www.okx.com/api/v5/market/tickers?instType=SPOT"; // 行情获取URL
 
 	private Long updateTime = 0L; // 最后更新时间
 
-	private ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
+	private final ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
 
 	// 名称映射
-	private Map<String, String> mappingPair = new HashMap<String, String>();
+	private final Map<String, String> mappingPair = new HashMap<String, String>();
 
 	@Override
 	public void syncMarket() {
@@ -66,16 +63,8 @@ public class MarketEngineOkex implements MarketEngine{
 					}
 				}
 			}
-		} catch (KeyManagementException e1) {
-			logger.info(this.engineName + " - [KeyManagementException]" + e1.getMessage());
-		} catch (ClientProtocolException e1) {
-			logger.info(this.engineName + " - [ClientProtocolException]" + e1.getMessage());
-		} catch (NoSuchAlgorithmException e1) {
-			logger.info(this.engineName + " - [NoSuchAlgorithmException]" + e1.getMessage());
-		} catch (KeyStoreException e1) {
-			logger.info(this.engineName + " - [KeyStoreException]" + e1.getMessage());
-		} catch (IOException e1) {
-			logger.info(this.engineName + " - [IOException]" + e1.getMessage());
+		} catch (Exception e) {
+			logger.error(this.engineName + " - 同步行情异常: {}", e.getMessage(), e);
 		}
 	}
 
@@ -89,11 +78,7 @@ public class MarketEngineOkex implements MarketEngine{
 
 	@Override
 	public boolean containsPair(String pair) {
-		if(tickers.containsKey(pair)) {
-			return true;
-		}else {
-			return false;
-		}
+        return tickers.containsKey(pair);
 	}
 
 	@Override

@@ -33,6 +33,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -106,7 +107,7 @@ public class ExchangeOrderController extends BaseAdminController {
                 BeanUtils.copyProperties(v, vo);
                 vo.setPrice(v.getType() == ExchangeOrderType.LIMIT_PRICE ? v.getPrice().toPlainString() : "市价");
                 if (v.getTurnover() != null && v.getTurnover().compareTo(BigDecimal.ZERO) > 0 && v.getTradedAmount() != null && v.getTradedAmount().compareTo(BigDecimal.ZERO) > 0) {
-                    BigDecimal price = v.getTurnover().divide(v.getTradedAmount(), 6, BigDecimal.ROUND_DOWN);
+                    BigDecimal price = v.getTurnover().divide(v.getTradedAmount(), 6, RoundingMode.DOWN);
                     vo.setPrice(price.toString());
                 }
                 vo.setAmount(v.getAmount().toPlainString());
@@ -144,7 +145,7 @@ public class ExchangeOrderController extends BaseAdminController {
             ExchangeOrderVO exchangeOrderVO = new ExchangeOrderVO();
             BeanUtils.copyProperties(v, exchangeOrderVO);
             if (v.getTurnover() != null && v.getTurnover().compareTo(BigDecimal.ZERO) > 0 && v.getTradedAmount() != null && v.getTradedAmount().compareTo(BigDecimal.ZERO) > 0) {
-                BigDecimal price = v.getTurnover().divide(v.getTradedAmount(), 6, BigDecimal.ROUND_DOWN);
+                BigDecimal price = v.getTurnover().divide(v.getTradedAmount(), 6, RoundingMode.DOWN);
                 exchangeOrderVO.setPrice(price);
             }
             Long memberId = exchangeOrderVO.getMemberId();
@@ -233,11 +234,8 @@ public class ExchangeOrderController extends BaseAdminController {
     @RequiresPermissions("exchange:exchange-order:entrust-details")
     @PostMapping("entrust-details")
     public MessageResult entrustDetails(ExchangeTradeScreen screen,PageModel pageModel){
-       /* ExchangeOrder
-        StringBuilder headSql = new StringBuilder("select orderId as IF(a.direction=0,buyOrderId,sellOrderId)");
-
-        StringBuilder headCount = new StringBuilder("select count(*) ");*/
-        return  null ;
+        // TODO: 实现委托详情查询功能
+        return error("功能开发中");
     }
 
 

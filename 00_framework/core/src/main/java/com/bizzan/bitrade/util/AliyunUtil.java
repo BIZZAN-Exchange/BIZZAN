@@ -15,6 +15,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Date;
 import java.util.regex.Matcher;
@@ -101,7 +102,7 @@ public class AliyunUtil {
         try {
             url = new URL(chinaz);
             urlConnection = (HttpURLConnection) url.openConnection();
-            in = new BufferedReader( new InputStreamReader(urlConnection.getInputStream(),"UTF-8"));
+            in = new BufferedReader( new InputStreamReader(urlConnection.getInputStream(), StandardCharsets.UTF_8));
             while((read=in.readLine())!=null){
                 inputLine.append(read+"\r\n");
             }

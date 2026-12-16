@@ -77,7 +77,7 @@ public class MemberService extends BaseService {
                 .where(booleanExpressionList.toArray(new BooleanExpression[booleanExpressionList.size()]));
         jpaQuery.orderBy(QMember.member.id.desc());
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -205,15 +205,15 @@ public class MemberService extends BaseService {
 
     public boolean emailIsExist(String email) {
         List<Member> list = memberDao.getAllByEmailEquals(email);
-        return list.size() > 0 ? true : false;
+        return list.size() > 0;
     }
 
     public boolean usernameIsExist(String username) {
-        return memberDao.getAllByUsernameEquals(username).size() > 0 ? true : false;
+        return memberDao.getAllByUsernameEquals(username).size() > 0;
     }
 
     public boolean phoneIsExist(String phone) {
-        return memberDao.getAllByMobilePhoneEquals(phone).size() > 0 ? true : false;
+        return memberDao.getAllByMobilePhoneEquals(phone).size() > 0;
     }
 
     public Member findByUsername(String username) {
@@ -268,7 +268,7 @@ public class MemberService extends BaseService {
      * @return
      */
     public boolean userPromotionCodeIsExist(String promotion) {
-        return memberDao.getAllByPromotionCodeEquals(promotion).size() > 0 ? true : false;
+        return memberDao.getAllByPromotionCodeEquals(promotion).size() > 0;
     }
 
     public Long getMaxId() {

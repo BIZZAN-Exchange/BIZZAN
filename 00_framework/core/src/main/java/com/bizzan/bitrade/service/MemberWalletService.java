@@ -9,7 +9,6 @@ import com.bizzan.bitrade.dao.MemberDepositDao;
 import com.bizzan.bitrade.dao.MemberWalletDao;
 import com.bizzan.bitrade.dto.MemberWalletDTO;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.service.Base.BaseService;
 import com.bizzan.bitrade.util.BigDecimalUtils;
@@ -56,8 +55,6 @@ public class MemberWalletService extends BaseService {
     private CoinprotocolService coinprotocolService;
     @Autowired
     private RechargeService rechargeService;
-    @Autowired(required=false)
-    private ESUtils esUtils;
 
     public MemberWallet save(MemberWallet wallet) {
         return memberWalletDao.saveAndFlush(wallet);
@@ -297,8 +294,9 @@ public class MemberWalletService extends BaseService {
         for(Coin coin:coins) {
             boolean isHas = false;
             for (MemberWallet memberWallet : list) {
-                if(memberWallet.getCoin().getUnit().equals(coin.getUnit())){
+                if (memberWallet.getCoin().getUnit().equals(coin.getUnit())) {
                     isHas = true;
+                    break;
                 }
             }
             if(!isHas) {
@@ -493,7 +491,7 @@ public class MemberWalletService extends BaseService {
                         ,qMemberWallet.frozenBalance.as("frozenBalance"),qMemberWallet.balance.add(qMemberWallet.frozenBalance).as("allBalance")))
                 .from(QMember.member,QMemberWallet.memberWallet,QMemberAddress.memberAddress).where(predicates.toArray(new Predicate[predicates.size()]))
                         .orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
-        List<MemberWalletDTO> content = query.offset((pageModel.getPageNo()-1)*pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
+        List<MemberWalletDTO> content = query.offset((long) (pageModel.getPageNo() - 1) *pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
         long total = query.fetchCount();
         return new PageImpl<>(content, pageModel.getPageable(), total);
     }

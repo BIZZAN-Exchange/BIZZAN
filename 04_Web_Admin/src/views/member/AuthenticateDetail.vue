@@ -94,8 +94,8 @@
 
 <script>
 
-import { MemberRealNameDetail, memberCheckPass, memberCheckNotPass } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {memberCheckNotPass, memberCheckPass, MemberRealNameDetail} from '@/service/getData';
+import {getStore} from '@/config/storage';
 
 export default {
   data () {

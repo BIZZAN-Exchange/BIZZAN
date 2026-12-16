@@ -2,9 +2,6 @@ package com.bizzan.bitrade.vendor.provider;
 
 
 import com.bizzan.bitrade.util.MessageResult;
-import org.dom4j.DocumentException;
-
-import java.io.IOException;
 
 public interface SMSProvider {
     /**

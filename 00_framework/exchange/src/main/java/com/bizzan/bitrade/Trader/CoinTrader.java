@@ -7,18 +7,19 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class CoinTrader {
-    private String symbol;
+    private final String symbol;
     private KafkaTemplate<String,String> kafkaTemplate;
     //交易币种的精度
     private int coinScale = 4;
     //基币的精度
     private int baseCoinScale = 4;
-    private Logger logger = LoggerFactory.getLogger(CoinTrader.class);
+    private final Logger logger = LoggerFactory.getLogger(CoinTrader.class);
     //买入限价订单链表，价格从高到低排列
     private TreeMap<BigDecimal,MergeOrder> buyLimitPriceQueue;
     //卖出限价订单链表，价格从低到高排列
@@ -411,7 +412,7 @@ public class CoinTrader {
         if(order.getDirection() == ExchangeOrderDirection.BUY && order.getType() == ExchangeOrderType.MARKET_PRICE){
             //剩余成交量
             BigDecimal leftTurnover = order.getAmount().subtract(order.getTurnover());
-            return leftTurnover.divide(dealPrice,coinScale,BigDecimal.ROUND_DOWN);
+            return leftTurnover.divide(dealPrice,coinScale, RoundingMode.DOWN);
         }
         else{
             return  order.getAmount().subtract(order.getTradedAmount());
@@ -427,7 +428,7 @@ public class CoinTrader {
     private BigDecimal adjustMarketOrderTurnover(ExchangeOrder order, BigDecimal dealPrice){
         if(order.getDirection() == ExchangeOrderDirection.BUY && order.getType() == ExchangeOrderType.MARKET_PRICE){
             BigDecimal leftTurnover = order.getAmount().subtract(order.getTurnover());
-            if(leftTurnover.divide(dealPrice,coinScale,BigDecimal.ROUND_DOWN)
+            if(leftTurnover.divide(dealPrice,coinScale, RoundingMode.DOWN)
                     .compareTo(BigDecimal.ZERO)==0){
                 order.setTurnover(order.getAmount());
                 return leftTurnover;
@@ -533,7 +534,7 @@ public class CoinTrader {
         }
         // 成交数 = 发行卖单总数*匹配单数量占比（例：1.2345%）
         //计算成交量
-        BigDecimal tradedAmount = focusedOrder.getAmount().multiply(matchOrder.getAmount().divide(totalAmount, 8, BigDecimal.ROUND_HALF_DOWN)).setScale(8, BigDecimal.ROUND_HALF_DOWN);
+        BigDecimal tradedAmount = focusedOrder.getAmount().multiply(matchOrder.getAmount().divide(totalAmount, 8, RoundingMode.HALF_DOWN)).setScale(8, RoundingMode.HALF_DOWN);
         logger.info("dealPrice={},amount={}",dealPrice,tradedAmount);
         //如果成交额为0说明剩余额度无法成交，退出
         if(tradedAmount.compareTo(BigDecimal.ZERO) == 0){
@@ -541,11 +542,11 @@ public class CoinTrader {
         }
 
         //计算成交额,成交额要保留足够精度
-        BigDecimal turnover = tradedAmount.multiply(dealPrice).setScale(8, BigDecimal.ROUND_HALF_DOWN);
-        matchOrder.setTradedAmount(matchOrder.getTradedAmount().add(tradedAmount).setScale(8, BigDecimal.ROUND_HALF_DOWN));
-        matchOrder.setTurnover(matchOrder.getTurnover().add(turnover).setScale(8, BigDecimal.ROUND_HALF_DOWN));
-        focusedOrder.setTradedAmount(focusedOrder.getTradedAmount().add(tradedAmount).setScale(8, BigDecimal.ROUND_HALF_DOWN));
-        focusedOrder.setTurnover(focusedOrder.getTurnover().add(turnover).setScale(8, BigDecimal.ROUND_HALF_DOWN));
+        BigDecimal turnover = tradedAmount.multiply(dealPrice).setScale(8, RoundingMode.HALF_DOWN);
+        matchOrder.setTradedAmount(matchOrder.getTradedAmount().add(tradedAmount).setScale(8, RoundingMode.HALF_DOWN));
+        matchOrder.setTurnover(matchOrder.getTurnover().add(turnover).setScale(8, RoundingMode.HALF_DOWN));
+        focusedOrder.setTradedAmount(focusedOrder.getTradedAmount().add(tradedAmount).setScale(8, RoundingMode.HALF_DOWN));
+        focusedOrder.setTurnover(focusedOrder.getTurnover().add(turnover).setScale(8, RoundingMode.HALF_DOWN));
 
         //创建成交记录
         ExchangeTrade exchangeTrade = new ExchangeTrade();

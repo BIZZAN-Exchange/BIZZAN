@@ -1,5 +1,5 @@
 const qiniu = (name) => {
-  return `https://bizzan.oss-cn-hangzhou.aliyuncs.com/smeditor_icons/${name}.svg`
+  return `https://bizzan01.oss-cn-hongkong.aliyuncs.com/smeditor_icons/${name}.svg`
 }
 
 const names = ['bold', 'italic', 'underline', 'strikethrough', 'color', 'listOrdered', 'listUnordered', 'listCheck', 'indent', 'outdent', 'alignLeft', 'alignCenter', 'alignRight', 'undo', 'redo', 'removeFormat', 'insertVideo', 'insertLink', 'insertImage', 'insertLine', 'insertQuote', 'insertBlock']

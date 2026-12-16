@@ -226,21 +226,21 @@ export default {
             ? "please scanner remark"
             : "请输入备注信息";
         this.$Message.error(lang);
-        return;
+
       } else if (this.formItem.bindIp == "") {
         const lang =
           this.$store.getters.lang == "English"
             ? "please scanner IP Address"
             : "请输入IP地址";
         this.$Message.error(lang);
-        return;
+
       } else if (!IP_REG.test(this.formItem.bindIp)) {
         const lang =
           this.$store.getters.lang == "English"
             ? "please scanner Correct IP Address"
             : "请输入正确IP地址";
         this.$Message.error(lang);
-        return;
+
       } else {
         this.verify = true;
       }
@@ -272,7 +272,7 @@ export default {
             ? "please scanner Correct IP Address"
             : "请输入验证码";
         this.$Message.error(lang);
-        return;
+
       } else {
         this.verifyEditor = false;
         this.editor = true;

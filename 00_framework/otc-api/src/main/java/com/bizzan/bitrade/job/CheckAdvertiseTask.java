@@ -1,22 +1,18 @@
 package com.bizzan.bitrade.job;
 
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.Map;
-
-import com.bizzan.bitrade.core.DataException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
-
 import com.bizzan.bitrade.coin.CoinExchangeFactory;
+import com.bizzan.bitrade.core.DataException;
 import com.bizzan.bitrade.entity.OtcCoin;
 import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.service.AdvertiseService;
 import com.bizzan.bitrade.service.OtcCoinService;
-
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com

@@ -105,8 +105,9 @@
 </template>
 
 <script>
-import { perTradeAll, perTradeAllOut  } from '@/service/getData';
-  export default{
+import {perTradeAll, perTradeAllOut} from '@/service/getData';
+
+export default{
     data () {
       return {
 		filterSearch: {

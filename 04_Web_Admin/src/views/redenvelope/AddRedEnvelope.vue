@@ -91,11 +91,11 @@
 <script>
 import smeditor from '@/SMEditor/SMEditor.vue'
 
-import { BASICURL,  envelopeAdd, envelopeModify, envelopeDetail } from '@/service/getData';
-import { getStore, removeStore, setStore } from '@/config/storage';
+import {BASICURL, envelopeAdd, envelopeDetail, envelopeModify} from '@/service/getData';
+import {getStore, removeStore, setStore} from '@/config/storage';
 
 
-  export default {
+export default {
 
     data () {
       return {

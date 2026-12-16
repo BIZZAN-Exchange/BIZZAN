@@ -26,7 +26,7 @@ public class RobotParams {
 	private int amountScale = 6; // 数量精度要求
 	private BigDecimal maxSubPrice = new BigDecimal(20); // 买盘最高价与卖盘最低价相差超过20美金
 	private int initOrderCount = 30; // 初始订单数量（此数字必须大于24）
-	private BigDecimal priceStepRate = new BigDecimal(0.003); // 价格变化步长(0.01 = 1%)
+	private BigDecimal priceStepRate = new BigDecimal("0.003"); // 价格变化步长(0.01 = 1%)
 	private int runTime = 1000; // 行情请求间隔时间（5000 = 5秒）
 	private int robotType = 0; // 机器人类型
 	private int strategyType = 2; // 控盘机器人策略（1：跟随，2：自定义）

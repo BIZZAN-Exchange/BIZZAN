@@ -35,17 +35,6 @@ public class SyncMarketJob {
 		engineFactory.getEngine("Binance").syncMarket();
 	}
 
-	@Async
-	@Scheduled(fixedDelay = 5500)
-    public void synchronizeExchangeCenterZb(){
-		engineFactory.getEngine("Zb").syncMarket();
-	}
-
-//	@Async
-//	@Scheduled(fixedDelay = 6000)
-//    public void synchronizeExchangeCenterBiki(){
-//		engineFactory.getEngine("Biki").syncMarket();
-//	}
 
 //	@Async
 //	@Scheduled(fixedDelay = 6500)

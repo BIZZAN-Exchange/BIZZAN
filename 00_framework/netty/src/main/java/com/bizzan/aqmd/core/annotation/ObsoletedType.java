@@ -23,10 +23,6 @@ public enum ObsoletedType {
 	 YES, NO;
 
     public static boolean isObsoleted(ObsoletedType type) {
-        if (YES == type) {
-            return true;
-        } else {
-            return false;
-        }
+        return YES == type;
     }
 }

@@ -1,9 +1,7 @@
 package com.bizzan.bitrade.service;
 
-import com.bizzan.bitrade.constant.BooleanEnum;
 import com.bizzan.bitrade.constant.PageModel;
 import com.bizzan.bitrade.constant.TransactionType;
-import com.bizzan.bitrade.constant.WithdrawStatus;
 import com.bizzan.bitrade.dao.MemberWalletDao;
 import com.bizzan.bitrade.dao.WithdrawDao;
 import com.bizzan.bitrade.entity.*;
@@ -11,7 +9,6 @@ import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.pagination.Criteria;
 import com.bizzan.bitrade.pagination.Restrictions;
 import com.bizzan.bitrade.service.Base.BaseService;
-import com.bizzan.bitrade.vo.WithdrawRecordVO;
 import com.bizzan.bitrade.vo.WithdrawVO;
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Predicate;
@@ -100,7 +97,7 @@ public class WithdrawService extends BaseService<Withdraw> {
             withdraw.setHash(txid);
             withdraw.setStatus(2);
             withdrawDao.updateHash(withdraw.getId(),txid);
-            MemberWallet wallet = memberWalletDao.findByCoinAndMemberId(coin, Long.valueOf(withdraw.getMemberid()));
+            MemberWallet wallet = memberWalletDao.findByCoinAndMemberId(coin, withdraw.getMemberid());
             if (wallet != null) {
                 memberWalletDao.decreaseFrozen(wallet.getId(),BigDecimal.valueOf(withdraw.getMoney()));
                 MemberTransaction transaction = new MemberTransaction();
@@ -154,7 +151,7 @@ public class WithdrawService extends BaseService<Withdraw> {
                         QWithdraw.withdraw.remark)
         ).from(QWithdraw.withdraw, QMember.member).where(predicates.toArray(new BooleanExpression[predicates.size()]));
         query.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
-        List<WithdrawVO> list = query.offset((pageModel.getPageNo() - 1) * pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
+        List<WithdrawVO> list = query.offset((long) (pageModel.getPageNo() - 1) * pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
         for (WithdrawVO vo : list) {
             if(vo.getAddtime()!=null){
                 vo.setCreateTime(new Date(vo.getAddtime()));

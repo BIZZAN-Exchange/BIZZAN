@@ -35,15 +35,15 @@ public class GeetestController extends BaseController {
 
     private static MultiThreadedHttpConnectionManager connectionManager = null;
 
-    private static int connectionTimeOut = 15000;
+    private static final int connectionTimeOut = 15000;
 
-    private static int socketTimeOut = 15000;
+    private static final int socketTimeOut = 15000;
 
-    private static int maxConnectionPerHost = 500;
+    private static final int maxConnectionPerHost = 500;
 
-    private static int maxTotalConnections = 500;
+    private static final int maxTotalConnections = 500;
 
-    private static HttpClient client;
+    private static final HttpClient client;
 
 
     static {
@@ -81,13 +81,12 @@ public class GeetestController extends BaseController {
         Boolean responseBool = false;
         try {
             log.info("watherProof>>>>>start>>>ip>>>" + ip);
-            StringBuilder sb = new StringBuilder();
-            sb.append(url).append("?aid=").append(appId)
-                    .append("&AppSecretKey=").append(appSecretKey)
-                    .append("&Ticket=").append(ticket).
-                    append("&Randstr=").append(randStr).
-                    append("&UserIP=").append(ip);
-            getMethod = new GetMethod(sb.toString());
+            String sb = url + "?aid=" + appId +
+                    "&AppSecretKey=" + appSecretKey +
+                    "&Ticket=" + ticket +
+                    "&Randstr=" + randStr +
+                    "&UserIP=" + ip;
+            getMethod = new GetMethod(sb);
             int code = client.executeMethod(getMethod);
             if (code == 200) {
                 response = getMethod.getResponseBodyAsString();

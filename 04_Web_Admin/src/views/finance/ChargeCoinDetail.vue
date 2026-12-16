@@ -52,8 +52,9 @@
 </template>
 
 <script>
-import { getCoinName, memberDeposit  } from '@/service/getData';
-  export default{
+import {getCoinName, memberDeposit} from '@/service/getData';
+
+export default{
     data () {
       return {
 				coinSearchArr: [],

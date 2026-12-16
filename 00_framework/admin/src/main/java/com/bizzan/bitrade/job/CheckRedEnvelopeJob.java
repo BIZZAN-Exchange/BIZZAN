@@ -38,7 +38,7 @@ public class CheckRedEnvelopeJob {
     		RedEnvelope redEnvelope = list.get(i);
     		long currentTime = Calendar.getInstance().getTimeInMillis(); // 当前时间戳
     		// 超时订单
-	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
+	    	if(currentTime >= (redEnvelope.getCreateTime().getTime() + (long) redEnvelope.getExpiredHours() * 60 * 60 * 1000)) {
 	    		if(redEnvelope.getReceiveCount() < redEnvelope.getCount()) {
 	    			redEnvelope.setState(2); // 过期未领完
 	    		}else {

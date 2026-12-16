@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ExchangeSpringEvent implements ApplicationListener<ContextRefreshedEvent> {
-    private Logger log = LoggerFactory.getLogger(ExchangeSpringEvent.class);
+    private final Logger log = LoggerFactory.getLogger(ExchangeSpringEvent.class);
     @Autowired
     CoinTraderFactory coinTraderFactory;
     @Autowired

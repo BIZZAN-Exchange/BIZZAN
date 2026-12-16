@@ -579,7 +579,7 @@ export default {
       // if (mobilePhone == "" || !reg.test(mobilePhone)) {
       if (mobilePhone == '') {
         this.$Message.error(this.$t('uc.regist.teltip'))
-        return
+
       } else {
         this.initGtCaptcha()
       }

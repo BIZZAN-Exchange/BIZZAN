@@ -28,7 +28,7 @@ public class NettyCacheUtils {
     private  static final Logger logger = LoggerFactory.getLogger(NettyCacheUtils.class);
 
     //保存某个关键信息和通道的关系，用于按照key进行推送
-    private static Map<String, Set<Channel>> channelIdCache = new HashMap<>();
+    private static final Map<String, Set<Channel>> channelIdCache = new HashMap<>();
     //保存通道和用户之间的关系，当通道关闭的时候，处理用户对应的channel信息
     public static Map<Channel,String> keyChannelCache = new HashMap<>();
     //保存用户和keys之间的关系
@@ -48,9 +48,7 @@ public class NettyCacheUtils {
             set = new HashSet<>();
             set.add(channel);
             channelIdCache.put(key, set);
-        }else if(!set.contains(channel)){
-            set.add(channel);
-        }
+        }else set.add(channel);
 
     }
     /**

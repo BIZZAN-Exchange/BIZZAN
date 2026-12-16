@@ -31,7 +31,7 @@ public interface LoginUserService {
 	 * @param loginNo
 	 * @return
 	 */
-	public CustomerMsg findUserByLoginNo(String loginNo);
+    CustomerMsg findUserByLoginNo(String loginNo);
 
-	public Integer updPassword(String accountNo, String password);
+	Integer updPassword(String accountNo, String password);
 }

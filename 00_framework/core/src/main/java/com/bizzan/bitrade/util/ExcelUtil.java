@@ -46,7 +46,7 @@ public class ExcelUtil  {
             //因为2003的Excel一个工作表最多可以有65536条记录，除去列头剩下65535条
             //所以如果记录太多，需要放到多个工作表中，其实就是个分页的过程
             //1.计算一共有多少个工作表
-            double sheetNum=Math.ceil(list.size()/new Integer(sheetSize).doubleValue());
+            double sheetNum=Math.ceil(list.size()/ Integer.valueOf(sheetSize).doubleValue());
 
             //2.创建相应的工作表，并向其中填充数据
             for(int i=0; i<sheetNum; i++){
@@ -121,7 +121,7 @@ public class ExcelUtil  {
                 int nullCols=0;
                 for(int j=0;j<sheet.getColumns();j++){
                     Cell currentCell=sheet.getCell(j,i);
-                    if(currentCell==null || "".equals(currentCell.getContents().toString())){
+                    if(currentCell==null || "".equals(currentCell.getContents())){
                         nullCols++;
                     }
                 }
@@ -146,7 +146,7 @@ public class ExcelUtil  {
 
             //获取Excel中的列名
             for(int i=0;i<firstRow.length;i++){
-                excelFieldNames[i]=firstRow[i].getContents().toString().trim();
+                excelFieldNames[i]= firstRow[i].getContents().trim();
             }
 
             //判断需要的字段在Excel中是否都存在
@@ -205,7 +205,8 @@ public class ExcelUtil  {
             //将sheet转换为list
             for(int i=1;i<realRows;i++){
                 //新建要转换的对象
-                T entity=entityClass.newInstance();
+                // 使用安全的实例化方式
+                T entity=entityClass.getDeclaredConstructor().newInstance();
 
                 //给对象中的字段赋值
                 for(Map.Entry<String, String> entry : fieldMap.entrySet()){
@@ -217,7 +218,7 @@ public class ExcelUtil  {
                     int col=colMap.get(cnNormalName);
 
                     //获取当前单元格中的内容
-                    String content=sheet.getCell(col, i).getContents().toString().trim();
+                    String content= sheet.getCell(col, i).getContents().trim();
 
                     //给对象赋值
                     setFieldValueByName(enNormalName, content, entity);
@@ -396,7 +397,7 @@ public class ExcelUtil  {
         for(int i=0;i<ws.getColumns();i++){
             int colWith=0;
             for(int j=0;j<ws.getRows();j++){
-                String content=ws.getCell(i,j).getContents().toString();
+                String content= ws.getCell(i,j).getContents();
                 int cellWith=content.length();
                 if(colWith<cellWith){
                     colWith=cellWith;

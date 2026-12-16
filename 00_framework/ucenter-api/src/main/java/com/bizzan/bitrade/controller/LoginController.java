@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.SessionAttribute;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Calendar;
-import java.util.HashMap;
 
 import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 

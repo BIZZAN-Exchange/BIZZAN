@@ -14,7 +14,8 @@
 </template>
 
 <script>
-import { inviteSecondRecord } from '@/service/getData';
+import {inviteSecondRecord} from '@/service/getData';
+
 const getParamsFun = (pageSize) => (pageNumber) => (id) => ({
     pageNumber, pageSize, id
 });

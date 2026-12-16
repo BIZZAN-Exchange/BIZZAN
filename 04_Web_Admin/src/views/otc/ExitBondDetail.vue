@@ -50,7 +50,8 @@
 	</div>
 </template>
 <script>
-import { cancelApplyDetail } from '@/service/getData'
+import {cancelApplyDetail} from '@/service/getData'
+
 export default {
 	data() {
 		return {

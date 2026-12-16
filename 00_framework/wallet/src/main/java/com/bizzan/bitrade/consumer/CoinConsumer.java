@@ -33,7 +33,7 @@ import java.util.Map;
 @Component
 public class CoinConsumer {
 
-    private Logger logger = LoggerFactory.getLogger(CoinConsumer.class);
+    private final Logger logger = LoggerFactory.getLogger(CoinConsumer.class);
     @Autowired
     private CoinService coinService;
     @Autowired

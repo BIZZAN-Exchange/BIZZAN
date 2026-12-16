@@ -61,7 +61,9 @@ public class FileUtil<E> {
         } else {
             InputStream ins = null;
             ins = file.getInputStream();
-            toFile = new File(file.getOriginalFilename());
+            // 使用安全的临时文件名，防止路径遍历
+            String safeFileName = new File(file.getOriginalFilename()).getName();
+            toFile = new File(System.getProperty("java.io.tmpdir"), safeFileName);
             inputStreamToFile(ins, toFile);
             ins.close();
         }
@@ -93,6 +95,68 @@ public class FileUtil<E> {
             File del = new File(file.toURI());
             del.delete();
         }
+    }
+
+    /**
+     * 获取文件头信息（魔数检查）
+     * 用于验证文件的真实类型，防止文件扩展名伪造
+     *
+     * @param inputStream 文件输入流
+     * @return 文件类型标识，如 "image/jpeg", "image/png" 等，失败返回 null
+     * @throws Exception 读取失败时抛出异常
+     */
+    public static String getFileHeader(InputStream inputStream) throws Exception {
+        if (inputStream == null) {
+            return null;
+        }
+        
+        byte[] header = new byte[16];
+        int bytesRead = inputStream.read(header, 0, 16);
+        
+        if (bytesRead < 4) {
+            return null;
+        }
+        
+        // 转换为十六进制字符串
+        StringBuilder hexString = new StringBuilder();
+        for (int i = 0; i < bytesRead; i++) {
+            String hex = Integer.toHexString(0xFF & header[i]);
+            if (hex.length() == 1) {
+                hexString.append('0');
+            }
+            hexString.append(hex);
+        }
+        
+        String magicNumber = hexString.toString().toUpperCase();
+        
+        // 常见图片格式的文件头魔数
+        // JPEG: FF D8 FF
+        if (magicNumber.startsWith("FFD8FF")) {
+            return "image/jpeg";
+        }
+        // PNG: 89 50 4E 47
+        else if (magicNumber.startsWith("89504E47")) {
+            return "image/png";
+        }
+        // GIF: 47 49 46 38
+        else if (magicNumber.startsWith("47494638")) {
+            return "image/gif";
+        }
+        // BMP: 42 4D
+        else if (magicNumber.startsWith("424D")) {
+            return "image/bmp";
+        }
+        // ICO: 00 00 01 00
+        else if (magicNumber.startsWith("00000100")) {
+            return "image/x-icon";
+        }
+        // WEBP: 52 49 46 46 ... 57 45 42 50
+        else if (magicNumber.startsWith("52494646") && magicNumber.length() > 16) {
+            return "image/webp";
+        }
+        
+        // 不是已知的图片格式
+        return "unknown";
     }
 
 }

@@ -1,8 +1,7 @@
 package com.bizzan.bitrade.dao;
 
-import org.springframework.data.mongodb.repository.MongoRepository;
-
 import com.bizzan.bitrade.entity.OrderDetailAggregation;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 

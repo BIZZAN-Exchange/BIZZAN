@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class SequenceSessionIdGenerator implements SessionIdGenerator {
 	 // 服务端最小序列号
     private final static int MIN_SEQ_ID = 0x1fffffff;
-    private static AtomicInteger idWoker = new AtomicInteger(MIN_SEQ_ID);
+    private static final AtomicInteger idWoker = new AtomicInteger(MIN_SEQ_ID);
 	/**
 	 * 自定义sessionId实现，使用long类型数据，保证传输为8字节，
 	 * 高4位为自动生成，低4位为时间戳的后面4位

@@ -13,8 +13,8 @@ import java.util.List;
  *
  */
 public class LogicalExpression implements Criterion {
-    private Criterion[] criterion;  // 逻辑表达式中包含的表达式
-    private Operator operator;      //计算符
+    private final Criterion[] criterion;  // 逻辑表达式中包含的表达式
+    private final Operator operator;      //计算符
 
     public LogicalExpression(Criterion[] pageCriteria, Operator operator) {
         this.criterion = pageCriteria;

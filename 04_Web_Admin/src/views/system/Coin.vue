@@ -253,20 +253,16 @@
 
 <script>
 import Cookies from 'js-cookie'
-import { getStore, setStore, removeStore } from '@/config/storage'
 import {
-  tansTimeout,
-  transferColdWallet,
-  getColdWalletCode,
-  setPlatformCoin,
-  coinReviseSys,
-  employeeDetail,
-  querySysCoin,
   addSysCoin,
-  updateSysCoin,
-  sysCoinDetail,
+  BASICURL,
+  coinReviseSys,
   createMemberWallet,
-  BASICURL
+  getColdWalletCode,
+  querySysCoin,
+  sysCoinDetail,
+  transferColdWallet,
+  updateSysCoin
 } from '@/service/getData'
 
 export default {

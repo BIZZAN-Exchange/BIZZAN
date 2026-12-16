@@ -21,6 +21,7 @@ import org.apache.http.util.EntityUtils;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -34,7 +35,7 @@ import java.util.concurrent.*;
  * @version 2020年2月3日
  */
 public class HttpClient4Utils {
-    private static HttpClient defaultClient = createHttpClient(20, 20, 5000, 5000, 3000);
+    private static final HttpClient defaultClient = createHttpClient(20, 20, 5000, 5000, 3000);
 
     /**
      * 实例化HttpClient
@@ -169,7 +170,7 @@ public class HttpClient4Utils {
      * @return
      */
     public static String sendPost(String url, Map<String, String> params) {
-        Charset encoding = Charset.forName("utf8");
+        Charset encoding = StandardCharsets.UTF_8;
         return sendPost(defaultClient, url, params, encoding);
     }
 }

@@ -45,9 +45,9 @@
 
 <script>
 
-import { perTradeAll, perTradeAllOut  } from '@/service/getData';
+import {perTradeAll, perTradeAllOut} from '@/service/getData';
 
-  export default{
+export default{
     data () {
       return {
         value1:"",

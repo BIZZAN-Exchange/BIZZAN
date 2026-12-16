@@ -26,11 +26,11 @@ import java.util.List;
  */
 @ToString
 public class DefaultCoinProcessor implements CoinProcessor {
-    private Logger logger = LoggerFactory.getLogger(DefaultCoinProcessor.class);
-    private String symbol;
-    private String baseCoin;
+    private final Logger logger = LoggerFactory.getLogger(DefaultCoinProcessor.class);
+    private final String symbol;
+    private final String baseCoin;
     private KLine currentKLine;
-    private List<MarketHandler> handlers;
+    private final List<MarketHandler> handlers;
     private CoinThumb coinThumb;
     private MarketService service;
     private CoinExchangeRate coinExchangeRate;
@@ -338,7 +338,7 @@ public class DefaultCoinProcessor implements CoinProcessor {
             BigDecimal change = coinThumb.getClose().subtract(coinThumb.getOpen());
             coinThumb.setChange(change);
             if (coinThumb.getOpen().compareTo(BigDecimal.ZERO) > 0) {
-                coinThumb.setChg(change.divide(coinThumb.getOpen(), 4, BigDecimal.ROUND_UP));
+                coinThumb.setChg(change.divide(coinThumb.getOpen(), 4, RoundingMode.UP));
             }
             if ("USDT".equalsIgnoreCase(baseCoin)) {
                 logger.info("setUsdRate", exchangeTrade.getPrice());

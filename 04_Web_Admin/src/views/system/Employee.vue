@@ -44,8 +44,8 @@
 </template>
 
 <script>
-import { setStore, getStore, removeStore } from '@/config/storage';
-import { queryEmployee, addAuditEmployee, employeeDetail, delEmployee, departmentManage } from "@/service/getData";
+import {removeStore, setStore} from '@/config/storage';
+import {delEmployee, queryEmployee} from "@/service/getData";
 
 
 export default {

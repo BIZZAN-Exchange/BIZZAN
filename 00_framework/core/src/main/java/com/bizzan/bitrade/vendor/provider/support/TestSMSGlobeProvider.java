@@ -1,38 +1,21 @@
 package com.bizzan.bitrade.vendor.provider.support;
 
-import com.alibaba.fastjson.JSONObject;
-import com.aliyun.oss.ClientException;
-import com.aliyuncs.CommonRequest;
-import com.aliyuncs.CommonResponse;
-import com.aliyuncs.DefaultAcsClient;
-import com.aliyuncs.IAcsClient;
-import com.aliyuncs.http.MethodType;
-import com.aliyuncs.profile.DefaultProfile;
 import com.bizzan.bitrade.dto.SmsDTO;
 import com.bizzan.bitrade.service.SmsService;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.http.HttpEntity;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
-import org.apache.http.client.methods.CloseableHttpResponse;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
-import org.apache.http.message.BasicNameValuePair;
-import org.apache.http.util.EntityUtils;
 import org.dom4j.DocumentException;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
+import java.nio.charset.StandardCharsets;
 
 @Slf4j
 public class TestSMSGlobeProvider implements SMSProvider {
-    private String ali_accessKeyId; // accessKeyId
-    private String ali_accessSecret; // accessSecret
+    private final String ali_accessKeyId; // accessKeyId
+    private final String ali_accessSecret; // accessSecret
 
     @Autowired
     private SmsService smsService;
@@ -99,7 +82,7 @@ public class TestSMSGlobeProvider implements SMSProvider {
 
         try {
             while ((size = is.read(bytes)) > 0) {
-                String str = new String(bytes, 0, size, "UTF-8");
+                String str = new String(bytes, 0, size, StandardCharsets.UTF_8);
                 sb1.append(str);
             }
         } catch (IOException e) {

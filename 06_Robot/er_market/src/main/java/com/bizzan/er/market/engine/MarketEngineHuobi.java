@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.apache.http.client.ClientProtocolException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,15 +23,15 @@ import com.bizzan.er.market.utils.HttpClientUtil;
 public class MarketEngineHuobi implements MarketEngine{
 	private final static  Logger logger  =  LoggerFactory.getLogger(MarketEngineOkex.class);
 	
-	private String engineName = "Huobi";
+	private final String engineName = "Huobi";
 	
 	private String allTickerUrl = "https://api.huobi.pro/market/tickers"; // 行情获取URL
 	private Long updateTime = 0L; // 最后更新时间
 	
-	private ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
+	private final ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
 	
 	// 名称映射
-	private Map<String, String> mappingPair = new HashMap<String, String>();
+	private final Map<String, String> mappingPair = new HashMap<String, String>();
 	
 	@Override
 	public void syncMarket() {
@@ -68,8 +67,7 @@ public class MarketEngineHuobi implements MarketEngine{
 				logger.info(this.engineName + " - 获取行情失败：{}", retStr);
 			}
 		}catch (Exception e) {
-			e.printStackTrace();
-			logger.info(this.engineName + " - " + e.getMessage());
+			logger.error("{} - 同步行情异常: {}", this.engineName, e.getMessage(), e);
 		}
 	}
 
@@ -83,11 +81,7 @@ public class MarketEngineHuobi implements MarketEngine{
 
 	@Override
 	public boolean containsPair(String pair) {
-		if(tickers.containsKey(pair)) {
-			return true;
-		}else {
-			return false;
-		}
+        return tickers.containsKey(pair);
 	}
 
 	@Override

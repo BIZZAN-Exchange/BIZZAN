@@ -73,7 +73,7 @@
 
 <script>
 
-import { departmentManage, addAuditDepart, departDetail, delDepart } from '@/service/getData'
+import {addAuditDepart, delDepart, departDetail, departmentManage} from '@/service/getData'
 
 export default {
   data() {

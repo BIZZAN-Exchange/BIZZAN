@@ -111,7 +111,7 @@
 
 import {memberAsset, memberAssetOut} from '@/service/getData'
 
-  export default {
+export default {
     data () {
       return {
 				/** 

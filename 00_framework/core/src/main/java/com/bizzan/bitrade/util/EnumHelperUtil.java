@@ -15,7 +15,7 @@ public class EnumHelperUtil{
      * @return
      */
     public static <T extends Enum<T>> T indexOf(Class<T> clazz, int ordinal){
-        return (T) clazz.getEnumConstants()[ordinal];
+        return clazz.getEnumConstants()[ordinal];
     }
     /**
      * nameOf,传入的参数name指的是枚举值的名称，一般是大写加下划线的
@@ -26,7 +26,7 @@ public class EnumHelperUtil{
      */
     public static <T extends Enum<T>> T nameOf(Class<T> clazz, String name){
 
-        return (T) Enum.valueOf(clazz, name);
+        return Enum.valueOf(clazz, name);
     }
     /**
      * 使用枚举类型对应的typeCode获取枚举类型

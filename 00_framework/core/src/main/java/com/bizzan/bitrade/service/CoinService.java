@@ -60,7 +60,7 @@ public class CoinService extends BaseService {
             jpaQuery.where(booleanExpressionList.toArray(new BooleanExpression[booleanExpressionList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }

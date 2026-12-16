@@ -1,7 +1,12 @@
 package com.bizzan.bitrade.controller;
 
-import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
-
+import com.bizzan.bitrade.entity.MiningOrder;
+import com.bizzan.bitrade.entity.MiningOrderDetail;
+import com.bizzan.bitrade.entity.transform.AuthMember;
+import com.bizzan.bitrade.service.MiningOrderDetailService;
+import com.bizzan.bitrade.service.MiningOrderService;
+import com.bizzan.bitrade.util.DateUtil;
+import com.bizzan.bitrade.util.MessageResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.util.Assert;
@@ -10,13 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
-import com.bizzan.bitrade.entity.MiningOrder;
-import com.bizzan.bitrade.entity.MiningOrderDetail;
-import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.service.MiningOrderDetailService;
-import com.bizzan.bitrade.service.MiningOrderService;
-import com.bizzan.bitrade.util.DateUtil;
-import com.bizzan.bitrade.util.MessageResult;
+import static com.bizzan.bitrade.constant.SysConstant.SESSION_MEMBER;
 
 @RestController
 @RequestMapping("miningorder")

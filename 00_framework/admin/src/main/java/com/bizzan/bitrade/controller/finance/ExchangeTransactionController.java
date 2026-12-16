@@ -32,13 +32,8 @@ public class ExchangeTransactionController extends BaseController {
     @PostMapping("page-query")
     @AccessLog(module = AdminModule.FINANCE, operation = "币币交易明细")
     public MessageResult page(PageModel pageModel, ExchangeTradeScreen screen) {
-       /* ExchangeOrder
-        StringBuilder headSql = new StringBuilder("select a.symbol symbol,a.price price,a.tradeAmount amount,a.turnover money , ")
-                .append("FROM_UNIXTIME(a.completedTime/1000, '%Y-%m-%d %H:%i:%S') as completedTime,a.orderId buyOrderId,")
-                .append("b.username buyUsername ")
-                .append("b.level promotionLevel ") ;
-        StringBuilder endSql = new StringBuilder(" from member a join member_promotion b on a.inviter_id = b.inviter_id and a.inviter_id = "+memberId);
-        StringBuilder countHead = new StringBuilder("select count(*) ") ;*/
-        return null;
+        // TODO: 实现币币交易明细查询功能
+        // 需要从MongoDB查询ExchangeOrder数据
+        return error("功能开发中");
     }
 }

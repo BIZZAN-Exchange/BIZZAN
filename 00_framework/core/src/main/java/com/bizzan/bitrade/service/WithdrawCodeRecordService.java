@@ -4,7 +4,6 @@ import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.constant.WithdrawStatus;
 import com.bizzan.bitrade.dao.WithdrawCodeRecordDao;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.pagination.Criteria;
 import com.bizzan.bitrade.pagination.PageListMapResult;
 import com.bizzan.bitrade.pagination.PageResult;
@@ -39,15 +38,13 @@ import static com.bizzan.bitrade.entity.QWithdrawCodeRecord.withdrawCodeRecord;
 @Service
 @Slf4j
 public class WithdrawCodeRecordService extends BaseService {
-    private Logger logger = LoggerFactory.getLogger(WithdrawCodeRecordService.class);
+    private final Logger logger = LoggerFactory.getLogger(WithdrawCodeRecordService.class);
     @Autowired
     private WithdrawCodeRecordDao withdrawApplyDao;
     @Autowired
     private MemberWalletService walletService;
     @Autowired
     private MemberTransactionService transactionService;
-    @Autowired
-    ESUtils esUtils;
 
     public WithdrawCodeRecord save(WithdrawCodeRecord withdrawApply) {
         return withdrawApplyDao.save(withdrawApply);
@@ -78,7 +75,7 @@ public class WithdrawCodeRecordService extends BaseService {
             jpaQuery.where(predicateList.toArray(new Predicate[predicateList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -108,7 +105,7 @@ public class WithdrawCodeRecordService extends BaseService {
      * 提现成功处理（提现发起人账户处理、使用提现码充值账户处理）
      *
      * @param withdrawId
-     * @param txid
+     * @param memberId
      */
     @Transactional
     public void withdrawSuccess(Long withdrawId, Long memberId) {

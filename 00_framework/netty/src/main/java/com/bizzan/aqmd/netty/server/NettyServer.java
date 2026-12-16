@@ -40,10 +40,10 @@ import java.net.InetSocketAddress;
 public class NettyServer implements Server, Runnable {
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    private int port ;
-    private int bossThreadSize;
-    private int workerThreadSize;
-    private ChannelInitializer channelInitializer;
+    private final int port ;
+    private final int bossThreadSize;
+    private final int workerThreadSize;
+    private final ChannelInitializer channelInitializer;
 
     NettyServer(int port ,int bossThreadSize,int workerThreadSize, ChannelInitializer channelInitializer) {
         this.port = port;

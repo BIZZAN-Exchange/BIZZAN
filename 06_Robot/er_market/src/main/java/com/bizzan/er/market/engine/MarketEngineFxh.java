@@ -21,16 +21,16 @@ import com.bizzan.er.market.utils.HttpClientUtil;
 public class MarketEngineFxh implements MarketEngine{
 private final static  Logger logger  =  LoggerFactory.getLogger(MarketEngineOkex.class);
 	
-	private String engineName = "Fxh"; // 非小号
+	private final String engineName = "Fxh"; // 非小号
 	
 	private String allTickerUrl = "https://fxhapi.feixiaohao.com/public/v1/ticker?limit=1000"; // 行情获取URL
 
 	private Long updateTime = 0L; // 最后更新时间
 	
-	private ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
+	private final ConcurrentHashMap<String, CoinThumb> tickers = new ConcurrentHashMap<String, CoinThumb>();
 	
 	// 名称映射
-	private Map<String, String> mappingPair = new HashMap<String, String>();
+	private final Map<String, String> mappingPair = new HashMap<String, String>();
 
 	@Override
 	public void syncMarket() {
@@ -92,11 +92,7 @@ private final static  Logger logger  =  LoggerFactory.getLogger(MarketEngineOkex
 
 	@Override
 	public boolean containsPair(String pair) {
-		if(tickers.containsKey(pair)) {
-			return true;
-		}else {
-			return false;
-		}
+        return tickers.containsKey(pair);
 	}
 
 	@Override

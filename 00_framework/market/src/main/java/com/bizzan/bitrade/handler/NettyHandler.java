@@ -26,7 +26,7 @@ import java.util.Set;
 public class NettyHandler implements MarketHandler {
     @Autowired
     private HawkPushServiceApi hawkPushService;
-    private String topicOfSymbol = "SYMBOL_THUMB";
+    private final String topicOfSymbol = "SYMBOL_THUMB";
 
     public void subscribeTopic(Channel channel, String topic){
         String userKey = channel.id().asLongText();

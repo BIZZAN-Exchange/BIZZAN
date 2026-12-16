@@ -5,7 +5,6 @@ import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.dao.MemberApplicationDao;
 import com.bizzan.bitrade.dao.MemberDao;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.pagination.PageResult;
 import com.bizzan.bitrade.service.Base.BaseService;
 import com.bizzan.bitrade.util.BigDecimalUtils;
@@ -69,9 +68,6 @@ public class MemberApplicationService extends BaseService {
 	@Autowired
     private SMSProvider smsProvider;
 
-    @Autowired
-    private ESUtils esUtils;
-
 
     @Override
     public List<MemberApplication> findAll() {
@@ -111,7 +107,7 @@ public class MemberApplicationService extends BaseService {
         }
         jpaQuery.orderBy(memberApplication.createTime.desc());
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }

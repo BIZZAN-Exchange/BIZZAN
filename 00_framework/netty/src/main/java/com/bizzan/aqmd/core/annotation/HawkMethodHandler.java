@@ -73,19 +73,17 @@ public class HawkMethodHandler {
 
 		Class<?>[] paramterTypes = this.getHandlerMethod().getParameterTypes();
 		List<Object> params = new ArrayList<>();
-		if (paramterTypes.length > 0) {
-			for (Class<?> paramterType : paramterTypes) {
-				if (ClassUtils.isAssignable(byte[].class, paramterType)) {
-					params.add(request.getBody());
-				} else if (ClassUtils.isAssignable(ChannelHandlerContext.class, paramterType)) {
-					params.add(ctx);
-				} else if (ClassUtils.isAssignable(long.class, paramterType)) {
-					params.add(request.getSequenceId());
-				}
+        for (Class<?> paramterType : paramterTypes) {
+            if (ClassUtils.isAssignable(byte[].class, paramterType)) {
+                params.add(request.getBody());
+            } else if (ClassUtils.isAssignable(ChannelHandlerContext.class, paramterType)) {
+                params.add(ctx);
+            } else if (ClassUtils.isAssignable(long.class, paramterType)) {
+                params.add(request.getSequenceId());
+            }
 
-			}
-		}
-		Object result;
+        }
+        Object result;
 		try {
 			result = this.getHandlerMethod().invoke(this.getHandler(),
 					params.toArray());

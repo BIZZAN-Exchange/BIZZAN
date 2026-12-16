@@ -1,8 +1,8 @@
-nodejs°æ±¾12.0
-1¡¢npm  install
-2¡¢npm run dev
-3¡¢Óöµ½±¨´í£ºTypeError [ERR_INVALID_CALLBACK]: Callback must be a function
-     ´ò¿ªbuild/webpack.dev.config.js£¬Ìæ»»ÒÔÏÂÄÚÈİ
+nodejsç‰ˆæœ¬12.0
+1ã€npm  install
+2ã€npm run dev
+3ã€é‡åˆ°æŠ¥é”™ï¼šTypeError [ERR_INVALID_CALLBACK]: Callback must be a function
+     æ‰“å¼€build/webpack.dev.config.jsï¼Œæ›¿æ¢ä»¥ä¸‹å†…å®¹
 	fs.write(fd, buf, 0, buf.length, 0, function(err, written, buffer) {});
            =>fs.write(fd, buf, 0, 'utf-8', function(err, written, buffer) {});
-     ÖØĞÂÖ´ĞĞnpm run dev¼´¿É
+     é‡æ–°æ‰§è¡Œnpm run devå³å¯

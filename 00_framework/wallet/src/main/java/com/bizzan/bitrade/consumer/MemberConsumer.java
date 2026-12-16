@@ -7,7 +7,6 @@ import com.bizzan.bitrade.constant.BooleanEnum;
 import com.bizzan.bitrade.constant.RewardRecordType;
 import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.BigDecimalUtils;
 import com.bizzan.bitrade.util.GeneratorUtil;
@@ -29,7 +28,7 @@ import java.util.List;
 
 @Component
 public class MemberConsumer {
-    private Logger logger = LoggerFactory.getLogger(MemberConsumer.class);
+    private final Logger logger = LoggerFactory.getLogger(MemberConsumer.class);
     @Autowired
     private RestTemplate restTemplate;
     @Autowired
@@ -44,8 +43,6 @@ public class MemberConsumer {
     private RewardRecordService rewardRecordService;
     @Autowired
     private MemberTransactionService memberTransactionService;
-    @Autowired
-    private ESUtils esUtils ;
 
     /**
      * 重置用户钱包地址

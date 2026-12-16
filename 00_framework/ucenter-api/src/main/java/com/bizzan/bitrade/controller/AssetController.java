@@ -3,17 +3,16 @@ package com.bizzan.bitrade.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.bizzan.bitrade.constant.TransactionType;
+import com.bizzan.bitrade.core.Convert;
 import com.bizzan.bitrade.entity.Member;
 import com.bizzan.bitrade.entity.MemberWallet;
 import com.bizzan.bitrade.entity.QuickExchange;
 import com.bizzan.bitrade.entity.transform.AuthMember;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.system.CoinExchangeFactory;
 import com.bizzan.bitrade.util.DateUtil;
 import com.bizzan.bitrade.util.Md5;
 import com.bizzan.bitrade.util.MessageResult;
-import com.bizzan.bitrade.core.Convert;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.catalina.servlet4preview.http.HttpServletRequest;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -28,6 +27,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.ParseException;
 import java.util.Calendar;
 import java.util.Date;
@@ -57,8 +57,6 @@ public class AssetController {
     private double gcxMatchEachLimit;
     @Autowired
     private KafkaTemplate kafkaTemplate;
-    @Autowired
-    private ESUtils esUtils;
 
     @Autowired
     private QuickExchangeService quickExchangeService;
@@ -208,7 +206,7 @@ public class AssetController {
             amount = maxAmount;
         }
         MessageResult mr = new MessageResult(0, "success");
-        mr.setData(amount.setScale(4, BigDecimal.ROUND_DOWN));
+        mr.setData(amount.setScale(4, RoundingMode.DOWN));
         return mr;
     }
 
@@ -354,7 +352,7 @@ public class AssetController {
                 }
 
                 BigDecimal rate = new BigDecimal((String) result.getBody().getData());
-                BigDecimal exAmount = amount.divide(rate, 2, BigDecimal.ROUND_HALF_DOWN);
+                BigDecimal exAmount = amount.divide(rate, 2, RoundingMode.HALF_DOWN);
                 // 保存兑换记录
                 QuickExchange qe = new QuickExchange();
                 qe.setAmount(amount);
@@ -394,40 +392,5 @@ public class AssetController {
         ret.setData(retList);
         ret.setMessage("获取成功");
         return ret;
-    }
-    @RequestMapping("transaction_es")
-    public MessageResult findTransactionByES(@RequestParam(value = "memberId",required = true) long memberId,
-                                             @RequestParam(value = "page",required = true) int pageNum,
-                                             @RequestParam(value = "limit",required = true)  int pageSize,
-                                             @RequestParam(value = "startTime",required = false)  String startTime,
-                                             @RequestParam(value = "endTime",required = false)  String endTime,
-                                             @RequestParam(value = "symbol",required = false)  String symbol,
-                                             @RequestParam(value = "type",required = false)  String type)  {
-        log.info(">>>>>>查询交易明细开始>>>>>>>>>");
-        MessageResult messageResult = new MessageResult();
-        try {
-            String query="{\"from\":"+(pageNum-1)*pageSize+",\"size\":"+ pageSize+",\"sort\":[{\"create_time\":{\"order\":\"desc\"}}]," +
-                    "\"query\":{\"bool\":{\"must\":[{\"match\":{\"member_id\":\""+memberId+"\"}}";
-
-            if(StringUtils.isNotEmpty(symbol)){
-                query=query+",{\"match\":{\"symbol\":\""+symbol+"\"}}";
-            }
-            if(StringUtils.isNotEmpty(type)){
-                query=query+",{\"match\":{\"type\":\""+type+"\"}}";
-            }
-            if(StringUtils.isNotEmpty(startTime)&&StringUtils.isNotEmpty(endTime)){
-                query =query+",{\"range\":{\"create_time\":{\"gte\":\""+startTime+"\",\"lte\":\""+endTime+"\"}}}";
-            }
-            query=query+"]}}}";
-            JSONObject resultJson = esUtils.queryForAnyOne(JSONObject.parseObject(query),"member_transaction","mem_transaction");
-            messageResult.setCode(0);
-            messageResult.setData(resultJson);
-            messageResult.setMessage("success");
-        } catch (Exception e) {
-            log.info(">>>>>>查询es错误>>>>>>"+e);
-            e.printStackTrace();
-            return MessageResult.error(500,"查询异常，请稍后再试");
-        }
-        return messageResult;
     }
 }

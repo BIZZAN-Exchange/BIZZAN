@@ -157,8 +157,18 @@
 </template>
 
 <script>
-import { getCoinName, memberDetail, perTradeAll, manualPay, lockWallet, unlockWallet, resetMemberAddr, lockedActivityList, lockMemberCoin } from "@/service/getData";
-import { setStore, getStore, removeStore } from "@/config/storage";
+import {
+  getCoinName,
+  lockedActivityList,
+  lockMemberCoin,
+  lockWallet,
+  manualPay,
+  memberDetail,
+  perTradeAll,
+  resetMemberAddr,
+  unlockWallet
+} from "@/service/getData";
+import {getStore} from "@/config/storage";
 
 export default {
   data() {
@@ -425,7 +435,7 @@ export default {
 		handelChange(timeRange) {
       if(timeRange[0]){
         this.filterSearch.startTime = timeRange[0] + " 00:00:00";
-			  this.filterSearch.endTime = timeRange[1] + " 00:00:00";;
+			  this.filterSearch.endTime = timeRange[1] + " 00:00:00";
       }else{
         this.filterSearch.startTime = "";
 			  this.filterSearch.endTime = "";

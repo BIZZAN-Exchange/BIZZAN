@@ -17,7 +17,6 @@ public class Convert {
         try {
             defaultValue = Integer.parseInt(str);
         } catch (Exception var3) {
-            ;
         }
 
         return defaultValue;
@@ -29,7 +28,6 @@ public class Convert {
         try {
             l = Long.parseLong(str);
         } catch (Exception var6) {
-            ;
         }
 
         return l;
@@ -39,7 +37,6 @@ public class Convert {
         try {
             defaultValue = Float.parseFloat(str);
         } catch (Exception var3) {
-            ;
         }
 
         return defaultValue;
@@ -51,7 +48,6 @@ public class Convert {
         try {
             d = Double.parseDouble(str);
         } catch (Exception var6) {
-            ;
         }
 
         return d;
@@ -61,7 +57,6 @@ public class Convert {
         try {
             defaultValue = Boolean.parseBoolean(str);
         } catch (Exception var3) {
-            ;
         }
 
         return defaultValue;
@@ -77,7 +72,6 @@ public class Convert {
         try {
             defaultValue = format.parse(str);
         } catch (Exception var5) {
-            ;
         }
 
         return defaultValue;
@@ -93,7 +87,6 @@ public class Convert {
         try {
             defaultValue = format.format(date);
         } catch (Exception var5) {
-            ;
         }
 
         return defaultValue;

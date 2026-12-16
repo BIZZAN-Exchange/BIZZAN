@@ -6,5 +6,5 @@ package com.bizzan.bitrade.constant;
  * @date 2019/5/311:33
  */
 public enum SignStatus {
-    UNDERWAY, FINISH;
+    UNDERWAY, FINISH
 }

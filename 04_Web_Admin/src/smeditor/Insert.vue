@@ -19,6 +19,7 @@
 </template>
 <script type="text/javascript">
 import icons from './icons.js'
+
 export default {
   name: 'Insert',
   data () {

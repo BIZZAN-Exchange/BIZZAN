@@ -1,14 +1,11 @@
 package com.bizzan.bitrade.handler;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.bizzan.aqmd.core.annotation.HawkBean;
 import com.bizzan.aqmd.core.annotation.HawkMethod;
 import com.bizzan.aqmd.netty.common.NettyCacheUtils;
 import com.bizzan.aqmd.netty.push.HawkPushServiceApi;
-import com.bizzan.bitrade.entity.ChatMessageRecord;
-import com.bizzan.bitrade.entity.ConfirmResult;
-import com.bizzan.bitrade.entity.RealTimeChatMessage;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.bizzan.bitrade.constant.NettyCommand;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.netty.QuoteMessage;

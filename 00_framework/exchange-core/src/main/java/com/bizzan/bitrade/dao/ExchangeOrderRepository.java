@@ -1,5 +1,7 @@
 package com.bizzan.bitrade.dao;
 
+import com.bizzan.bitrade.entity.ExchangeOrder;
+import com.bizzan.bitrade.entity.ExchangeOrderStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
@@ -7,9 +9,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.querydsl.QueryDslPredicateExecutor;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
-
-import com.bizzan.bitrade.entity.ExchangeOrder;
-import com.bizzan.bitrade.entity.ExchangeOrderStatus;
 
 import java.math.BigDecimal;
 import java.util.List;

@@ -57,7 +57,7 @@ public class BaseService<T> extends TopBaseService {
         }
         //分页查询
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -99,7 +99,7 @@ public class BaseService<T> extends TopBaseService {
                 .from(entityPaths.toArray(new EntityPath[entityPaths.size()]))
                 .where(predicates.toArray(new Predicate[predicates.size()]));
         List<Tuple> tuples = jpaQuery.orderBy(orderSpecifierList.toArray(new OrderSpecifier[orderSpecifierList.size()]))
-                .offset((pageNo - 1) * pageSize).limit(pageSize)
+                .offset((long) (pageNo - 1) * pageSize).limit(pageSize)
                 .fetch();
         List<Map<String, Object>> list = new LinkedList<>();//返回结果
         //封装结果
@@ -122,7 +122,7 @@ public class BaseService<T> extends TopBaseService {
                 .from(qdc.entityPathToArray())
                 .where(qdc.predicatesToArray());
         List<Tuple> tuples = jpaQuery.orderBy(qdc.orderSpecifiersToArray())
-                .offset((pageNo - 1) * pageSize).limit(pageSize)
+                .offset((long) (pageNo - 1) * pageSize).limit(pageSize)
                 .fetch();
         List<Map<String, Object>> list = new LinkedList<>();//返回结果
         //封装结果

@@ -13,6 +13,6 @@ public enum  ParameterDirection {
     INOUT,
     RETURN;
 
-    private ParameterDirection() {
+    ParameterDirection() {
     }
 }

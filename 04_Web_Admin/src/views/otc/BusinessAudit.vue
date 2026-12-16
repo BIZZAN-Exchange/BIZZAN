@@ -66,8 +66,7 @@
 
 <script>
 
-import { setStore, getStore, removeStore } from '@/config/storage';
-import { queryBusinessStatus, queryBusiness, memberManage, businessAudit, publishAdvOtc, businessDetail  } from '@/service/getData';
+import {businessAudit, businessDetail, publishAdvOtc, queryBusiness, queryBusinessStatus} from '@/service/getData';
 
 
 export default {

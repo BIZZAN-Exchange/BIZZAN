@@ -14,7 +14,7 @@ public interface Server {
 	 * <p>Description: </p>
 	 * 启动服务，一般随spring启动加载具体的Server实例后执行
 	 */
-	public void  open();
+    void  open();
 	/**
 	 * 
 	 * <p>Title: close</p>
@@ -22,7 +22,7 @@ public interface Server {
 	 * 断开管道并且退出。<br/>
 	 * 当具体的Server实例销毁的时候需要调用该方法释放资源
 	 */
-	public void close();
+    void close();
 	/**
 	 * 
 	 * <p>Title: isClosed</p>
@@ -30,7 +30,7 @@ public interface Server {
 	 * 判断当前实例的管道是否已经关闭
 	 * @return
 	 */
-	public boolean isClosed();
+    boolean isClosed();
 	/**
 	 * 
 	 * <p>Title: isAvailable</p>
@@ -38,5 +38,5 @@ public interface Server {
 	 * 判断当前服务是否可用
 	 * @return
 	 */
-	public boolean isAvailable();
+    boolean isAvailable();
 }

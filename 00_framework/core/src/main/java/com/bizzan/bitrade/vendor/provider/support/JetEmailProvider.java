@@ -1,12 +1,7 @@
 package com.bizzan.bitrade.vendor.provider.support;
 
-import com.aliyuncs.DefaultAcsClient;
 import com.aliyuncs.IAcsClient;
 import com.aliyuncs.dm.model.v20151123.SingleSendMailRequest;
-import com.aliyuncs.dm.model.v20151123.SingleSendMailResponse;
-import com.aliyuncs.exceptions.ClientException;
-import com.aliyuncs.http.MethodType;
-import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.profile.IClientProfile;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.EmailProvider;
@@ -14,7 +9,6 @@ import com.mailjet.client.ClientOptions;
 import com.mailjet.client.MailjetClient;
 import com.mailjet.client.MailjetRequest;
 import com.mailjet.client.MailjetResponse;
-import com.mailjet.client.errors.MailjetException;
 import com.mailjet.client.resource.Emailv31;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
@@ -33,8 +27,8 @@ import java.util.Map;
 public class JetEmailProvider implements EmailProvider {
 
     // 邮件配置
-    private IClientProfile profile = null;
-    private IAcsClient client = null;
+    private final IClientProfile profile = null;
+    private final IAcsClient client = null;
 
     @Value("${aliyun.mail-sms.from-address}")
     private String emailFromAddress;
@@ -47,7 +41,7 @@ public class JetEmailProvider implements EmailProvider {
     private String e_accessKeyId;
     private String e_accessSecret;
 
-    private SingleSendMailRequest request = new SingleSendMailRequest();
+    private final SingleSendMailRequest request = new SingleSendMailRequest();
 
     public JetEmailProvider() {
     }

@@ -88,7 +88,8 @@
 </template>
 
 <script>
-import { advDetailOtc, queryOtcOrder } from '@/service/getData'
+import {advDetailOtc, queryOtcOrder} from '@/service/getData'
+
 export default {
 	data() {
 		return {

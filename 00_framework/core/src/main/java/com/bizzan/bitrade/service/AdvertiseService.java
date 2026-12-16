@@ -1,26 +1,25 @@
 package com.bizzan.bitrade.service;
 
-import static com.bizzan.bitrade.constant.BooleanEnum.IS_FALSE;
-import static com.bizzan.bitrade.constant.BooleanEnum.IS_TRUE;
-import static com.bizzan.bitrade.entity.QAdvertise.advertise;
-import static com.bizzan.bitrade.util.BigDecimalUtils.mulRound;
-import static com.bizzan.bitrade.util.BigDecimalUtils.rate;
-
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-import javax.persistence.criteria.Path;
-import javax.persistence.criteria.Predicate;
-
+import com.bizzan.bitrade.constant.*;
+import com.bizzan.bitrade.constant.Currency;
 import com.bizzan.bitrade.core.DB;
+import com.bizzan.bitrade.core.DataException;
+import com.bizzan.bitrade.dao.AdvertiseDao;
+import com.bizzan.bitrade.dao.OtcCoinDao;
+import com.bizzan.bitrade.entity.Advertise;
+import com.bizzan.bitrade.entity.Member;
+import com.bizzan.bitrade.entity.MemberWallet;
+import com.bizzan.bitrade.entity.OtcCoin;
+import com.bizzan.bitrade.entity.transform.*;
+import com.bizzan.bitrade.exception.InformationExpiredException;
+import com.bizzan.bitrade.pagination.PageResult;
+import com.bizzan.bitrade.service.Base.BaseService;
+import com.bizzan.bitrade.util.BigDecimalUtils;
+import com.bizzan.bitrade.util.DateUtil;
+import com.bizzan.bitrade.util.MessageResult;
+import com.querydsl.core.types.dsl.BooleanExpression;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -31,35 +30,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import com.bizzan.bitrade.constant.AdvertiseControlStatus;
-import com.bizzan.bitrade.constant.AdvertiseType;
-import com.bizzan.bitrade.constant.BooleanEnum;
-import com.bizzan.bitrade.constant.CommonStatus;
-import com.bizzan.bitrade.constant.Currency;
-import com.bizzan.bitrade.constant.PriceType;
-import com.bizzan.bitrade.dao.AdvertiseDao;
-import com.bizzan.bitrade.dao.OtcCoinDao;
-import com.bizzan.bitrade.entity.Advertise;
-import com.bizzan.bitrade.entity.Member;
-import com.bizzan.bitrade.entity.MemberWallet;
-import com.bizzan.bitrade.entity.OtcCoin;
-import com.bizzan.bitrade.entity.transform.MemberAdvertise;
-import com.bizzan.bitrade.entity.transform.MemberAdvertiseDetail;
-import com.bizzan.bitrade.entity.transform.MemberAdvertiseInfo;
-import com.bizzan.bitrade.entity.transform.ScanAdvertise;
-import com.bizzan.bitrade.entity.transform.Special;
-import com.bizzan.bitrade.entity.transform.SpecialPage;
-import com.bizzan.bitrade.exception.InformationExpiredException;
-import com.bizzan.bitrade.pagination.PageResult;
-import com.bizzan.bitrade.service.Base.BaseService;
-import com.bizzan.bitrade.util.BigDecimalUtils;
-import com.bizzan.bitrade.util.DateUtil;
-import com.bizzan.bitrade.util.MessageResult;
-import com.querydsl.core.types.dsl.BooleanExpression;
-import com.querydsl.jpa.impl.JPAQuery;
-import com.bizzan.bitrade.core.DataException;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.persistence.criteria.Path;
+import javax.persistence.criteria.Predicate;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.*;
+import java.util.stream.Collectors;
 
-import lombok.extern.slf4j.Slf4j;
+import static com.bizzan.bitrade.constant.BooleanEnum.IS_FALSE;
+import static com.bizzan.bitrade.constant.BooleanEnum.IS_TRUE;
+import static com.bizzan.bitrade.entity.QAdvertise.advertise;
+import static com.bizzan.bitrade.util.BigDecimalUtils.mulRound;
+import static com.bizzan.bitrade.util.BigDecimalUtils.rate;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
@@ -95,7 +79,7 @@ public class AdvertiseService extends BaseService {
             jpaQuery.where(booleanExpressionList.toArray(new BooleanExpression[booleanExpressionList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -439,17 +423,17 @@ public class AdvertiseService extends BaseService {
 
     public boolean updateAdvertiseAmountForBuy(long advertiseId, BigDecimal amount) {
         int ret = advertiseDao.updateAdvertiseAmount(AdvertiseControlStatus.PUT_ON_SHELVES, advertiseId, amount);
-        return ret > 0 ? true : false;
+        return ret > 0;
     }
 
     public boolean updateAdvertiseAmountForCancel(long advertiseId, BigDecimal amount) {
         int ret = advertiseDao.updateAdvertiseDealAmount(advertiseId, amount);
-        return ret > 0 ? true : false;
+        return ret > 0;
     }
 
     public boolean updateAdvertiseAmountForRelease(long advertiseId, BigDecimal amount) {
         int ret = advertiseDao.updateAdvertiseDealAmount(advertiseId, amount);
-        return ret > 0 ? true : false;
+        return ret > 0;
     }
 
     /**

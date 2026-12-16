@@ -49,11 +49,11 @@
 <script>
 
 import qs from 'qs';
-import { stickTopAnnounce, updateHelpManage, announceManage, addAnnounce, delAnnounce,manageDown  } from '@/service/getData';
+import {announceManage, delAnnounce, manageDown, stickTopAnnounce, updateHelpManage} from '@/service/getData';
 import dtime from 'time-formater'
-import { setStore, removeStore } from '@/config/storage';
+import {removeStore, setStore} from '@/config/storage';
 
-  export default {
+export default {
     data () {
       return {
         currentPageIdx: 1,

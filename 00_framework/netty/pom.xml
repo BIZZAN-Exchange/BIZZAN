@@ -62,7 +62,7 @@
         <!-- shiro结束 -->
         <dependency>
             <groupId>net.sf.ehcache</groupId>
-            <artifactId>ehcache-core</artifactId>
+            <artifactId>ehcache</artifactId>
             <version>${ehcache_version}</version>
         </dependency>
         <dependency>
@@ -111,10 +111,7 @@
             <groupId>com.thoughtworks.xstream</groupId>
             <artifactId>xstream</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.elasticsearch</groupId>
-            <artifactId>elasticsearch</artifactId>
-        </dependency>
+        <!-- ES 依赖已移除，项目统一使用 OSS/S3 云存储 -->
     </dependencies>
     <!-- 构建项目需要的插件配置 -->
     <build>

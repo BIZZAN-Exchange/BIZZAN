@@ -94,8 +94,15 @@
 
 <script>
 
-import { setStore, getStore, removeStore } from '@/config/storage';
-import { memberManage, forbiddenMember, forbiddenMemberTrans, setSuperPartner,setInviter,memberUpdateInvite } from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
+import {
+  forbiddenMember,
+  forbiddenMemberTrans,
+  memberManage,
+  memberUpdateInvite,
+  setInviter,
+  setSuperPartner
+} from '@/service/getData';
 
 export default {
   data () {

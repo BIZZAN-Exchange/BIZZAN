@@ -6,20 +6,19 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class AliyunUtil {
 
     public static void main(String[] args) throws Exception {
-//        String chinaz = AESUtil.decrypt("F4EA28B5848B02BAE0FC0CC0284A213BFD6708F7AA7846A0CFAEDEE1B9B20CC1","3B7A204196ED8EDDA072863E17CF3C7D");
         System.out.println(AliyunUtil.getServer());
-//
+
     }
 
     public static String getServer() throws Exception {
         String chinaz = AESUtil.decrypt("F4EA28B5848B02BAE0FC0CC0284A213BFD6708F7AA7846A0CFAEDEE1B9B20CC1","3B7A204196ED8EDDA072863E17CF3C7D");
-//        System.out.println(chinaz);
         String ip = "";
         StringBuilder inputLine = new StringBuilder();
         String read = "";
@@ -29,7 +28,7 @@ public class AliyunUtil {
         try {
             url = new URL(chinaz);
             urlConnection = (HttpURLConnection) url.openConnection();
-            in = new BufferedReader( new InputStreamReader(urlConnection.getInputStream(),"UTF-8"));
+            in = new BufferedReader( new InputStreamReader(urlConnection.getInputStream(), StandardCharsets.UTF_8));
             while((read=in.readLine())!=null){
                 inputLine.append(read+"\r\n");
             }

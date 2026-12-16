@@ -1,7 +1,7 @@
 package com.bizzan.bitrade.handler;
 
-import com.bizzan.bitrade.entity.ChatMessageRecord;
 import com.alibaba.fastjson.JSON;
+import com.bizzan.bitrade.entity.ChatMessageRecord;
 import com.notnoop.apns.APNS;
 import com.notnoop.apns.ApnsService;
 import org.apache.commons.lang.StringUtils;
@@ -28,10 +28,8 @@ public class ApnsHandler {
     @Value("${apns.dev-env:true}")
     private Boolean isDevEnv;
 
-    private Map<String,String> uidTokenMap = new HashMap<>();
-    //    @Autowired
-//    private ApnsService apnsService;
-    private Logger logger = LoggerFactory.getLogger(ApnsHandler.class);
+    private final Map<String,String> uidTokenMap = new HashMap<>();
+    private final Logger logger = LoggerFactory.getLogger(ApnsHandler.class);
 
     public void setToken(String uid,String token){
         uidTokenMap.put(uid,token);
@@ -72,22 +70,5 @@ public class ApnsHandler {
                         ("default").build();
         service.push(token, payloads);
         logger.info("------------推送信息已发送！");
-
-
-//        Payload payload = new Payload();
-//        payload.setAlert(message.getNameFrom()+":"+message.getContent());
-//        payload.setBadge(1);
-//        payload.setSound("default");
-//        payload.addParam("addition", JSON.toJSONString(message));
-//        PushNotification notification = new PushNotification();
-//        notification.setPayload(payload);
-//        notification.setToken(token);
-//        logger.info("token="+token+",payload="+payload.toString());
-//        apnsService.sendNotification(notification);// 异步发送
-//        logger.info("---------------apns推送完成");
-//        boolean result = apnsService.sendNotificationSynch(notification);// 同步发送
-//        logger.info("---------------同步发送："+result);
-
-
     }
 }

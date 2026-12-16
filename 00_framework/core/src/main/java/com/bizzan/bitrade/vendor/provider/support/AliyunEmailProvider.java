@@ -39,7 +39,7 @@ public class AliyunEmailProvider implements EmailProvider {
     private String e_accessKeyId;
     private String e_accessSecret;
 
-    private SingleSendMailRequest request = new SingleSendMailRequest();
+    private final SingleSendMailRequest request = new SingleSendMailRequest();
 
     public AliyunEmailProvider() {
     }

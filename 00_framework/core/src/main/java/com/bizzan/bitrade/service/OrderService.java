@@ -109,7 +109,7 @@ public class OrderService extends BaseService {
             jpaQuery.where(predicateList.toArray(new Predicate[predicateList.size()]));
         }
         if (pageNo != null && pageSize != null) {
-            list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+            list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.fetch();
         }
@@ -249,7 +249,7 @@ public class OrderService extends BaseService {
                         QOrder.order.status.as("status"))
         ).from(QOrder.order).where(predicates.toArray(new BooleanExpression[predicates.size()]));
         query.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
-        List<OtcOrderVO> list = query.offset((pageModel.getPageNo()-1)*pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
+        List<OtcOrderVO> list = query.offset((long) (pageModel.getPageNo() - 1) *pageModel.getPageSize()).limit(pageModel.getPageSize()).fetch();
         long total = query.fetchCount() ;
         return new PageImpl<>(list,pageModel.getPageable(),total);
     }

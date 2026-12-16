@@ -25,7 +25,7 @@ public class LockedReleaseJob {
     @Autowired
     private SMSProvider smsProvider;
 
-    private static Logger logger = LoggerFactory.getLogger(LockedReleaseJob.class);
+    private static final Logger logger = LoggerFactory.getLogger(LockedReleaseJob.class);
 
     @Autowired
     private LockedOrderDetailService lockedOrderDetailService;
@@ -80,7 +80,7 @@ public class LockedReleaseJob {
         }
         // 年周期，计算是否是释放周期（365天释放一次）
         if (item.getPeriod() == 3) {
-            if (days % 365 != 0) return false;
+            return days % 365 == 0;
         }
         return true;
     }

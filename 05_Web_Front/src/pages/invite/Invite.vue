@@ -11,7 +11,7 @@
             v-clipboard:copy="myInfo.inviteLink"
             v-clipboard:success="onCopy"
             v-clipboard:error="onError"
-            href="javascript:;"
+            href="javascript:"
             >{{ $t('invite.copy') }}</a
           >
         </div>

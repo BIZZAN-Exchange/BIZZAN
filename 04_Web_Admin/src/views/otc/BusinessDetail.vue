@@ -47,7 +47,8 @@
 </template>
 
 <script>
-import { authBusinessDetail } from '@/service/getData'
+import {authBusinessDetail} from '@/service/getData'
+
 export default {
 	name: 'BusinessDetail',
 	data() {

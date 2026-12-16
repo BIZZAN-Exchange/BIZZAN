@@ -120,8 +120,7 @@
 	</div>
 </template>
 <script>
-import { financeTurnover, financeFee, financeRecharge } from '@/service/getData'
-import { SSL_OP_COOKIE_EXCHANGE } from 'constants';
+import {financeFee, financeRecharge, financeTurnover} from '@/service/getData'
 import dtime from 'time-formater';
 
 export default {

@@ -93,7 +93,7 @@ public class AppealService extends BaseService {
 
         jpaQuery.orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]));
 
-        List<AppealVO> list = jpaQuery.offset((pageModel.getPageNo() - 1) * pageModel.getPageSize())
+        List<AppealVO> list = jpaQuery.offset((long) (pageModel.getPageNo() - 1) * pageModel.getPageSize())
                 .orderBy(orderSpecifiers.toArray(new OrderSpecifier[orderSpecifiers.size()]))
                 .limit(pageModel.getPageSize()).fetch();
         return new PageResult<>(list, jpaQuery.fetchCount());

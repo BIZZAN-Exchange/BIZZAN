@@ -42,8 +42,8 @@ import java.util.TreeSet;
  */
 public class HawkContext implements BeanPostProcessor {
 	protected final Logger logger = LoggerFactory.getLogger(getClass());
-    private Map<String, HawkMethodHandler> hawkMethodHandlerMap;
-    private TreeSet<HawkFilterValue> filters;
+    private final Map<String, HawkMethodHandler> hawkMethodHandlerMap;
+    private final TreeSet<HawkFilterValue> filters;
 
 
     public HawkContext() {
@@ -74,7 +74,7 @@ public class HawkContext implements BeanPostProcessor {
                         //判断重复
                         if (hawkMethodHandlerMap.get(handlerKey) != null) {
                             throw new NettyException(
-                                    new StringBuilder("重复的指令， ").append(handlerKey).toString());
+                                    "重复的指令， " + handlerKey);
                         }
                         // 判断返回类型
                         if (!ClassUtils.isAssignable(MessageLite.class, method.getReturnType())) {
@@ -89,12 +89,9 @@ public class HawkContext implements BeanPostProcessor {
                                 throw new NettyException(String.format("允许%s#%s(long)、(byte[])或(ChannelHandlerContext）", method.getDeclaringClass().getCanonicalName(), method.getName()));
                             }
                         } else if(method.getParameterTypes().length == 2){
-                            boolean fail = true;
-                            if (ClassUtils.isAssignable(long.class, method.getParameterTypes()[0])
-                                    && (ClassUtils.isAssignable(byte[].class, method.getParameterTypes()[1])
-                                    || ClassUtils.isAssignable(ChannelHandlerContext.class, method.getParameterTypes()[1]))) {
-                                fail = false;
-                            }
+                            boolean fail = !ClassUtils.isAssignable(long.class, method.getParameterTypes()[0])
+                                    || (!ClassUtils.isAssignable(byte[].class, method.getParameterTypes()[1])
+                                    && !ClassUtils.isAssignable(ChannelHandlerContext.class, method.getParameterTypes()[1]));
                             if (ClassUtils.isAssignable(byte[].class, method.getParameterTypes()[0])
                                     && (ClassUtils.isAssignable(long.class, method.getParameterTypes()[1])
                                     || ClassUtils.isAssignable(ChannelHandlerContext.class, method.getParameterTypes()[1]))) {
@@ -146,6 +143,6 @@ public class HawkContext implements BeanPostProcessor {
     }
 
     private String buildeHandlerKey(int cmd, int version) {
-        return new StringBuilder().append(cmd).append("#").append(version).toString();
+        return cmd + "#" + version;
     }
 }

@@ -54,8 +54,7 @@
 
 <script>
 
-import { MemberRealNameList, accessLog } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {accessLog} from '@/service/getData';
 
 export default {
 	name: 'AccessLog',

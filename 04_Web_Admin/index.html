@@ -136,6 +136,9 @@
             var n = num;
             while (n--) {
                 var p = parts[n];
+                // 安全检查：确保p和p.deg存在
+                if (!p || typeof p.deg === 'undefined') continue;
+                
                 var radi = Math.PI / 180 * p.deg;
                 p.distX = midX + p.rad * Math.cos(radi);
                 p.distY = midY + p.rad * Math.sin(radi) * 0.4;

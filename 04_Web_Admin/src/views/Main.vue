@@ -89,8 +89,8 @@ import messageTip from "./main-components/message-tip.vue";
 import themeSwitch from "./main-components/theme-switch/theme-switch.vue";
 import Cookies from "js-cookie";
 import util from "@/libs/util.js";
-import { setStore, getStore, removeStore } from "@/config/storage.js";
-import { clearAppRouter } from '@/router/router'
+import {getStore, removeStore} from "@/config/storage.js";
+import {clearAppRouter} from '@/router/router'
 
 
 export default {

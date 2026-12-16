@@ -12,7 +12,7 @@ import java.util.List;
  * @date 2019/5/7
  */
 public interface DepositRecordDao extends BaseDao<DepositRecord> {
-    public DepositRecord findById(String id);
+    DepositRecord findById(String id);
 
-    public List<DepositRecord> findByMemberAndStatus(Member member, DepositStatusEnum status);
+    List<DepositRecord> findByMemberAndStatus(Member member, DepositStatusEnum status);
 }

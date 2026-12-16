@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletRequest;
 
 
 public class BaseController {
-    private static Log log = LogFactory.getLog(BaseController.class);
+    private static final Log log = LogFactory.getLog(BaseController.class);
 
     protected MessageResult success() {
         return new MessageResult(0, "SUCCESS");
@@ -86,9 +86,9 @@ public class BaseController {
                 "wap-", "wapa", "wapi", "wapp", "wapr", "webc", "winw", "winw", "xda", "xda-", "Googlebot-Mobile"};
         // 根据cookie选择模板，暂时未用
         Cookie[] cookies = request.getCookies();
-        if (cookies != null && cookies.length > 0) {
+        if (cookies != null) {
             for (Cookie cookie : cookies) {
-                if ("SPARK_THEME".equals(cookie.getName().toUpperCase())) {
+                if ("SPARK_THEME".equalsIgnoreCase(cookie.getName())) {
                     log.info("SPAKR_THEME:" + cookie.getValue());
                     isMobile = "WAP".equals(cookie.getValue());
                     break;

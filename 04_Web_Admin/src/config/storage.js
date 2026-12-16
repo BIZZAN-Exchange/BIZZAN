@@ -1,4 +1,8 @@
 /**
+ * 存储localStorage - 简化版本(不使用加密,避免兼容性问题)
+ */
+
+/**
  * 存储localStorage
  */
 export const setStore = (name, content) => {
@@ -14,7 +18,9 @@ export const setStore = (name, content) => {
  */
 export const getStore = name => {
 	if (!name) return;
-	return window.localStorage.getItem(name);
+	const value = window.localStorage.getItem(name);
+	if (!value) return null;
+	return value;
 }
 
 /**
@@ -23,4 +29,11 @@ export const getStore = name => {
 export const removeStore = name => {
 	if (!name) return;
 	window.localStorage.removeItem(name);
+}
+
+/**
+ * 清空所有localStorage
+ */
+export const clearAllStore = () => {
+	window.localStorage.clear();
 }

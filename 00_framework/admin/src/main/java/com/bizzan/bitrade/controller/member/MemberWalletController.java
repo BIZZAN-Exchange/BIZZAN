@@ -9,7 +9,6 @@ import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
 import com.bizzan.bitrade.dto.MemberWalletDTO;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.model.screen.MemberWalletScreen;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.DateUtil;
@@ -59,8 +58,6 @@ public class MemberWalletController extends BaseAdminController {
     private MemberTransactionService memberTransactionService;
     @Autowired
     private LocaleMessageSourceService messageSource;
-    @Autowired
-    private ESUtils esUtils;
     @Autowired
     private JavaMailSender javaMailSender;
 

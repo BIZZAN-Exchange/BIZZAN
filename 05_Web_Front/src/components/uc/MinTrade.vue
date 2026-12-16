@@ -321,14 +321,14 @@ export default {
       let rangedate = "";
       if (this.rangeDate.length == 0) {
         this.$Message.error("请选择搜索日期范围");
-        return;
+
       } else {
         try {
           this.page=1;
           this.init();
         } catch (ex) {
           this.$Message.error("请选择搜索日期范围");
-          return;
+
         }
       }
     },

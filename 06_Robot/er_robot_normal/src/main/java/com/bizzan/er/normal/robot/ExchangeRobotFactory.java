@@ -11,7 +11,7 @@ import com.bizzan.er.normal.service.RobotParamService;
 
 public class ExchangeRobotFactory {
 	
-	private ConcurrentHashMap<String, ExchangeRobot> robotMap; // btcusdt -> robot
+	private final ConcurrentHashMap<String, ExchangeRobot> robotMap; // btcusdt -> robot
 	
 	public ExchangeRobotFactory() {
 		robotMap = new ConcurrentHashMap<String, ExchangeRobot>();

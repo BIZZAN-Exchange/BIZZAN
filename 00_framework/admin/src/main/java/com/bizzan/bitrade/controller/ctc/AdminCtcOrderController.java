@@ -6,12 +6,12 @@ import com.bizzan.bitrade.constant.PageModel;
 import com.bizzan.bitrade.constant.SysConstant;
 import com.bizzan.bitrade.constant.TransactionType;
 import com.bizzan.bitrade.controller.BaseController;
+import com.bizzan.bitrade.core.Encrypt;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.DateUtil;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
-import com.bizzan.bitrade.core.Encrypt;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.util.Assert;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.util.Assert.notNull;
+
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
  * @description otc币种

@@ -1,8 +1,7 @@
 package com.bizzan.bitrade.dao;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-
 import com.bizzan.bitrade.entity.FavorSymbol;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 

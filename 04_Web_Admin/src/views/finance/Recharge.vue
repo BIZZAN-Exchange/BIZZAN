@@ -64,7 +64,7 @@
 </template>
 
 <script>
-import {rechargeCoinList, rechargeProtocolList, rechargeList, rechargeListOut} from '../../service/getData';
+import {rechargeCoinList, rechargeList, rechargeListOut, rechargeProtocolList} from '../../service/getData';
 import util from "../../libs/util";
 
 export default {

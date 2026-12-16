@@ -110,8 +110,7 @@
 
 <script>
 import store from "./store";
-import axios from "axios";
-import { memberCheckPass, memberCheckNotPass, businessAudit } from '@/service/getData';
+import {businessAudit, memberCheckNotPass, memberCheckPass} from '@/service/getData';
 
 export default {
   data() {

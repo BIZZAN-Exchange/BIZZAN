@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
@@ -254,14 +255,8 @@ public class GeetestLib {
 			
 		}
 
-		if (gtObj.toString().trim().length() == 0) {
-			
-			return true;
-			
-		}
-
-		return false;
-	}
+        return gtObj.toString().trim().length() == 0;
+    }
 
 	/**
 	 * 检查客户端的请求是否合法,三个只要有一个为空，则判断不合法
@@ -283,14 +278,8 @@ public class GeetestLib {
 			
 		}
 
-		if (objIsEmpty(seccode)) {
-			
-			return false;
-			
-		}
-
-		return true;
-	}
+        return !objIsEmpty(seccode);
+    }
 	
 	
 	/**
@@ -449,7 +438,7 @@ public class GeetestLib {
 			byte[] buf = new byte[1024];
 			inStream = connection.getInputStream();
 			for (int n; (n = inStream.read(buf)) != -1;) {
-				sBuffer.append(new String(buf, 0, n, "UTF-8"));
+				sBuffer.append(new String(buf, 0, n, StandardCharsets.UTF_8));
 			}
 			inStream.close();
 			connection.disconnect();// 断开连接
@@ -486,7 +475,7 @@ public class GeetestLib {
 		// 建立与服务器的连接，并未发送数据
 		connection.connect();
 		
-		 OutputStreamWriter outputStreamWriter = new OutputStreamWriter(connection.getOutputStream(), "utf-8");  
+		 OutputStreamWriter outputStreamWriter = new OutputStreamWriter(connection.getOutputStream(), StandardCharsets.UTF_8);
 		 outputStreamWriter.write(data);  
 		 outputStreamWriter.flush();
 		 outputStreamWriter.close();
@@ -499,7 +488,7 @@ public class GeetestLib {
 			byte[] buf = new byte[1024];
 			inStream = connection.getInputStream();
 			for (int n; (n = inStream.read(buf)) != -1;) {
-				sBuffer.append(new String(buf, 0, n, "UTF-8"));
+				sBuffer.append(new String(buf, 0, n, StandardCharsets.UTF_8));
 			}
 			inStream.close();
 			connection.disconnect();// 断开连接
@@ -520,13 +509,13 @@ public class GeetestLib {
 	 * @return
 	 */
 	private String md5Encode(String plainText) {
-		String re_md5 = new String();
+		String re_md5 = "";
 		try {
 			MessageDigest md = MessageDigest.getInstance("MD5");
 			md.update(plainText.getBytes());
-			byte b[] = md.digest();
+			byte[] b = md.digest();
 			int i;
-			StringBuffer buf = new StringBuffer("");
+			StringBuffer buf = new StringBuffer();
 			for (int offset = 0; offset < b.length; offset++) {
 				i = b[offset];
 				if (i < 0) {

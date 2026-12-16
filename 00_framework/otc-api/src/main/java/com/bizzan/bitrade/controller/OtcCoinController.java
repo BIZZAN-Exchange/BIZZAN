@@ -1,19 +1,18 @@
 package com.bizzan.bitrade.controller;
 
+import com.bizzan.bitrade.coin.CoinExchangeFactory;
+import com.bizzan.bitrade.service.OtcCoinService;
+import com.bizzan.bitrade.util.MessageResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.bizzan.bitrade.coin.CoinExchangeFactory;
-import com.bizzan.bitrade.service.OtcCoinService;
-import com.bizzan.bitrade.util.MessageResult;
-
-import static com.bizzan.bitrade.util.MessageResult.success;
-
 import java.util.List;
 import java.util.Map;
+
+import static com.bizzan.bitrade.util.MessageResult.success;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com

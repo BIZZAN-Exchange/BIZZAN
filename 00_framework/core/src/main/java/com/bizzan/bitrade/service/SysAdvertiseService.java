@@ -47,7 +47,7 @@ public class SysAdvertiseService extends BaseService {
         }
         if (pageNo != null && pageSize != null) {
             list = jpaQuery.orderBy(new OrderSpecifier<>(Order.DESC, sysAdvertise.createTime))
-                    .offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+                    .offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         } else {
             list = jpaQuery.orderBy(new OrderSpecifier<>(Order.DESC, sysAdvertise.createTime)).fetch();
         }

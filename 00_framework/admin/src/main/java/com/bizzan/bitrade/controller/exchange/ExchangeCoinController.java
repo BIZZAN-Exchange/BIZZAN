@@ -8,6 +8,7 @@ import com.bizzan.bitrade.constant.BooleanEnum;
 import com.bizzan.bitrade.constant.PageModel;
 import com.bizzan.bitrade.constant.SysConstant;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
+import com.bizzan.bitrade.core.Encrypt;
 import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.model.screen.ExchangeCoinScreen;
 import com.bizzan.bitrade.service.CoinService;
@@ -19,7 +20,6 @@ import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.util.PredicateUtils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.BooleanExpression;
-import com.bizzan.bitrade.core.Encrypt;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.util.Assert;
@@ -52,7 +52,7 @@ import static org.springframework.util.Assert.notNull;
 @RequestMapping("exchange/exchange-coin")
 public class ExchangeCoinController extends BaseAdminController {
 
-    private Logger logger = LoggerFactory.getLogger(ExchangeCoinController.class);
+    private final Logger logger = LoggerFactory.getLogger(ExchangeCoinController.class);
 
     @Value("${spark.system.md5.key}")
     private String md5Key;
@@ -295,7 +295,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String serviceName = "SERVICE-EXCHANGE-TRADE";
         String url = "http://" + serviceName + "/monitor/start-trader?symbol="+symbol;
         ResponseEntity<MessageResult> resultStr = restTemplate.getForEntity(url, MessageResult.class);
-        MessageResult result = (MessageResult)resultStr.getBody();
+        MessageResult result = resultStr.getBody();
 
         if(result.getCode() == 0) {
             logger.info("Start exchange engine successful: " + symbol);
@@ -332,7 +332,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String serviceName = "SERVICE-EXCHANGE-TRADE";
         String url = "http://" + serviceName + "/monitor/stop-trader?symbol="+symbol;
         ResponseEntity<MessageResult> resultStr = restTemplate.getForEntity(url, MessageResult.class);
-        MessageResult result = (MessageResult)resultStr.getBody();
+        MessageResult result = resultStr.getBody();
 
         if(result.getCode() == 0) {
             logger.info("Stop exchange engine successful: " + symbol);
@@ -369,7 +369,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String serviceName = "SERVICE-EXCHANGE-TRADE";
         String url = "http://" + serviceName + "/monitor/reset-trader?symbol="+symbol;
         ResponseEntity<MessageResult> resultStr = restTemplate.getForEntity(url, MessageResult.class);
-        MessageResult result = (MessageResult)resultStr.getBody();
+        MessageResult result = resultStr.getBody();
 
         if(result.getCode() == 0) {
             logger.info("Reset exchange engine successful: " + symbol);
@@ -467,7 +467,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String serviceName = "SERVICE-EXCHANGE-TRADE";
         String url = "http://" + serviceName + "/monitor/overview?symbol="+symbol;
         ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
-        JSONObject result = (JSONObject)resultStr.getBody();
+        JSONObject result = resultStr.getBody();
 
         logger.info("Overview exchange coin: " + symbol);
         return success(messageSource.getMessage("SUCCESS"), result);
@@ -492,7 +492,7 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
                 logger.info("Get robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
+                JSONObject result = resultStr.getBody();
                 if(result.getIntValue("code") == 0) {
                     return success(messageSource.getMessage("SUCCESS"), result.getJSONObject("data"));
                 }else {
@@ -509,7 +509,7 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
                 logger.info("Get robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
+                JSONObject result = resultStr.getBody();
                 if(result.getIntValue("code") == 0) {
                     return success(messageSource.getMessage("SUCCESS"), result.getJSONObject("data"));
                 }else {
@@ -520,10 +520,10 @@ public class ExchangeCoinController extends BaseAdminController {
                 return error("获取机器人参数失败（该交易对无机器人或机器人意外停止）！");
             }
         }else if(exchangeCoin.getRobotType() == 2) {
-            // 控盘机器人
-            return null;
+            // TODO: 控盘机器人参数获取功能待实现
+            return error("控盘机器人功能开发中");
         }else {
-            return null;
+            return error("未知的机器人类型");
         }
 
     }
@@ -540,12 +540,8 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
                 logger.info("Get robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
-                if(result.getIntValue("code") == 0) {
-                    return true;
-                }else {
-                    return false;
-                }
+                JSONObject result = resultStr.getBody();
+                return result.getIntValue("code") == 0;
             }catch(Exception e) {
                 e.printStackTrace();
                 return false;
@@ -556,12 +552,8 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
                 logger.info("Get robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
-                if(result.getIntValue("code") == 0) {
-                    return true;
-                }else {
-                    return false;
-                }
+                JSONObject result = resultStr.getBody();
+                return result.getIntValue("code") == 0;
             }catch(Exception e) {
                 e.printStackTrace();
                 return false;
@@ -620,11 +612,7 @@ public class ExchangeCoinController extends BaseAdminController {
         if(exchangeCoin.getRobotType() == 0 || exchangeCoin.getRobotType() == 1) {
             RobotParams params = new RobotParams();
             params.setCoinName(symbol);
-            if(isHalt.intValue() == 0) {
-                params.setHalt(false);
-            }else {
-                params.setHalt(true);
-            }
+            params.setHalt(isHalt.intValue() != 0);
             params.setStartAmount(startAmount);
             params.setRandRange0(randRange0);
             params.setRandRange1(randRange1);
@@ -648,7 +636,7 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
                 logger.info("Get robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
+                JSONObject result = resultStr.getBody();
                 if(result.getIntValue("code") == 0) {
                     params.setStrategyType(result.getJSONObject("data").getInteger("strategyType"));
                     params.setFlowPair(result.getJSONObject("data").getString("flowPair"));
@@ -667,7 +655,7 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.postForEntity(url, params, JSONObject.class);
                 logger.info("Set robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
+                JSONObject result = resultStr.getBody();
                 if(result.getIntValue("code") == 0) {
                     return success(messageSource.getMessage("SUCCESS"), result);
                 }else {
@@ -708,11 +696,7 @@ public class ExchangeCoinController extends BaseAdminController {
         if(exchangeCoin.getRobotType() == 0 || exchangeCoin.getRobotType() == 1) {
             RobotParams params = new RobotParams();
             params.setCoinName(symbol);
-            if(isHalt.intValue() == 0) {
-                params.setHalt(false);
-            }else {
-                params.setHalt(true);
-            }
+            params.setHalt(isHalt.intValue() != 0);
             params.setStartAmount(startAmount);
             params.setRandRange0(randRange0);
             params.setRandRange1(randRange1);
@@ -740,7 +724,7 @@ public class ExchangeCoinController extends BaseAdminController {
             try {
                 ResponseEntity<JSONObject> resultStr = restTemplate.postForEntity(url, params, JSONObject.class);
                 logger.info("create robot config: " + resultStr.toString());
-                JSONObject result = (JSONObject)resultStr.getBody();
+                JSONObject result = resultStr.getBody();
                 if(result.getIntValue("code") == 0) {
                     return success(messageSource.getMessage("SUCCESS"), result);
                 }else {
@@ -798,7 +782,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String url = "http://" + serviceName + "/ernormal/setRobotStrategy?coinName="+symbol + "&strategy=2&flowPair="+"BTC/USDT"+"&flowPercent=1";
         try {
             ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
-            JSONObject result = (JSONObject)resultStr.getBody();
+            JSONObject result = resultStr.getBody();
             if(result.getIntValue("code") == 0) {
                 // do nothing
             }else {
@@ -820,7 +804,7 @@ public class ExchangeCoinController extends BaseAdminController {
         try {
             ResponseEntity<JSONObject> resultStr = restTemplate.postForEntity(url, params, JSONObject.class);
             logger.info("save robot kline: " + resultStr.toString());
-            JSONObject result = (JSONObject)resultStr.getBody();
+            JSONObject result = resultStr.getBody();
             if(result.getIntValue("code") == 0) {
                 return success(messageSource.getMessage("SUCCESS"), result);
             }else {
@@ -860,7 +844,7 @@ public class ExchangeCoinController extends BaseAdminController {
         String url = "http://" + serviceName + "/ernormal/setRobotStrategy?coinName="+symbol + "&strategy=1&flowPair="+pair+"&flowPercent="+flowPercent;
         try {
             ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
-            JSONObject result = (JSONObject)resultStr.getBody();
+            JSONObject result = resultStr.getBody();
             if(result.getIntValue("code") == 0) {
                 return success(messageSource.getMessage("SUCCESS"), result.getJSONArray("data"));
             }else {
@@ -916,7 +900,7 @@ public class ExchangeCoinController extends BaseAdminController {
         try {
             ResponseEntity<JSONObject> resultStr = restTemplate.getForEntity(url, JSONObject.class);
             logger.info("Get robot kline data: " + resultStr.toString());
-            JSONObject result = (JSONObject)resultStr.getBody();
+            JSONObject result = resultStr.getBody();
             if(result.getIntValue("code") == 0) {
                 return success(messageSource.getMessage("SUCCESS"), result.getJSONArray("data"));
             }else {
@@ -949,7 +933,7 @@ public class ExchangeCoinController extends BaseAdminController {
         private int amountScale = 6; // 数量精度要求
         private BigDecimal maxSubPrice = new BigDecimal(20); // 买盘最高价与卖盘最低价相差超过20美金
         private int initOrderCount = 30; // 初始订单数量（此数字必须大于24）
-        private BigDecimal priceStepRate = new BigDecimal(0.003); // 价格变化步长(0.01 = 1%)
+        private BigDecimal priceStepRate = new BigDecimal("0.003"); // 价格变化步长(0.01 = 1%)
         private int runTime = 1000; // 行情请求间隔时间（5000 = 5秒）
 
         private int robotType = 0; // 机器人类型

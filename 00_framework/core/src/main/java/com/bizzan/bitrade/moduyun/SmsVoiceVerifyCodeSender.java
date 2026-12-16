@@ -6,6 +6,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
+import java.nio.charset.StandardCharsets;
 
 public class SmsVoiceVerifyCodeSender {
 	String accesskey;
@@ -63,8 +64,8 @@ public class SmsVoiceVerifyCodeSender {
 		String wholeUrl = String.format("%s?accesskey=%s&random=%d", url, accesskey,random);
         HttpURLConnection conn = util.getPostHttpConn(wholeUrl);
 
-        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), "utf-8");
-        System.out.println(data.toString());
+        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), StandardCharsets.UTF_8);
+        System.out.println(data);
         wr.write(data.toString());
         wr.flush();
 
@@ -73,12 +74,12 @@ public class SmsVoiceVerifyCodeSender {
         int httpRspCode = conn.getResponseCode();
         SmsVoiceVerifyCodeSenderResult result;
         if (httpRspCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "utf-8"));
+            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             String line = null;
             while ((line = br.readLine()) != null) {
                 sb.append(line);
             }
-            System.out.println(sb.toString());
+            System.out.println(sb);
             br.close();
             JSONObject json = new JSONObject(sb.toString());
             result = util.jsonToSmsSingleVoiceSenderResult(json);

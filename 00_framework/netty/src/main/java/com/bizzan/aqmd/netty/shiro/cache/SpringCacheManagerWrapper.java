@@ -49,7 +49,7 @@ public class SpringCacheManagerWrapper implements CacheManager {
     }
 
     static class SpringCacheWrapper implements Cache {
-        private org.springframework.cache.Cache springCache;
+        private final org.springframework.cache.Cache springCache;
 
         SpringCacheWrapper(org.springframework.cache.Cache springCache) {
             this.springCache = springCache;

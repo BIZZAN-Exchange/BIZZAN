@@ -6,6 +6,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
  
 public class SmsSingleSender {
@@ -97,24 +98,24 @@ public class SmsSingleSender {
 		String wholeUrl = String.format("%s?accesskey=%s&random=%d", url, accesskey, random);
         HttpURLConnection conn = util.getPostHttpConn(wholeUrl);
 
-        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), "utf-8");
+        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), StandardCharsets.UTF_8);
         wr.write(data.toString());
         wr.flush();
         
-        System.out.println(data.toString());
+        System.out.println(data);
 
         // 显示 POST 请求返回的内容
         StringBuilder sb = new StringBuilder();
         int httpRspCode = conn.getResponseCode();
         SmsSingleSenderResult result;
         if (httpRspCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "utf-8"));
+            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             String line = null;
             while ((line = br.readLine()) != null) {
                 sb.append(line);
             }
             br.close();
-            System.out.println(sb.toString());
+            System.out.println(sb);
             JSONObject json = new JSONObject(sb.toString());
             result = util.jsonToSmsSingleSenderResult(json);
         } else {
@@ -179,25 +180,25 @@ public class SmsSingleSender {
         String wholeUrl = String.format("%s?accesskey=%s&random=%d", url, accesskey, random);
         HttpURLConnection conn = util.getPostHttpConn(wholeUrl);
 
-        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), "utf-8");
-        System.out.println(data.toString());
+        OutputStreamWriter wr = new OutputStreamWriter(conn.getOutputStream(), StandardCharsets.UTF_8);
+        System.out.println(data);
         wr.write(data.toString());
         wr.flush();
 
-        System.out.println(data.toString());
+        System.out.println(data);
 
         // 显示 POST 请求返回的内容
         StringBuilder sb = new StringBuilder();
         int httpRspCode = conn.getResponseCode();
         SmsSingleSenderResult result;
         if (httpRspCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "utf-8"));
+            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             String line = null;
             while ((line = br.readLine()) != null) {
                 sb.append(line);
             }
             br.close();
-            System.out.println(sb.toString());
+            System.out.println(sb);
             JSONObject json = new JSONObject(sb.toString());
             result = util.jsonToSmsSingleSenderResult(json);
         } else {

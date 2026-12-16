@@ -71,7 +71,7 @@
 
 <script>
 
-import { sysAppRevision, sysAppRevisionSave, BASICURL } from '@/service/getData'
+import {BASICURL, sysAppRevision, sysAppRevisionSave} from '@/service/getData'
 
 const formJson = {
   id: "",

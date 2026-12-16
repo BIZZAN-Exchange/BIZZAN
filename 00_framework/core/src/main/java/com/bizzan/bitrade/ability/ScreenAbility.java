@@ -5,6 +5,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.BooleanExpression;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
@@ -40,9 +41,7 @@ public interface ScreenAbility {
      */
     default Predicate getPredicate(BooleanExpression... booleanExpressions) {
         ArrayList<BooleanExpression> booleanExpressionsList = getBooleanExpressions();
-        for (BooleanExpression b : booleanExpressions) {
-            booleanExpressionsList.add(b);
-        }
+        Collections.addAll(booleanExpressionsList, booleanExpressions);
         return PredicateUtils.getPredicate(booleanExpressionsList);
     }
 }

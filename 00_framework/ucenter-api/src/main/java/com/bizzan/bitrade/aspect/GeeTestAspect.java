@@ -31,7 +31,7 @@ public class GeeTestAspect {
     @Autowired
     private LocaleMessageSourceService msService;
 
-    private ThreadLocal<Long> startTime = new ThreadLocal<>();
+    private final ThreadLocal<Long> startTime = new ThreadLocal<>();
     
  // "||execution(public * com.bizzan.bitrade.controller.SmsController.resetPasswordCode(..))"+
     @Pointcut("execution(public * com.bizzan.bitrade.controller.RegisterController.registerByEmail(..))"+

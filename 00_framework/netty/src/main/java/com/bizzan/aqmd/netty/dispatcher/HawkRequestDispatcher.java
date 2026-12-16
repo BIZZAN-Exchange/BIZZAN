@@ -29,8 +29,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-;
-
 /**
  * <p>
  * Title: HawkRequestDispatcher
@@ -55,7 +53,7 @@ public class HawkRequestDispatcher implements Dispatcher<RequestPacket, Response
 		ResponsePacket response = new ResponsePacket();
 		response.setSequenceId(request.getSequenceId());
 		response.setRequestId(request.getRequestId());
-		response.setCmd((short) (request.getCmd())); // 终端请求指令+1000返回
+		response.setCmd(request.getCmd()); // 终端请求指令+1000返回
 		if (HawkMethodHandler == null) {
 			logger.error("指令{}#{}不存在", request.getCmd(), request.getVersion());
 			response.setCode(NettyResponseCode.CMD_NOT_FOUND.getResponseCode());

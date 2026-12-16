@@ -35,8 +35,8 @@ import java.util.TreeSet;
  */
 public class DefaultFilterChain implements FilterChain {
 	
-	private List<HawkFilterValue> filters = new ArrayList<HawkFilterValue>();
-	private HawkMethodHandler handler;
+	private final List<HawkFilterValue> filters = new ArrayList<HawkFilterValue>();
+	private final HawkMethodHandler handler;
 	private int _iter=0;
 	private boolean handlerExecFlag = false;
 

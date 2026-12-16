@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 第一信息短信接口（http://www.1xinxi.cn）
@@ -20,9 +21,9 @@ import java.net.URLEncoder;
  */
 @Slf4j
 public class DiyiSMSProvider implements SMSProvider {
-    private String username;
-    private String password;
-    private String sign;
+    private final String username;
+    private final String password;
+    private final String sign;
     
     @Autowired
     private SmsService smsService;
@@ -53,18 +54,17 @@ public class DiyiSMSProvider implements SMSProvider {
 
 	public MessageResult sendMessage(String mobile, String content,SmsDTO smsDTO) throws Exception{
         log.info("sms content={}", content);
-        StringBuffer sb = new StringBuffer("http://sms.1xinxi.cn/asmx/smsservice.aspx?");
 
-		sb.append("name="+this.username);
-		sb.append("&pwd="+this.password);
-		sb.append("&mobile="+mobile);
-		sb.append("&content="+URLEncoder.encode("您的验证码为" + content + "，十分钟内有效，如非本人操作，请忽略。","UTF-8"));
-		sb.append("&stime=");
-		sb.append("&sign="+URLEncoder.encode(this.sign,"UTF-8"));
-		sb.append("&type=pt&extno=");
+        String sb = "http://sms.1xinxi.cn/asmx/smsservice.aspx?" + "name=" + this.username +
+                "&pwd=" + this.password +
+                "&mobile=" + mobile +
+                "&content=" + URLEncoder.encode("您的验证码为" + content + "，十分钟内有效，如非本人操作，请忽略。", "UTF-8") +
+                "&stime=" +
+                "&sign=" + URLEncoder.encode(this.sign, "UTF-8") +
+                "&type=pt&extno=";
 		// 创建url对象
 		//String temp = new String(sb.toString().getBytes("GBK"),"UTF-8");
-		URL url = new URL(sb.toString());
+		URL url = new URL(sb);
 
 		// 打开url连接
 		HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -105,7 +105,7 @@ public class DiyiSMSProvider implements SMSProvider {
         
         try {    
         	while ((size = is.read(bytes)) > 0) {  
-                String str = new String(bytes, 0, size, "UTF-8");  
+                String str = new String(bytes, 0, size, StandardCharsets.UTF_8);
                 sb1.append(str);  
             }  
         } catch (IOException e) {    
@@ -123,18 +123,17 @@ public class DiyiSMSProvider implements SMSProvider {
 	@Override
 	public MessageResult sendCustomMessage(String mobile, String content) throws Exception {
 		log.info("sms content={}", content);
-        StringBuffer sb = new StringBuffer("http://sms.1xinxi.cn/asmx/smsservice.aspx?");
 
-		sb.append("name="+this.username);
-		sb.append("&pwd="+this.password);
-		sb.append("&mobile="+mobile);
-		sb.append("&content="+URLEncoder.encode(content,"UTF-8"));
-		sb.append("&stime=");
-		sb.append("&sign="+URLEncoder.encode(this.sign,"UTF-8"));
-		sb.append("&type=pt&extno=");
+        String sb = "http://sms.1xinxi.cn/asmx/smsservice.aspx?" + "name=" + this.username +
+                "&pwd=" + this.password +
+                "&mobile=" + mobile +
+                "&content=" + URLEncoder.encode(content, "UTF-8") +
+                "&stime=" +
+                "&sign=" + URLEncoder.encode(this.sign, "UTF-8") +
+                "&type=pt&extno=";
 		// 创建url对象
 		//String temp = new String(sb.toString().getBytes("GBK"),"UTF-8");
-		URL url = new URL(sb.toString());
+		URL url = new URL(sb);
 
 		// 打开url连接
 		HttpURLConnection connection = (HttpURLConnection) url.openConnection();

@@ -45,7 +45,7 @@
                     <div class="address-data-cont" v-if="qrcode.value">
                       <span>{{ qrcode.value }}</span>
                       <a v-clipboard:copy="qrcode.value" v-clipboard:success="onCopy" v-clipboard:error="onError"
-                         href="javascript:;" id="copyBtn" class="link-copy">{{ $t('uc.finance.recharge.copy') }}</a>
+                         href="javascript:" id="copyBtn" class="link-copy">{{ $t('uc.finance.recharge.copy') }}</a>
                       <div class="code-cont">
                         <img class="code-icon" src="../../assets/img/619f4cbcb561f7267614e1c3a252e28.png">
                         <div class="code">

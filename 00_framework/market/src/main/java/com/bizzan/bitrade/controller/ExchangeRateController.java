@@ -1,12 +1,13 @@
 package com.bizzan.bitrade.controller;
 
+import com.bizzan.bitrade.component.CoinExchangeRate;
+import com.bizzan.bitrade.util.MessageResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.bizzan.bitrade.component.CoinExchangeRate;
-import com.bizzan.bitrade.util.MessageResult;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -17,7 +18,8 @@ public class ExchangeRateController {
     @Autowired
     private CoinExchangeRate coinExchangeRate;
 
-    @RequestMapping("usd/{coin}")
+    @GetMapping("usd/{coin}")
+    @PostMapping("usd/{coin}")
     public MessageResult getUsdExchangeRate(@PathVariable String coin){
         MessageResult mr = new MessageResult(0,"success");
         BigDecimal latestPrice = coinExchangeRate.getUsdRate(coin);
@@ -25,7 +27,8 @@ public class ExchangeRateController {
         return mr;
     }
 
-    @RequestMapping("usdtcny")
+    @GetMapping("usdtcny")
+    @PostMapping("usdtcny")
     public MessageResult getUsdtExchangeRate(){
         MessageResult mr = new MessageResult(0,"success");
         BigDecimal latestPrice = coinExchangeRate.getUsdtCnyRate();
@@ -33,14 +36,16 @@ public class ExchangeRateController {
         return mr;
     }
 
-    @RequestMapping("cny/{coin}")
+    @GetMapping("cny/{coin}")
+    @PostMapping("cny/{coin}")
     public MessageResult getCnyExchangeRate(@PathVariable String coin){
         MessageResult mr = new MessageResult(0,"success");
         BigDecimal latestPrice = coinExchangeRate.getCnyRate(coin);
         mr.setData(latestPrice.toString());
         return mr;
     }
-    @RequestMapping("all/{coin}")
+    @GetMapping("all/{coin}")
+    @PostMapping("all/{coin}")
     public MessageResult getAllExchangeRate(@PathVariable String coin){
         MessageResult mr = new MessageResult(0,"success");
         Map<String,BigDecimal> ratesMap = coinExchangeRate.getAllRate(coin);
@@ -48,7 +53,8 @@ public class ExchangeRateController {
         return mr;
     }
 
-    @RequestMapping("jpy/{coin}")
+    @GetMapping("jpy/{coin}")
+    @PostMapping("jpy/{coin}")
     public MessageResult getJpyExchangeRate(@PathVariable String coin){
         MessageResult mr = new MessageResult(0,"success");
         BigDecimal latestPrice = coinExchangeRate.getJpyRate(coin);
@@ -56,7 +62,8 @@ public class ExchangeRateController {
         return mr;
     }
 
-    @RequestMapping("hkd/{coin}")
+    @GetMapping("hkd/{coin}")
+    @PostMapping("hkd/{coin}")
     public MessageResult getHkdExchangeRate(@PathVariable String coin){
         MessageResult mr = new MessageResult(0,"success");
         BigDecimal latestPrice = coinExchangeRate.getHkdRate(coin);
@@ -64,7 +71,8 @@ public class ExchangeRateController {
         return mr;
     }
 
-    @RequestMapping("usd-{unit}")
+    @GetMapping("usd-{unit}")
+    @PostMapping("usd-{unit}")
     public MessageResult getUsdCnyRate(@PathVariable String unit){
         MessageResult mr = new MessageResult(0,"success");
         if("CNY".equalsIgnoreCase(unit)) {

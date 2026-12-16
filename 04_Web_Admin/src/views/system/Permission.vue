@@ -87,9 +87,9 @@
 
 <script>
 
-import { permissionManage, addAuditPermission, delPermission } from '@/service/getData'
+import {addAuditPermission, delPermission, permissionManage} from '@/service/getData'
 
-  export default{
+export default{
 
     data () {
       return {

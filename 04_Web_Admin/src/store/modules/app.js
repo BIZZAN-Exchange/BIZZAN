@@ -1,11 +1,6 @@
-import { otherRouter, appRouter } from '@/router/router';
-import myhome from '@/views/home/home.vue';
-
-
-import { setStore, getStore, removeStore } from "@/config/storage.js"
+import {appRouter, otherRouter} from '@/router/router';
 
 import Util from '@/libs/util';
-import Cookies from 'js-cookie';
 import Vue from 'vue';
 
 const app = {

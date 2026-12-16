@@ -25,7 +25,7 @@ public class CheckExchangeRate {
     @Autowired
     private CoinService coinService;
     
-    private String serviceName = "bitrade-market";
+    private final String serviceName = "bitrade-market";
     
     @Scheduled(fixedRate = 60 * 1000)
     public void syncRate() {

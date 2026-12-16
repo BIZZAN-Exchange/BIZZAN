@@ -35,8 +35,8 @@
 
 <script>
 import Cookies from 'js-cookie'
-import { getStore, setStore, removeStore } from '@/config/storage'
-import { employeeDetail, fixPersonalPW } from '@/service/getData'
+import {employeeDetail, fixPersonalPW} from '@/service/getData'
+
 export default {
   data() {
     return {

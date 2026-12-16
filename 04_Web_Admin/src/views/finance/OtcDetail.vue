@@ -106,8 +106,7 @@
 </template>
 <script>
 import qs from 'qs';
-import { setStore, getStore, removeStore } from "@/config/storage.js";
-import { queryOtcOrder, queryOtcOrderOut, coinOutExcel, BASICURL, getCoinName } from "@/service/getData";
+import {BASICURL, getCoinName, queryOtcOrder, queryOtcOrderOut} from "@/service/getData";
 
 export default {
   name: "OrderManage",

@@ -638,11 +638,25 @@
 </template>
 
  <script>
-import dtime from 'time-formater'
-import { transactionPair } from '@/caculate/caculate'
-import { delBBSetting, addBBSetting, queryBBSetting, fixBBSetting, startBBTrader, stopBBTrader, cancelBBAllOrders, overviewBB, getRobotConfig, setRobotConfig, createRobotConfig, createPriceRobotConfig, setPriceRobotConfig, resetBBTrader} from '@/service/getData'
+ import dtime from 'time-formater'
+ import {
+   addBBSetting,
+   cancelBBAllOrders,
+   createPriceRobotConfig,
+   createRobotConfig,
+   delBBSetting,
+   fixBBSetting,
+   getRobotConfig,
+   overviewBB,
+   queryBBSetting,
+   resetBBTrader,
+   setPriceRobotConfig,
+   setRobotConfig,
+   startBBTrader,
+   stopBBTrader
+ } from '@/service/getData'
 
-export default {
+ export default {
   data() {
     return {
 			loginPW: '',

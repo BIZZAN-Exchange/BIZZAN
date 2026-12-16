@@ -13,15 +13,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
 @Slf4j
 public class SaiyouSMSProvider implements SMSProvider {
-    private String username; // appID
-    private String password; // signature
-    private String sign; // sign
-    private String gateway; // gateway
+    private final String username; // appID
+    private final String password; // signature
+    private final String sign; // sign
+    private final String gateway; // gateway
 
     @Autowired
     private SmsService smsService;
@@ -112,7 +113,7 @@ public class SaiyouSMSProvider implements SMSProvider {
 
         try {
             while ((size = is.read(bytes)) > 0) {
-                String str = new String(bytes, 0, size, "UTF-8");
+                String str = new String(bytes, 0, size, StandardCharsets.UTF_8);
                 sb1.append(str);
             }
         } catch (IOException e) {
@@ -136,7 +137,7 @@ public class SaiyouSMSProvider implements SMSProvider {
         String smsContent = "【" + this.sign + "】" + content;
         params.put("content", smsContent);
         params.put("signature", password);
-        log.info("云邮短信====", params.toString());
+        log.info("云邮短信====", params);
         String returnStr= HttpSend.post(gateway, params);
         log.info("result = {}", returnStr);
         return parseResult(returnStr);

@@ -120,10 +120,15 @@
 
 <script>
 import dtime from 'time-formater'
-import Cookies from 'js-cookie'
 import echarts from 'echarts'
-import { getStore, setStore, removeStore } from '@/config/storage'
-import { saveRobotKdata, getRobotKdataList, getCustomCoinPairList, saveRobotKdataFlow, getRobotConfig } from '@/service/getData'
+import {
+  getCustomCoinPairList,
+  getRobotConfig,
+  getRobotKdataList,
+  saveRobotKdata,
+  saveRobotKdataFlow
+} from '@/service/getData'
+
 export default {
   name: 'ChartLine',
   props: {

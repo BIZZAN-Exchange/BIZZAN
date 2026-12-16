@@ -1,28 +1,17 @@
 package com.bizzan.bitrade.service;
 
 import com.bizzan.bitrade.dao.OrderDetailAggregationRepository;
-import com.bizzan.bitrade.dto.PageParam;
-import com.bizzan.bitrade.dto.Pagenation;
 import com.bizzan.bitrade.entity.OrderDetailAggregation;
-import com.bizzan.bitrade.entity.OrderTypeEnum;
 import com.bizzan.bitrade.service.base.MongoBaseService;
-import com.mongodb.BasicDBObject;
-import com.mongodb.Cursor;
-import com.mongodb.DBObject;
-
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
-import org.bson.types.Decimal128;
-import org.eclipse.jdt.internal.compiler.ast.FieldReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.aggregation.*;
 import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,7 +76,7 @@ public class OrderDetailAggregationService extends MongoBaseService<OrderDetailA
             ).map(x -> {
                 HashMap map = new HashMap(2);
                 map.put("name", x.get("_id"));
-                map.put("sum", new BigDecimal(x.get("feeSum").toString()).setScale(4, BigDecimal.ROUND_HALF_UP));
+                map.put("sum", new BigDecimal(x.get("feeSum").toString()).setScale(4, RoundingMode.HALF_UP));
                 return map;
             }).collect(Collectors.toList());
         }

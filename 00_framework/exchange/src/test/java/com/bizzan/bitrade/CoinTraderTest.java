@@ -8,6 +8,7 @@ import com.bizzan.bitrade.entity.ExchangeOrderType;
 import org.junit.Before;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Calendar;
 
 public class CoinTraderTest {
@@ -27,9 +28,9 @@ public class CoinTraderTest {
             exchangeOrder.setCoinSymbol("BTC");
             exchangeOrder.setDirection(ExchangeOrderDirection.BUY);
             double rand = Math.random()*100;
-            exchangeOrder.setPrice(basePrice.add(new BigDecimal(rand).setScale(4,BigDecimal.ROUND_HALF_UP)));
+            exchangeOrder.setPrice(basePrice.add(new BigDecimal(rand).setScale(4, RoundingMode.HALF_UP)));
             long millis = Calendar.getInstance().getTimeInMillis();
-            exchangeOrder.setOrderId("T"+millis+""+i);
+            exchangeOrder.setOrderId("T"+millis+i);
             exchangeOrder.setTime(millis);
             exchangeOrder.setStatus(ExchangeOrderStatus.TRADING);
             exchangeOrder.setType(ExchangeOrderType.LIMIT_PRICE);

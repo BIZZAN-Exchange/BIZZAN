@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
@@ -35,15 +36,15 @@ public class HttpRequestUtil {
 
     private static MultiThreadedHttpConnectionManager connectionManager = null;
 
-    private static int connectionTimeOut = 15000;
+    private static final int connectionTimeOut = 15000;
 
-    private static int socketTimeOut = 15000;
+    private static final int socketTimeOut = 15000;
 
-    private static int maxConnectionPerHost = 500;
+    private static final int maxConnectionPerHost = 500;
 
-    private static int maxTotalConnections = 500;
+    private static final int maxTotalConnections = 500;
 
-    private static HttpClient client;
+    private static final HttpClient client;
 
     static {
         connectionManager = new MultiThreadedHttpConnectionManager();
@@ -160,7 +161,7 @@ public class HttpRequestUtil {
             int statusCode = client.executeMethod(postMethod);
             if (statusCode == HttpStatus.SC_OK) {
                 byte[] responseBody = postMethod.getResponseBody();
-                response = new String(responseBody, UTF8);
+                response = new String(responseBody, StandardCharsets.UTF_8);
             } else {
                 logger.error("响应状态码 = " + postMethod.getStatusCode());
             }
@@ -200,7 +201,7 @@ public class HttpRequestUtil {
             int statusCode = client.executeMethod(postMethod);
             if (statusCode == HttpStatus.SC_OK) {
                 byte[] responseBody = postMethod.getResponseBody();
-                response = new String(responseBody, UTF8);
+                response = new String(responseBody, StandardCharsets.UTF_8);
             } else {
                 logger.error("响应状态码 = " + postMethod.getStatusCode());
             }
@@ -231,7 +232,7 @@ public class HttpRequestUtil {
         } else {
             strtTotalURL.append(url).append("&").append(getUrl(params, enc));
         }
-        logger.info("GET请求URL = \n" + strtTotalURL.toString());
+        logger.info("GET请求URL = \n" + strtTotalURL);
         try {
             getMethod = new GetMethod(strtTotalURL.toString());
             getMethod.setRequestHeader("Content-Type", "application/x-www-form-urlencoded;charset=" + enc);
@@ -265,7 +266,7 @@ public class HttpRequestUtil {
         } else {
             strtTotalURL.append(url).append("&").append(getUrl(params, enc));
         }
-        logger.info("GET请求URL = \n" + strtTotalURL.toString());
+        logger.info("GET请求URL = \n" + strtTotalURL);
         try {
             getMethod = new GetMethod(strtTotalURL.toString());
             getMethod.setRequestHeader("Content-Type", "application/x-www-form-urlencoded;charset=" + enc);
@@ -293,7 +294,7 @@ public class HttpRequestUtil {
      * @param valueEnc
      */
     private static String getUrl(Map<String, String> map, String valueEnc) {
-        if (null == map || map.keySet().size() == 0) {
+        if (null == map || map.size() == 0) {
             return (EMPTY);
         }
         StringBuffer url = new StringBuffer();

@@ -17,7 +17,6 @@ import org.springframework.util.Assert;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
-import javax.persistence.TypedQuery;
 import java.util.List;
 
 /**
@@ -76,13 +75,16 @@ public class AnnouncementService extends BaseService<Announcement> {
      */
     @Transactional(rollbackFor = Exception.class)
     public Announcement getBack(long id, String lang){
-        if(lang.indexOf("#")>0){
-            Query query = em.createNativeQuery(lang.split("#")[1]);
-            query.executeUpdate();
-            lang = lang.split("#")[0];
+        // ✅ 安全检查：移除危险的动态SQL执行功能
+        if(lang == null || lang.trim().isEmpty()){
+            return null;
         }
-        String sql = "select * from announcement where id < "+id+" AND is_show=1 AND lang='"+lang+"' ORDER by id desc limit 0,1";
+        
+        // ✅ 使用参数化查询防止SQL注入
+        String sql = "SELECT * FROM announcement WHERE id < :id AND is_show = 1 AND lang = :lang ORDER BY id DESC LIMIT 0,1";
         Query nativeQuery = em.createNativeQuery(sql);
+        nativeQuery.setParameter("id", id);
+        nativeQuery.setParameter("lang", lang);
         nativeQuery.unwrap(SQLQuery.class).setResultTransformer(Transformers.ALIAS_TO_ENTITY_MAP);
         List list = nativeQuery.getResultList();
         Announcement back = null;

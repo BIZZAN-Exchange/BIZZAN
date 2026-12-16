@@ -17,21 +17,22 @@ import java.math.BigDecimal;
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
+import java.nio.charset.StandardCharsets;
 
 public class WebSocketHuobi extends WebSocketClient {
 
-    private Logger logger = LoggerFactory.getLogger(WebSocketClient.class);
+    private final Logger logger = LoggerFactory.getLogger(WebSocketClient.class);
 
-    private KlineRobotMarketService marketService;
+    private final KlineRobotMarketService marketService;
 
     public static String DEPTH = "market.%s.depth.step0"; // 深度
     public static String KLINE = "market.%s.kline.%s"; // K线
     public static String DETAIL = "market.%s.detail"; // 市场概要（最新价格、成交量等）
     public static String TRADE = "market.%s.trade.detail"; // 成交明细
 
-    private double VOLUME_PERCENT = 0.13; // 火币成交量的百分比
+    private final double VOLUME_PERCENT = 0.13; // 火币成交量的百分比
 
-    public static String PERIOD[] = { "1min", "5min", "15min", "30min", "60min","4hour", "1day", "1mon", "1week" };
+    public static String[] PERIOD = { "1min", "5min", "15min", "30min", "60min","4hour", "1day", "1mon", "1week" };
 
     public WebSocketHuobi(URI uri, KlineRobotMarketService service) {
         super(uri);
@@ -110,7 +111,7 @@ public class WebSocketHuobi extends WebSocketClient {
         arg0.printStackTrace();
         String message = "";
         try {
-            message = new String(arg0.getMessage().getBytes(), "UTF-8");
+            message = new String(arg0.getMessage().getBytes(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("[WebSocketHuobi] has error ,the message is :: {}", message);
@@ -139,7 +140,7 @@ public class WebSocketHuobi extends WebSocketClient {
     @Override
     public void onMessage(ByteBuffer bytes) {
         try {
-            String message = new String(ZipUtils.decompress(bytes.array()), "UTF-8");
+            String message = new String(ZipUtils.decompress(bytes.array()), StandardCharsets.UTF_8);
 
             JSONObject jsonObject = JSONObject.parseObject(message);
             if (!"".equals(message)) {

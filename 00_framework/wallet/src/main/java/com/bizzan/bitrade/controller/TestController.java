@@ -1,5 +1,7 @@
 package com.bizzan.bitrade.controller;
 
+import com.bizzan.bitrade.service.CoinService;
+import com.bizzan.bitrade.util.MessageResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,10 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
-import com.bizzan.bitrade.controller.BaseController;
-import com.bizzan.bitrade.service.CoinService;
-import com.bizzan.bitrade.util.MessageResult;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -20,7 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("test")
 public class TestController extends BaseController {
-    private Logger logger = LoggerFactory.getLogger(TestController.class);
+    private final Logger logger = LoggerFactory.getLogger(TestController.class);
     @Autowired
     private RestTemplate restTemplate;
     @Autowired

@@ -1,6 +1,7 @@
 package com.bizzan.bitrade.util;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * @author Hevin  E-mail:bizzanhevin@gmail.com
@@ -107,7 +108,7 @@ public class BigDecimalUtils {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
         BigDecimal b = createBigDecimal(v);
-        return b.divide(BigDecimal.ONE, scale, BigDecimal.ROUND_HALF_UP);
+        return b.divide(BigDecimal.ONE, scale, RoundingMode.HALF_UP);
     }
 
     /**
@@ -121,7 +122,7 @@ public class BigDecimalUtils {
         if (scale < 0) {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
-        return v.divide(BigDecimal.ONE, scale, BigDecimal.ROUND_HALF_UP);
+        return v.divide(BigDecimal.ONE, scale, RoundingMode.HALF_UP);
     }
 
     /**
@@ -161,7 +162,7 @@ public class BigDecimalUtils {
     }
 
     public static BigDecimal mulDown(BigDecimal v1, BigDecimal v2,int x) {
-        return v1.multiply(v2).setScale(x,BigDecimal.ROUND_DOWN);
+        return v1.multiply(v2).setScale(x, RoundingMode.DOWN);
     }
     /**
      * 提供相对精确的乘法运算，四舍五入保留八位小数。
@@ -200,7 +201,7 @@ public class BigDecimalUtils {
         }
         BigDecimal b1 = createBigDecimal(v1);
         BigDecimal b2 = createBigDecimal(v2);
-        return b1.divide(b2, scale, BigDecimal.ROUND_HALF_UP);
+        return b1.divide(b2, scale, RoundingMode.HALF_UP);
     }
 
     /**
@@ -216,7 +217,7 @@ public class BigDecimalUtils {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
         BigDecimal b2 = createBigDecimal(v2);
-        return v1.divide(b2, scale, BigDecimal.ROUND_HALF_UP);
+        return v1.divide(b2, scale, RoundingMode.HALF_UP);
     }
 
     /**
@@ -231,7 +232,7 @@ public class BigDecimalUtils {
         if (scale < 0) {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
-        return v1.divide(v2, scale, BigDecimal.ROUND_HALF_UP);
+        return v1.divide(v2, scale, RoundingMode.HALF_UP);
     }
 
     /**
@@ -242,11 +243,11 @@ public class BigDecimalUtils {
      * @return 两个参数的商
      */
     public static BigDecimal div(BigDecimal v1, BigDecimal v2) {
-        return v1.divide(v2, DEFAULT_DIV_SCALE, BigDecimal.ROUND_HALF_UP);
+        return v1.divide(v2, DEFAULT_DIV_SCALE, RoundingMode.HALF_UP);
     }
 
     public static BigDecimal divDown(BigDecimal v1, BigDecimal v2) {
-        return v1.divide(v2, DEFAULT_DIV_SCALE, BigDecimal.ROUND_DOWN);
+        return v1.divide(v2, DEFAULT_DIV_SCALE, RoundingMode.DOWN);
     }
 
     /**
@@ -278,7 +279,7 @@ public class BigDecimalUtils {
      * @return
      */
     public static boolean compare(BigDecimal v1, BigDecimal v2) {
-        return v1.compareTo(v2) >= 0 ? true : false;
+        return v1.compareTo(v2) >= 0;
     }
 
     /**
@@ -301,6 +302,6 @@ public class BigDecimalUtils {
      * @return
      */
     public static boolean isEqual(BigDecimal v1, BigDecimal v2) {
-        return v1.compareTo(v2) == 0 ? true : false;
+        return v1.compareTo(v2) == 0;
     }
 }

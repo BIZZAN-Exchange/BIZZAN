@@ -1,6 +1,5 @@
 package com.bizzan.bitrade.controller.finance;
 
-import com.alibaba.fastjson.JSONObject;
 import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.constant.AdminModule;
 import com.bizzan.bitrade.constant.PageModel;
@@ -9,9 +8,7 @@ import com.bizzan.bitrade.controller.common.BaseAdminController;
 import com.bizzan.bitrade.entity.MemberTransaction;
 import com.bizzan.bitrade.entity.QMember;
 import com.bizzan.bitrade.entity.QMemberTransaction;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.model.screen.MemberTransactionScreen;
-import com.bizzan.bitrade.model.vo.MemberTransaction2ESVO;
 import com.bizzan.bitrade.model.vo.MemberTransactionExcelVO;
 import com.bizzan.bitrade.model.vo.MemberTransactionFeeExcelVO;
 import com.bizzan.bitrade.service.LocaleMessageSourceService;
@@ -64,8 +61,6 @@ public class MemberTransactionController extends BaseAdminController {
 
     @Autowired
     private MemberTransactionService memberTransactionService;
-    @Autowired
-    private ESUtils esUtils;
 
     @RequiresPermissions("finance:member-transaction:all")
     @PostMapping("/all")
@@ -209,56 +204,6 @@ public class MemberTransactionController extends BaseAdminController {
         }
         return booleanExpressionList;
     }
-
-    @RequiresPermissions(value = {"finance:member-transaction:page-query", "finance:member-transaction:page-query:recharge",
-            "finance:member-transaction:page-query:check", "finance:member-transaction:page-query:fee"}, logical = Logical.OR)
-    @PostMapping("page-query_es")
-    @AccessLog(module = AdminModule.FINANCE, operation = "分页查找交易记录MemberTransaction")
-    public MessageResult getPageQueryByES( MemberTransaction2ESVO transactionVO) {
-        log.info(">>>>>>查询交易明细开始>>>>>>>>>");
-        try {
-            String query="{\"from\":"+(transactionVO.getPageNo()-1)*transactionVO.getPageSize()+",\"size\":"+ transactionVO.getPageSize()+",\"sort\":[{\"create_time\":{\"order\":\"desc\"}}]," +
-                    "\"query\":{\"bool\":{\"must\":[";
-            boolean deleteFlag =false;
-            if(!StringUtils.isEmpty(transactionVO.getStartTime())&&!StringUtils.isEmpty(transactionVO.getEndTime())){
-                query+="{\"range\":{\"create_time\":{\"gte\":\""+transactionVO.getStartTime()+"\",\"lte\":\""+transactionVO.getEndTime()+"\"}}},";
-                deleteFlag =true;
-            }
-            if(!StringUtils.isEmpty(transactionVO.getType())){
-                query+="{\"match\":{\"type\":\""+transactionVO.getType()+"\"}},";
-                deleteFlag =true;
-            }
-            if(!StringUtils.isEmpty(transactionVO.getMemberId())){
-                query+="{\"match\":{\"member_id\":\""+transactionVO.getMemberId()+"\"}},";
-                deleteFlag =true;
-            }
-            if(!StringUtils.isEmpty(transactionVO.getMinMoney())){
-                query+="{\"range\":{\"amount\":{\"gte\":\""+transactionVO.getMinMoney()+"\"}}},";
-                deleteFlag =true;
-            }
-            if(!StringUtils.isEmpty(transactionVO.getMaxMoney())){
-                query+="{\"range\":{\"amount\":{\"lte\":\""+transactionVO.getMaxMoney()+"\"}}},";
-                deleteFlag =true;
-            }
-            if(!StringUtils.isEmpty(transactionVO.getMinFee())){
-                query+="{\"range\":{\"fee\":{\"gte\":\""+transactionVO.getMinFee()+"\"}}},";
-            }
-            if(!StringUtils.isEmpty(transactionVO.getMaxFee())){
-                query+="{\"range\":{\"fee\":{\"lte\":\""+transactionVO.getMaxFee()+"\"}}},";
-                deleteFlag =true;
-            }
-            if(deleteFlag){
-                //去除最后一个符号
-                query.substring(0,query.length()-1);
-            }
-            query+="]}}}";
-            return success(esUtils.queryForAnyOne(JSONObject.parseObject(query),"member_transaction","mem_transaction"));
-        }catch (Exception e){
-            log.info(">>>>>>查询异常>>>"+e);
-            return error("查询异常");
-        }
-    }
-
 
     /**
      * 查询代理商下面资产变更记录

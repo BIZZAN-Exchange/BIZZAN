@@ -29,7 +29,7 @@ import static com.bizzan.bitrade.constant.CertifiedBusinessStatus.*;
 @RestController
 @RequestMapping("business/cancel-apply")
 public class BusinessCancelApplyController extends BaseController {
-    private static Logger logger = LoggerFactory.getLogger(BusinessCancelApplyController.class);
+    private static final Logger logger = LoggerFactory.getLogger(BusinessCancelApplyController.class);
     @Autowired
     private BusinessCancelApplyService businessCancelApplyService;
     @Autowired

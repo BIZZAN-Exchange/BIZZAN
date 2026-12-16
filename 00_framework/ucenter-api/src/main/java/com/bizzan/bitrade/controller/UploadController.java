@@ -8,17 +8,17 @@ import com.amazonaws.auth.BasicAWSCredentials;
 import com.amazonaws.regions.Regions;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.AmazonS3ClientBuilder;
-import com.amazonaws.services.s3.model.*;
+import com.amazonaws.services.s3.model.ObjectMetadata;
+import com.amazonaws.services.s3.model.PutObjectRequest;
 import com.bizzan.bitrade.config.AliyunConfig;
 import com.bizzan.bitrade.config.S3Config;
 import com.bizzan.bitrade.service.LocaleMessageSourceService;
-import com.bizzan.bitrade.util.FileUtil;
 import com.bizzan.bitrade.util.GeneratorUtil;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.util.UploadFileUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.fileupload.servlet.ServletFileUpload;
-import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -43,7 +43,8 @@ import java.util.Date;
 @Slf4j
 public class UploadController {
 
-    private String allowedFormat = ".jpg,.gif,.png,.jpeg";
+    private final String allowedFormat = ".jpg,.gif,.png,.jpeg";
+    private final long maxAllowedSize = 10 * 1024 * 1024; // 10MB
 
     @Autowired
     private AliyunConfig aliyunConfig;
@@ -71,34 +72,45 @@ public class UploadController {
         log.info(request.getSession().getServletContext().getResource("/").toString());
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
-        Assert.isTrue(ServletFileUpload.isMultipartContent(request), sourceService.getMessage("FORM_FORMAT_ERROR"));
+        Assert.isTrue(ServletFileUpload.isMultipartContent(request), sourceService.getMessage("FORMAT_NOT_SUPPORT"));
         Assert.isTrue(file != null, sourceService.getMessage("NOT_FIND_FILE"));
-        log.info("该文件的文件流为转为类型>>>>>>>>>>>"+UploadFileUtil.getFileHeader(file.getInputStream()));
-        String fileType=UploadFileUtil.getFileType(file.getInputStream());
-        System.out.println("fileType="+fileType);
+
+        // 验证文件大小
+        if (file.getSize() > maxAllowedSize) {
+            return MessageResult.error(sourceService.getMessage("FILE_SIZE_EXCEED"));
+        }
+
+        // 验证文件类型
+        String fileName = file.getOriginalFilename();
+        if (fileName == null || fileName.isEmpty()) {
+            return MessageResult.error(sourceService.getMessage("INVALID_FILENAME"));
+        }
+
+        // 防止路径遍历攻击
+        fileName = new File(fileName).getName();
+
+        String suffix = "." + FilenameUtils.getExtension(fileName).toLowerCase();
+        System.out.println("suffix=" + suffix);
+        if (!allowedFormat.contains(suffix.trim().toLowerCase())) {
+            return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT"));
+        }
+
+        log.info("该文件的文件流为转为类型>>>>>>>>>>>" + UploadFileUtil.getFileHeader(file.getInputStream()));
+        String fileType = UploadFileUtil.getFileType(file.getInputStream());
+        System.out.println("fileType=" + fileType);
+
+        if (fileType == null || !allowedFormat.contains(fileType.trim().toLowerCase())) {
+            return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT"));
+        }
+
         String directory = new SimpleDateFormat("yyyy/MM/dd/").format(new Date());
 
         try {
-            String fileName = file.getOriginalFilename();
-            String suffix = fileName.substring(fileName.lastIndexOf("."), fileName.length());
-            System.out.println("suffix="+suffix);
-            if (!allowedFormat.contains(suffix.trim().toLowerCase())) {
-                return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT"));
-            }
-            if(fileType==null||!allowedFormat.contains(fileType.trim().toLowerCase())){
-                return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT"));
-            }
             String key = directory + GeneratorUtil.getUUID() + suffix;
             System.out.println(key);
-            //压缩文件
-            String path = request.getSession().getServletContext().getRealPath("/") + "upload/"+file.getOriginalFilename();
-            File tempFile=new File(path);
-            FileUtils.copyInputStreamToFile(file.getInputStream(), tempFile);
-            log.info("=================压缩前"+tempFile.length());
-            UploadFileUtil.zipWidthHeightImageFile(tempFile,tempFile,425,638,0.7f);
-            log.info("=================压缩后"+tempFile.length());
 
-            return doUpload(file,key);
+            // ✅ 直接上传OSS，无需本地存储
+            return doUpload(file, key);
 
         } catch (OSSException oe) {
             return MessageResult.error(500, oe.getErrorMessage());
@@ -108,34 +120,6 @@ public class UploadController {
         } catch (Throwable e) {
             e.printStackTrace();
             return MessageResult.error(500, sourceService.getMessage("SYSTEM_ERROR"));
-        }
-    }
-
-
-    @RequestMapping(value = "upload/local/image", method = RequestMethod.POST)
-    @ResponseBody
-    public MessageResult uploadLocalImage(HttpServletRequest request, HttpServletResponse response,
-                                        @RequestParam("file") MultipartFile file) throws IOException {
-        log.info(request.getSession().getServletContext().getResource("/").toString());
-        response.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html; charset=UTF-8");
-        Assert.isTrue(ServletFileUpload.isMultipartContent(request), sourceService.getMessage("FORM_FORMAT_ERROR"));
-        Assert.isTrue(file != null, sourceService.getMessage("NOT_FIND_FILE"));
-        //验证文件类型
-        String fileName = file.getOriginalFilename();
-        String suffix = fileName.substring(fileName.lastIndexOf("."), fileName.length());
-        if (!allowedFormat.contains(suffix.trim().toLowerCase())) {
-            return MessageResult.error(sourceService.getMessage("FORMAT_NOT_SUPPORT"));
-        }
-        String result= UploadFileUtil.uploadFile(file,fileName);
-        if(result!=null){
-            MessageResult mr = new MessageResult(0, sourceService.getMessage("UPLOAD_SUCCESS"));
-            mr.setData(result);
-            return mr;
-        }else{
-            MessageResult mr = new MessageResult(0, sourceService.getMessage("FAILED_TO_WRITE"));
-            mr.setData(result);
-            return mr;
         }
     }
 
@@ -195,36 +179,41 @@ public class UploadController {
 
     private MessageResult doUpload(MultipartFile file, String key) {
         log.debug("上传选择" + ossName);
-        if("s3".equals(ossName)){
-            return s3Upload(file,key);
-        }else {
-            return ossUpload(file,key);
+        if ("s3".equals(ossName)) {
+            return s3Upload(file, key);
+        } else {
+            return ossUpload(file, key);
         }
     }
 
     private MessageResult doUpload(String key, byte[] bs) {
-        if("s3".equals(ossName)){
-            return s3Upload(key,bs);
-        }else {
-            return ossUpload(key,bs);
+        if ("s3".equals(ossName)) {
+            return s3Upload(key, bs);
+        } else {
+            return ossUpload(key, bs);
         }
     }
 
     private MessageResult s3Upload(MultipartFile file, String key) {
         log.debug("开始上传::" + ossName);
-        String[] split =s3Config.getRegionsName().split("-");
+        String[] split = s3Config.getRegionsName().split("-");
         String regionName = "";
         for (String s : split) {
-            regionName = regionName + s.toUpperCase()+"_";
+            regionName = regionName + s.toUpperCase() + "_";
         }
-        regionName = regionName.substring(0,regionName.length()-1);
-        BasicAWSCredentials awsCreds= new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
+        regionName = regionName.substring(0, regionName.length() - 1);
+        BasicAWSCredentials awsCreds = new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
         AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds))
                 .withRegion(Regions.valueOf(regionName)).build();
 
         PutObjectRequest putRequest = null;
         try {
-            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, FileUtil.multipartFileToFile(file));
+            // ✅ 直接使用InputStream上传，无需创建临时文件
+            ObjectMetadata metadata = new ObjectMetadata();
+            metadata.setContentLength(file.getSize());
+            metadata.setContentType(file.getContentType());
+
+            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, file.getInputStream(), metadata);
 //            AccessControlList acl = new AccessControlList();
 //            acl.grantPermission(GroupGrantee.AllUsers, Permission.Read);
 //            putRequest.setAccessControlList(acl);
@@ -242,20 +231,20 @@ public class UploadController {
     }
 
     private MessageResult s3Upload(String key, byte[] bs) {
-        String[] split =s3Config.getRegionsName().split("-");
+        String[] split = s3Config.getRegionsName().split("-");
         String regionName = "";
         for (String s : split) {
-            regionName = regionName + s.toUpperCase()+"_";
+            regionName = regionName + s.toUpperCase() + "_";
         }
-        regionName = regionName.substring(0,regionName.length()-1);
-        BasicAWSCredentials awsCreds= new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
+        regionName = regionName.substring(0, regionName.length() - 1);
+        BasicAWSCredentials awsCreds = new BasicAWSCredentials(s3Config.getAccessKeyId(), s3Config.getAccessKeySecret());
         AmazonS3 s3 = AmazonS3ClientBuilder.standard().withCredentials(new AWSStaticCredentialsProvider(awsCreds))
                 .withRegion(Regions.valueOf(regionName)).build();
 
         PutObjectRequest putRequest = null;
         try {
             InputStream is = new ByteArrayInputStream(bs);
-            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, is,new ObjectMetadata());
+            putRequest = new PutObjectRequest(s3Config.getBucketName(), key, is, new ObjectMetadata());
 //            AccessControlList acl = new AccessControlList();
 //            acl.grantPermission(GroupGrantee.AllUsers, Permission.Read);
 //            putRequest.setAccessControlList(acl);
@@ -309,7 +298,7 @@ public class UploadController {
         } catch (Exception ee) {
             ee.printStackTrace();
             return MessageResult.error(500, sourceService.getMessage("REQUEST_FAILED"));
-        }finally {
+        } finally {
             ossClient.shutdown();
         }
     }

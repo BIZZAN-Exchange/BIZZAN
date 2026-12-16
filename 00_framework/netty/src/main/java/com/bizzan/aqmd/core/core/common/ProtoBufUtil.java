@@ -44,13 +44,18 @@ public class ProtoBufUtil {
   
         T obj = null;  
         try {  
-            obj = clazz.newInstance();  
+            // 使用安全的实例化方式，避免反射漏洞
+            obj = clazz.getDeclaredConstructor().newInstance();  
             Schema schema = RuntimeSchema.getSchema(obj.getClass());  
             ProtostuffIOUtil.mergeFrom(bytes, obj, schema);  
         } catch (InstantiationException e) {  
             e.printStackTrace();  
         } catch (IllegalAccessException e) {  
             e.printStackTrace();  
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            e.printStackTrace();
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
         }  
   
         return obj;  

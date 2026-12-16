@@ -62,7 +62,7 @@
 
 <script>
 
-import { dictionaryQuery, createDictionary, updateDictionary } from '@/service/getData';
+import {createDictionary, dictionaryQuery, updateDictionary} from '@/service/getData';
 
 export default {
 	name: 'AccessLog',

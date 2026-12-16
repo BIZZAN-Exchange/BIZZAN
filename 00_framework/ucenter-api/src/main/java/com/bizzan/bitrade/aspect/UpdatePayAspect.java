@@ -39,7 +39,7 @@ public class UpdatePayAspect {
     @Autowired
     private OrderService orderService;
 
-    private ThreadLocal<Long> startTime = new ThreadLocal<>();
+    private final ThreadLocal<Long> startTime = new ThreadLocal<>();
 
     @Pointcut("execution(public * com.bizzan.bitrade.controller.ApproveController.updateAli(..))"+
             "||execution(public * com.bizzan.bitrade.controller.ApproveController.updateBank(..))"+

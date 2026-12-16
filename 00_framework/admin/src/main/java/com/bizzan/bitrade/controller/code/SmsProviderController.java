@@ -28,7 +28,7 @@ import static com.bizzan.bitrade.util.MessageResult.success;
 @RequestMapping("/code/sms-provider")
 public class SmsProviderController {
 
-    private Logger logger = LoggerFactory.getLogger(SmsProviderController.class);
+    private final Logger logger = LoggerFactory.getLogger(SmsProviderController.class);
 
     @Autowired
     private SMSProvider smsProvider;

@@ -23,6 +23,7 @@ import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -224,7 +225,7 @@ public class WithdrawController {
         hasText(jyPassword, sourceService.getMessage("MISSING_JYPASSWORD"));
         hasText(unit, sourceService.getMessage("MISSING_COIN_TYPE"));
         Coin coin = coinService.findByUnit(unit);
-        amount.setScale(coin.getWithdrawScale(), BigDecimal.ROUND_DOWN);
+        amount.setScale(coin.getWithdrawScale(), RoundingMode.DOWN);
         notNull(coin, sourceService.getMessage("COIN_ILLEGAL"));
 
         isTrue(coin.getStatus().equals(CommonStatus.NORMAL) && coin.getCanWithdraw().equals(BooleanEnum.IS_TRUE), sourceService.getMessage("COIN_NOT_SUPPORT"));
@@ -386,7 +387,7 @@ public class WithdrawController {
         Integer isautowithdraw = firstByCoinnameAndProtocol.getIsautowithdraw();
 
         // 保留两位小数
-        BigDecimal bigDecimalMoney = new BigDecimal(money).setScale(decimals, BigDecimal.ROUND_DOWN);
+        BigDecimal bigDecimalMoney = new BigDecimal(money).setScale(decimals, RoundingMode.DOWN);
 
         BigDecimal bigDecimalMinwithdraw = BigDecimal.valueOf(firstByCoinnameAndProtocol.getMinwithdraw());
         BigDecimal bigDecimalMaxwithdraw = BigDecimal.valueOf(firstByCoinnameAndProtocol.getMaxwithdraw());
@@ -408,13 +409,13 @@ public class WithdrawController {
             return MessageResult.error(sourceService.getMessage("WITHDRAW_MAX")+bigDecimalMaxwithdraw.toPlainString());
         }
 
-        BigDecimal fee = bigDecimalMoney.multiply(bigDecimalWithdrawfee).setScale(decimals, BigDecimal.ROUND_DOWN);
+        BigDecimal fee = bigDecimalMoney.multiply(bigDecimalWithdrawfee).setScale(decimals, RoundingMode.DOWN);
         // 如果手续费小于最低手续费则使用最低手续费
         if (fee.compareTo(bigDecimalMinwithdrawfee) < 0) {
             fee = bigDecimalMinwithdrawfee;
         }
 
-        BigDecimal Real_Money = bigDecimalMoney.subtract(fee).setScale(decimals, BigDecimal.ROUND_DOWN);
+        BigDecimal Real_Money = bigDecimalMoney.subtract(fee).setScale(decimals, RoundingMode.DOWN);
 
         // 如果实际到账为0或者负数
         if (Real_Money.compareTo(new BigDecimal(0)) <= 0) {

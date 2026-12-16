@@ -6,7 +6,10 @@ import com.bizzan.bitrade.entity.*;
 import com.bizzan.bitrade.entity.transform.AuthMember;
 import com.bizzan.bitrade.pagination.PageResult;
 import com.bizzan.bitrade.service.*;
-import com.bizzan.bitrade.util.*;
+import com.bizzan.bitrade.util.BindingResultUtil;
+import com.bizzan.bitrade.util.Md5;
+import com.bizzan.bitrade.util.MessageResult;
+import com.bizzan.bitrade.util.ValidateUtil;
 import com.querydsl.core.types.Predicate;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
@@ -44,7 +47,7 @@ import static org.springframework.util.Assert.*;
 @Slf4j
 public class ApproveController {
 
-    private static Logger logger = LoggerFactory.getLogger(ApproveController.class);
+    private static final Logger logger = LoggerFactory.getLogger(ApproveController.class);
 
     @Autowired
     private MemberService memberService;

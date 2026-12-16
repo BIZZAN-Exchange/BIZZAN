@@ -38,8 +38,9 @@
 </template>
 
 <script>
-import { inviteRecord } from '@/service/getData';
+import {inviteRecord} from '@/service/getData';
 import expandRow from './SecondRecord';
+
 const getParamsFun = (pageSize) => (pageNo) => (realName) => (mobilePhone) => (email) => ({
     pageNo, pageSize, realName, mobilePhone, email
 });

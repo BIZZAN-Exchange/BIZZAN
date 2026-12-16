@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -52,7 +53,7 @@ public class ActivityController  extends BaseController {
 	@Autowired
     private MemberWalletService walletService;
 
-	private SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	private final SimpleDateFormat dateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     @RequestMapping("page-query")
     public MessageResult page(int pageNo, int pageSize, int step) {
@@ -227,14 +228,14 @@ public class ActivityController  extends BaseController {
         // 检查余额是否充足
         BigDecimal totalAcceptCoinAmount = BigDecimal.ZERO;
         if(activity.getType() == 3) { // 持仓瓜分
-        	totalAcceptCoinAmount = amount.setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+        	totalAcceptCoinAmount = amount.setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
         }else if(activity.getType() == 4) {  // 自由认购
-        	totalAcceptCoinAmount = activity.getPrice().multiply(amount).setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+        	totalAcceptCoinAmount = activity.getPrice().multiply(amount).setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
         }else if(activity.getType() == 5) {  // 矿机认购
-        	totalAcceptCoinAmount = activity.getPrice().multiply(amount).setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+        	totalAcceptCoinAmount = activity.getPrice().multiply(amount).setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
         }else if(activity.getType() == 6) { // 锁仓认购
             // 保存了锁仓数量和门槛费
-            totalAcceptCoinAmount = amount.add(activity.getLockedFee()).setScale(activity.getAmountScale(), BigDecimal.ROUND_HALF_DOWN);
+            totalAcceptCoinAmount = amount.add(activity.getLockedFee()).setScale(activity.getAmountScale(), RoundingMode.HALF_DOWN);
         }
 
         if(acceptCoinWallet.getBalance().compareTo(totalAcceptCoinAmount) < 0){

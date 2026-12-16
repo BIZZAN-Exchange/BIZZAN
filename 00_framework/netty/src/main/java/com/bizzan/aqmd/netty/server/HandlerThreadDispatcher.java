@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
  */
 public class HandlerThreadDispatcher {
 	protected final Logger logger = LoggerFactory.getLogger(getClass());
-	private  ExecutorService executor;
+	private final ExecutorService executor;
 	@Autowired
 	public HandlerThreadDispatcher(NettyProperties nettyProperties){
 		executor = Executors.newFixedThreadPool(nettyProperties.getDealHandlerThreadSize());
@@ -52,9 +52,9 @@ public class HandlerThreadDispatcher {
 		}
 	}
 	public class HandlerBusinessDealThread  implements Runnable{
-		private Dispatcher<RequestPacket, ResponsePacket> dispatcher;
-		private ChannelHandlerContext ctx;
-		private RequestPacket packet;
+		private final Dispatcher<RequestPacket, ResponsePacket> dispatcher;
+		private final ChannelHandlerContext ctx;
+		private final RequestPacket packet;
 		private HandlerBusinessDealThread(ChannelHandlerContext ctx, RequestPacket packet,Dispatcher<RequestPacket,ResponsePacket> dispatcher){
 			this.ctx = ctx;
 			this.packet = packet;

@@ -98,8 +98,8 @@
 </template>
 
 <script>
-import {withdrawManage,auditNoPass,passCoin} from "@/service/getData";
-import { setStore, getStore, removeStore } from "@/config/storage";
+import {auditNoPass, passCoin, withdrawManage} from "@/service/getData";
+import {removeStore, setStore} from "@/config/storage";
 import Cookies from "js-cookie";
 
 export default {

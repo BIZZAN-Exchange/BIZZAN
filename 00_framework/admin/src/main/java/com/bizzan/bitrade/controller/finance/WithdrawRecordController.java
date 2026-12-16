@@ -3,15 +3,14 @@ package com.bizzan.bitrade.controller.finance;
 import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
+import com.bizzan.bitrade.core.Encrypt;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.model.screen.WithdrawRecordScreen;
 import com.bizzan.bitrade.service.*;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
 import com.bizzan.bitrade.vo.WithdrawRecordVO;
 import com.querydsl.core.types.Predicate;
-import com.bizzan.bitrade.core.Encrypt;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
@@ -53,8 +52,6 @@ public class WithdrawRecordController extends BaseAdminController {
 
     @Autowired
     private LocaleMessageSourceService messageSource;
-    @Autowired
-    private ESUtils esUtils;
 
     @Autowired
     private SMSProvider smsProvider;

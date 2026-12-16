@@ -77,7 +77,7 @@ public class SysHelpService extends BaseService {
             jpaQuery.where(booleanExpressionList.toArray(new BooleanExpression[booleanExpressionList.size()]));
         }
         jpaQuery.orderBy(QSysHelp.sysHelp.createTime.desc());
-        List<SysHelp> list = jpaQuery.offset((pageNo - 1) * pageSize).limit(pageSize).fetch();
+        List<SysHelp> list = jpaQuery.offset((long) (pageNo - 1) * pageSize).limit(pageSize).fetch();
         long count = jpaQuery.fetchCount();
         PageResult<SysHelp> page = new PageResult<>(list, pageNo, pageSize, count);
         return page;
@@ -98,7 +98,7 @@ public class SysHelpService extends BaseService {
         Sort sort = new Sort(new Sort.Order(Sort.Direction.DESC, "sort"));
         Pageable pageable = new PageRequest(pageNo - 1, pageSize, sort);
         Specification specification = new Specification() {
-            List<javax.persistence.criteria.Predicate> predicates = new ArrayList<>();
+            final List<javax.persistence.criteria.Predicate> predicates = new ArrayList<>();
 
             @Override
             public javax.persistence.criteria.Predicate toPredicate(Root root, CriteriaQuery criteriaQuery, CriteriaBuilder criteriaBuilder) {
@@ -119,7 +119,7 @@ public class SysHelpService extends BaseService {
         Sort sort = new Sort(new Sort.Order(Sort.Direction.DESC, "sort"));
         Pageable pageable = new PageRequest(pageNo - 1, pageSize, sort);
         Specification specification = new Specification() {
-            List<javax.persistence.criteria.Predicate> predicates = new ArrayList<>();
+            final List<javax.persistence.criteria.Predicate> predicates = new ArrayList<>();
 
             @Override
             public javax.persistence.criteria.Predicate toPredicate(Root root, CriteriaQuery criteriaQuery, CriteriaBuilder criteriaBuilder) {

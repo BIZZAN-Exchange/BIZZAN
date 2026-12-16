@@ -181,10 +181,13 @@
 <script>
 import {
   automainconfigCoinList,
-  automainconfigProtocolList,
   automainconfigList,
-  automainconfigSave,encryptMessage,
-  collectCoin, setPassword,updateContract
+  automainconfigProtocolList,
+  automainconfigSave,
+  collectCoin,
+  encryptMessage,
+  setPassword,
+  updateContract
 } from '../../service/getData';
 
 const formJson = {

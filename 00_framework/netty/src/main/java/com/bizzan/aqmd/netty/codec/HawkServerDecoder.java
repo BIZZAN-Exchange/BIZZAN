@@ -29,7 +29,7 @@ import java.util.List;
  */
 public class HawkServerDecoder extends ByteToMessageDecoder {
 	 private final static Logger LOGGER = LoggerFactory.getLogger(HawkServerDecoder.class);
-	    private Codec codec;
+	    private final Codec codec;
 	    public HawkServerDecoder() {
 	        this(new DefaultCodec());
 	    }

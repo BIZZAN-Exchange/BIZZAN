@@ -76,7 +76,7 @@
 	</div>
 </template>
 <script>
-import { queryOtcAdv, upDownAdv } from "@/service/getData";
+import {queryOtcAdv, upDownAdv} from "@/service/getData";
 
 export default {
   data() {

@@ -113,8 +113,8 @@
 <script>
 
 import dtime from 'time-formater'
-import { queryBBOrder,cancelOrder } from '@/service/getData';
-import { setStore, getStore, removeStore } from '@/config/storage';
+import {cancelOrder, queryBBOrder} from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
 import {queryBBOrderOut} from "../../service/getData";
 
 export default {

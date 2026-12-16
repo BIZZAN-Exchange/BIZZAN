@@ -1,11 +1,11 @@
 package com.bizzan.bitrade.vendor.provider.support;
 
+import com.alibaba.fastjson.JSONObject;
 import com.bizzan.bitrade.util.HttpSend;
 import com.bizzan.bitrade.util.MessageResult;
 import com.bizzan.bitrade.vendor.provider.SMSProvider;
 import com.mashape.unirest.http.exceptions.UnirestException;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.json.JSONObject;
 import org.dom4j.DocumentException;
 
 import java.io.IOException;
@@ -21,15 +21,15 @@ import java.util.regex.Pattern;
 @Slf4j
 public class YunpianSMSProvider implements SMSProvider {
 
-    private String gateway;
-    private String apikey;
+    private final String gateway;
+    private final String apikey;
 
     public YunpianSMSProvider(String gateway, String apikey) {
         this.gateway = gateway;
         this.apikey = apikey;
     }
 
-    private static Pattern RESPONSE_PATTERN = Pattern.compile("<response><error>(-?\\d+)</error><message>(.*[\\\\u4e00-\\\\u9fa5]*)</message></response>");
+    private static final Pattern RESPONSE_PATTERN = Pattern.compile("<response><error>(-?\\d+)</error><message>(.*[\\\\u4e00-\\\\u9fa5]*)</message></response>");
 
 
     public static String getName() {
@@ -42,7 +42,7 @@ public class YunpianSMSProvider implements SMSProvider {
         params.put("apikey", apikey);
         params.put("text", content);
         params.put("mobile", mobile);
-        log.info("yunpianParameters====", params.toString());
+        log.info("yunpianParameters====", params);
         String resultXml= HttpSend.yunpianPost(gateway, params);
         log.info("result = {}", resultXml);
         return parseXml(resultXml);
@@ -83,8 +83,9 @@ public class YunpianSMSProvider implements SMSProvider {
     }
 
     private MessageResult parseXml(String xml) {
-        JSONObject myJsonObject = JSONObject.fromObject(xml);
-        int code = myJsonObject.getInt("code");
+        // 注意：这里实际返回的是 JSON 而非 XML，可能是命名错误
+        JSONObject myJsonObject = JSONObject.parseObject(xml);
+        int code = myJsonObject.getIntValue("code");
         MessageResult result = new MessageResult(500, "系统错误");
         if(code == 0)
         {

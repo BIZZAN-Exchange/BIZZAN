@@ -111,7 +111,7 @@ export function hideEmailInfo (email) {
     } else {
         return email;
     }
-};
+}
 
 /**
  * @description 隐藏手机号中间4位数

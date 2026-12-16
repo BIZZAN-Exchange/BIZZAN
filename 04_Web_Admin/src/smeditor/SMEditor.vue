@@ -110,8 +110,8 @@ import InsertLink from './InsertLink.vue'
 import InsertVideo from './InsertVideo.vue'
 import Insert from './Insert.vue'
 import FontSizePicker from './FontSizePicker'
-import { getStore, removeStore, setStore } from '@/config/storage';
-import { helpManageDetail, announceDetail, activityDetail, envelopeDetail } from '@/service/getData';
+import {getStore, removeStore, setStore} from '@/config/storage';
+import {activityDetail, announceDetail, envelopeDetail, helpManageDetail} from '@/service/getData';
 
 const remove = function (arr, val) {
   let index = arr.indexOf(val)

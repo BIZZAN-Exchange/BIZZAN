@@ -14,10 +14,10 @@ import java.util.List;
  * @date 2019/3/7 13:10
  */
 public class QueryDslContext {
-    private List<Expression> expressions;
-    private List<EntityPath> entityPaths;
-    private List<Predicate> predicates;
-    private List<OrderSpecifier> orderSpecifiers;
+    private final List<Expression> expressions;
+    private final List<EntityPath> entityPaths;
+    private final List<Predicate> predicates;
+    private final List<OrderSpecifier> orderSpecifiers;
 
     public QueryDslContext() {
         this.expressions = new ArrayList<>();

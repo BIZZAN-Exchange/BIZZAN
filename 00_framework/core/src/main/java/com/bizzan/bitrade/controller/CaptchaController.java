@@ -21,8 +21,8 @@ public class CaptchaController extends BaseController {
 	private int width = 200;
 	private int height = 64;
 	private Font font = new Font("Arial", Font.ITALIC | Font.BOLD, (int)(height*0.8));
-	private boolean crossLine = false;
-	private boolean twistImage = true;
+	private final boolean crossLine = false;
+	private final boolean twistImage = true;
 	
 	public String getText() {
 		return text;
@@ -156,7 +156,7 @@ public class CaptchaController extends BaseController {
     private int getXPosition4Twist(double dPhase, double dMultValue,  
             int height, int xPosition, int yPosition) {  
         double PI = 3.1415926535897932384626433832799; // 此值越大，扭曲程度越大  
-        double dx = (double) (PI * yPosition) / height + dPhase;  
+        double dx = (PI * yPosition) / height + dPhase;
         double dy = Math.sin(dx);  
         return xPosition + (int) (dy * dMultValue);  
     }  

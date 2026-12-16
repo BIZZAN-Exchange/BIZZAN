@@ -34,7 +34,7 @@ public class AntiAttackAspect {
     @Resource
     private LocaleMessageSourceService localeMessageSourceService;
 
-    private ThreadLocal<Long> startTime = new ThreadLocal<>();
+    private final ThreadLocal<Long> startTime = new ThreadLocal<>();
 
     @Pointcut("execution(public * com.bizzan.bitrade.controller.RegisterController.sendBindEmail(..))" +
             "||execution(public * com.bizzan.bitrade.controller.RegisterController.sendAddAddress(..))" +

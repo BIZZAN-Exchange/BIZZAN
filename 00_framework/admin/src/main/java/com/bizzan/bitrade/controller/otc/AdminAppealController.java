@@ -4,7 +4,6 @@ import com.bizzan.bitrade.annotation.AccessLog;
 import com.bizzan.bitrade.constant.*;
 import com.bizzan.bitrade.controller.common.BaseAdminController;
 import com.bizzan.bitrade.entity.*;
-import com.bizzan.bitrade.es.ESUtils;
 import com.bizzan.bitrade.event.OrderEvent;
 import com.bizzan.bitrade.exception.InformationExpiredException;
 import com.bizzan.bitrade.model.screen.AppealScreen;
@@ -68,8 +67,6 @@ public class AdminAppealController extends BaseAdminController {
 
     @Autowired
     private MemberTransactionService memberTransactionService;
-    @Autowired
-    private ESUtils esUtils;
 
 
     @RequiresPermissions("otc:appeal:page-query")

@@ -137,7 +137,7 @@ class SmsSenderUtil {
     	
     	result.result = json.getInt("result");
     	result.errmsg = json.getString("errmsg");    	
-    	if (true == json.isNull("data")) {
+    	if (json.isNull("data")) {
     		return result;
     	}
     	result.callbacks = new ArrayList<>();  
@@ -160,7 +160,7 @@ class SmsSenderUtil {
     public SmsVoiceVerifyCodeSenderResult jsonToSmsSingleVoiceSenderResult(JSONObject json) {
     	SmsVoiceVerifyCodeSenderResult result = new SmsVoiceVerifyCodeSenderResult();
     	result.result = json.getInt("result");
-    	if (false == json.isNull("errmsg")) {
+    	if (!json.isNull("errmsg")) {
     		result.errmsg = json.getString("errmsg");
     	}
     	if (0 == result.result) {    		

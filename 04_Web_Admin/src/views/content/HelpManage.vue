@@ -137,12 +137,11 @@
 <script>
 
 import qs from 'qs';
-import { stickTopHelp, helpManage, addHelpManage, delHelpManage, helpManageDetail, updateHelpManage,helpDown  } from '@/service/getData';
-import { formatDate } from '@/caculate/caculate';
-import { setStore, removeStore } from '@/config/storage';
+import {delHelpManage, helpDown, helpManage, stickTopHelp, updateHelpManage} from '@/service/getData';
+import {removeStore, setStore} from '@/config/storage';
 
 
-  export default {
+export default {
     data () {
       return {
         currentPageIdx: 1,
@@ -345,10 +344,10 @@ import { setStore, removeStore } from '@/config/storage';
           imgUrl: this.imgUrl,
           status: this.ifSHow,
           lang: this.lang,
-          createTime: formatDate(this.createTime)
+          createTime: this.formatDate(this.createTime)
         }
         // console.log(this.createTime);
-        // console.log(formatDate(this.createTime))
+        // console.log(this.formatDate(this.createTime))
 
         updateHelpManage(updateObj)
         .then(res => {
@@ -392,6 +391,18 @@ import { setStore, removeStore } from '@/config/storage';
           this.helpManageArr = res.data.content;
           this.totalNum = res.data.totalElements;
         })
+      },
+      // 添加日期格式化方法
+      formatDate(date) {
+        if (!date) return '';
+        const d = new Date(date);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hours = String(d.getHours()).padStart(2, '0');
+        const minutes = String(d.getMinutes()).padStart(2, '0');
+        const seconds = String(d.getSeconds()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
       }
     },
     created() {

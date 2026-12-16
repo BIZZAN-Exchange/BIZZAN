@@ -3,3 +3,25 @@
 .idea
 .DS_Store
 *.iml
+
+# 环境变量文件（包含敏感配置）
+.env.local
+.env.*.local
+
+# 日志文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 编辑器配置
+.vscode
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+Thumbs.db
+
+# 构建输出
+build/
+*.tar.gz

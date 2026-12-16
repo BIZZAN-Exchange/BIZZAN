@@ -41,16 +41,16 @@ public class ForkJoinWork extends RecursiveTask<Integer> {
     /**
      * 起始值
      */
-    private int start;
+    private final int start;
 
     /**
      * 结束值
      */
-    private int end;
+    private final int end;
 
-    private List<Member> objectList;
+    private final List<Member> objectList;
 
-    private String coinName;
+    private final String coinName;
 
     /**
      * 临界值

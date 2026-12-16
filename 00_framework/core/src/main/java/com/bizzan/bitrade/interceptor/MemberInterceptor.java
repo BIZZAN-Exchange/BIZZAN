@@ -67,7 +67,7 @@ public class MemberInterceptor implements HandlerInterceptor {
         JSONObject json = new JSONObject();
         json.put("code", code);
         json.put("message", msg);
-        out.print(json.toString());
+        out.print(json);
         out.flush();
         out.close();
     }

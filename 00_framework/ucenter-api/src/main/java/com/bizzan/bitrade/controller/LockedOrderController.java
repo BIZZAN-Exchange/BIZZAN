@@ -2,8 +2,6 @@ package com.bizzan.bitrade.controller;
 
 import com.bizzan.bitrade.entity.LockedOrder;
 import com.bizzan.bitrade.entity.LockedOrderDetail;
-import com.bizzan.bitrade.entity.MiningOrder;
-import com.bizzan.bitrade.entity.MiningOrderDetail;
 import com.bizzan.bitrade.entity.transform.AuthMember;
 import com.bizzan.bitrade.service.LockedOrderDetailService;
 import com.bizzan.bitrade.service.LockedOrderService;

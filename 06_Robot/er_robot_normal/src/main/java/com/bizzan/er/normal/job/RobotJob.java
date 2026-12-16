@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadPoolExecutor;
 
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
@@ -56,6 +57,9 @@ public class RobotJob {
 	
 	@Autowired
     private JavaMailSender javaMailSender;
+	
+	@Autowired
+	private ThreadPoolExecutor robotExecutor; // 注入线程池
 
     @Value("${spring.mail.username}")
     private String from;
@@ -70,7 +74,7 @@ public class RobotJob {
     @Value("${spark.system.admin-phones}")
     private String adminPhones;
 	
-	private boolean inited = false;
+	private final boolean inited = false;
 	
 	@Scheduled(fixedDelay = 20000)
 	public void synchronizeExchangeCenter(){
@@ -99,11 +103,13 @@ public class RobotJob {
 					robot.setPlateSymbol(coinName);
 
 					exchangeRobotFactory.addExchangeRobot(params.getCoinName(), robot);
+					// 使用线程池执行,防止资源耗尽
 					if(params.getRobotType() == 0) {
-						new Thread((ExchangeRobotNormal) robot).start();
+						robotExecutor.submit((ExchangeRobotNormal) robot);
 					}else{
-						new Thread((ExchangeRobotCustom) robot).start();
+						robotExecutor.submit((ExchangeRobotCustom) robot);
 					}
+					logger.info("机器人已提交到线程池: {}, 类型: {}", coinName, params.getRobotType());
 	        	}
         	}
         }
@@ -125,7 +131,7 @@ public class RobotJob {
 			    ZonedDateTime losAngelesTime = timestamp.atZone(ZoneId.of("Asia/Shanghai"));
 				runRobotList.add("[" + symbol + "] - 最后提交：" + losAngelesTime.toLocalDateTime());
 				// 长时间未提交订单，需要报警
-				if(currentT.toEpochMilli() - timestamp.toEpochMilli() > robot.getRobotParams().getRunTime() * 5) {
+				if(currentT.toEpochMilli() - timestamp.toEpochMilli() > robot.getRobotParams().getRunTime() * 5L) {
 					errorRobotList.add(symbol);
 				}
 			}
@@ -151,14 +157,15 @@ public class RobotJob {
 			if(deadRobot != null) {
                 if(deadRobot.isRunning()) {
                     deadRobot.interrupt();
+                    logger.warn("已中断异常机器人线程: {}", coinName);
                 }
-                // 重启机器人
+                // 重启机器人（使用线程池）
                 if(deadRobot.getRobotParams().getRobotType() == 0) {
-                    logger.info("重启常规机器人");
-                    new Thread((ExchangeRobotNormal) deadRobot).start();
+                    logger.info("重启常规机器人: {}", coinName);
+                    robotExecutor.submit((ExchangeRobotNormal) deadRobot);
                 }else{
-                    logger.info("重启控盘机器人");
-                    new Thread((ExchangeRobotCustom) deadRobot).start();
+                    logger.info("重启控盘机器人: {}", coinName);
+                    robotExecutor.submit((ExchangeRobotCustom) deadRobot);
                 }
 			}else{
 				logger.info("异常机器人为空: " + coinName);
@@ -183,12 +190,13 @@ public class RobotJob {
 					robot.setPlateSymbol(coinName);
 
 					exchangeRobotFactory.forceAddExchangeRobot(params.getCoinName(), robot);
+					// 使用线程池执行
 					if(params.getRobotType() == 0) {
-						logger.info("启动常规机器人: " + coinName);
-						new Thread((ExchangeRobotNormal) robot).start();
+						logger.info("启动常规机器人: {}", coinName);
+						robotExecutor.submit((ExchangeRobotNormal) robot);
 					}else{
-						logger.info("启动控盘机器人: " + coinName);
-						new Thread((ExchangeRobotCustom) robot).start();
+						logger.info("启动控盘机器人: {}", coinName);
+						robotExecutor.submit((ExchangeRobotCustom) robot);
 					}
 				}else{
 					logger.info("获取机器人参数失败: " + coinName);

@@ -153,13 +153,13 @@ class TestComparator2 implements  Comparator<Order>{
 }
 class WaitBean{
     //买入限价订单链表，价格从高到低排列
-    private LinkedList<Order> buyLimitPriceOrderList = new LinkedList<>();
+    private final LinkedList<Order> buyLimitPriceOrderList = new LinkedList<>();
     //卖出限价订单链表，价格从低到高排列
-    private LinkedList<Order> sellLimitPriceOrderList = new LinkedList<>();
+    private final LinkedList<Order> sellLimitPriceOrderList = new LinkedList<>();
     //买入市价订单链表，按时间从小到大排序
-    private LinkedList<Order> buyMarketPriceList = new LinkedList<>();
+    private final LinkedList<Order> buyMarketPriceList = new LinkedList<>();
     //卖出市价订单链表，按时间从小到大排序
-    private LinkedList<Order> sellMarketPriceList = new LinkedList<>();
+    private final LinkedList<Order> sellMarketPriceList = new LinkedList<>();
     private LinkedList<Order> finishOrder = new LinkedList<>();
 
     public LinkedList<Order> getBuyLimitPriceOrderList() {
@@ -503,7 +503,7 @@ class Order{
 }
 enum TradeType{
     MARKET(1),LIMIT(2);
-    private int id;
+    private final int id;
 
     TradeType(int id) {
         this.id = id;
@@ -511,7 +511,7 @@ enum TradeType{
 }
 enum TradeDirection{
     BUY(1),SELL(2);
-    private int id;
+    private final int id;
 
     TradeDirection(int id) {
         this.id = id;

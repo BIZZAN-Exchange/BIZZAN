@@ -1,7 +1,6 @@
 package com.bizzan.bitrade.service;
 
 import com.bizzan.bitrade.dao.RechargeDao;
-import com.bizzan.bitrade.dao.RedEnvelopeDetailDao;
 import com.bizzan.bitrade.entity.Recharge;
 import com.bizzan.bitrade.pagination.Criteria;
 import com.bizzan.bitrade.pagination.Restrictions;

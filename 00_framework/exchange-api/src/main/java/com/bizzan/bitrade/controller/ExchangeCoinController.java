@@ -1,12 +1,10 @@
 package com.bizzan.bitrade.controller;
 
+import com.bizzan.bitrade.service.ExchangeCoinService;
+import com.bizzan.bitrade.util.MessageResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.bizzan.bitrade.controller.BaseController;
-import com.bizzan.bitrade.service.ExchangeCoinService;
-import com.bizzan.bitrade.util.MessageResult;
 
 import java.util.List;
 

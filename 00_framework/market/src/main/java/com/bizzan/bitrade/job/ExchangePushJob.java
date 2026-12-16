@@ -23,18 +23,18 @@ public class ExchangePushJob {
     private SimpMessagingTemplate messagingTemplate;
     @Autowired
     private NettyHandler nettyHandler;
-    private Map<String,List<ExchangeTrade>> tradesQueue = new HashMap<>();
-    private Map<String,List<TradePlate>> plateQueue = new HashMap<>();
-    private Map<String,List<CoinThumb>> thumbQueue = new HashMap<>();
+    private final Map<String,List<ExchangeTrade>> tradesQueue = new HashMap<>();
+    private final Map<String,List<TradePlate>> plateQueue = new HashMap<>();
+    private final Map<String,List<CoinThumb>> thumbQueue = new HashMap<>();
 
-    private Random rand = new Random();
+    private final Random rand = new Random();
     private HashMap<String, TradePlate> plateLastBuy = new HashMap<>(); // 最后一次推送的盘口，仅仅是为了虚拟推送二设立的
     private HashMap<String, TradePlate> plateLastSell = new HashMap<>(); // 最后一次推送的盘口，仅仅是为了虚拟推送二设立的
     private HashMap<String, TradePlate> plateLastBuyOrigin = new HashMap<>(); // 最后一次推送的盘口，仅仅是为了虚拟推送二设立的
     private HashMap<String, TradePlate> plateLastSellOrigin = new HashMap<>(); // 最后一次推送的盘口，仅仅是为了虚拟推送二设立的
     private BigDecimal lastBuyHeightPrice = BigDecimal.ZERO;
     private BigDecimal lastSellLowPrice = BigDecimal.ZERO;
-    private Map<String, CoinThumb> lastPushThumb = new HashMap<>(); // 最后一次推送的Thumb
+    private final Map<String, CoinThumb> lastPushThumb = new HashMap<>(); // 最后一次推送的Thumb
 
     public void addTrades(String symbol, List<ExchangeTrade> trades){
         List<ExchangeTrade> list = tradesQueue.get(symbol);
@@ -223,7 +223,7 @@ public class ExchangePushJob {
                                     lastThumb.setVolume(lastThumb.getVolume().add(randTrade.getAmount()));
                                     lastThumb.setTurnover(lastThumb.getTurnover().add(randTrade.getAmount().multiply(randTrade.getPrice())));
                                     lastThumb.setChange(lastThumb.getClose().subtract(lastThumb.getOpen()));
-                                    lastThumb.setChg(lastThumb.getChange().divide(lastThumb.getOpen(), 4, BigDecimal.ROUND_UP));
+                                    lastThumb.setChg(lastThumb.getChange().divide(lastThumb.getOpen(), 4, RoundingMode.UP));
                                     lastThumb.setUsdRate(randTrade.getPrice());
                                     lastThumb.setTime(System.currentTimeMillis());
                                     messagingTemplate.convertAndSend("/topic/market/thumb", lastThumb);
@@ -263,7 +263,7 @@ public class ExchangePushJob {
                         int number1 = split.length == 2 ? split[1].length() : 1;
                         BigDecimal base1 = BigDecimal.valueOf(Math.pow(10.0, number1)).subtract(BigDecimal.valueOf(1));
                         int randAmountScale = rand.nextInt(base1.intValue());
-                        BigDecimal multiplyValue1 = new BigDecimal(randAmountScale).divide(base, number1, BigDecimal.ROUND_DOWN);
+                        BigDecimal multiplyValue1 = new BigDecimal(randAmountScale).divide(base, number1, RoundingMode.DOWN);
                         BigDecimal multiply = valueMultiply.add(multiplyValue1);
 //                        list.get(randInt).setAmount(list.get(randInt).getAmount().multiply(BigDecimal.valueOf(0.5))); // 随机挑选一个，让盘口订单数量+50%
                         if (multiply.compareTo(BigDecimal.ZERO) > 0) {
@@ -296,7 +296,7 @@ public class ExchangePushJob {
                         int number1 = split.length == 2 ? split[1].length() : 1;
                         BigDecimal base1 = BigDecimal.valueOf(Math.pow(10.0, number1)).subtract(BigDecimal.valueOf(1));
                         int randAmountScale = rand.nextInt(base1.intValue());
-                        BigDecimal multiplyValue1 = new BigDecimal(randAmountScale).divide(base, number1, BigDecimal.ROUND_DOWN);
+                        BigDecimal multiplyValue1 = new BigDecimal(randAmountScale).divide(base, number1, RoundingMode.DOWN);
                         BigDecimal multiply = valueMultiply.add(multiplyValue1);
 //                        list.get(randInt).setAmount(list.get(randInt).getAmount().multiply(BigDecimal.valueOf(0.5))); // 随机挑选一个，让盘口订单数量+50%
                         if (multiply.compareTo(BigDecimal.ZERO) > 0) {

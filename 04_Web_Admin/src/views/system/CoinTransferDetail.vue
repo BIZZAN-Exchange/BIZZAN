@@ -29,7 +29,7 @@
 
 <script>
 
-import { coinTransferDetail } from '@/service/getData';
+import {coinTransferDetail} from '@/service/getData';
 
 export default {
 	name: 'AccessLog',
